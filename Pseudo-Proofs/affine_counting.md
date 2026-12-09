@@ -30,7 +30,7 @@ $$\Pi_{a, b}^{(j_1, \dots, j_r)}(N) := \sum_{\substack{1 \le n \le N, \; y_1, \d
 **Lemma (Uniform Subexponential Evaluation of Coupled Correlation Sums).**
 Under [btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle), fix $r \ge 1$, let $a, b, N, M$ satisfy [affine_counts](#affine_counting::def::affine_counts), and let $1 \le j_1, \dots, j_r \le M$. Then a deterministic MTM<sup>[mtm](mtm_btn.md#mtm_btn::def::mtm)</sup> computes the exact rational value $\Pi_{a, b}^{(j_1, \dots, j_r)}(N)$ in bit time
 $$2^{O(M / \sqrt{\log M})}$$
-and working space $\operatorname{poly}(M)$ bits, where implied constants depend only on $r$.
+and working space $\mathrm{poly}(M)$ bits, where implied constants depend only on $r$.
 
 **Proof.**
 
@@ -39,7 +39,7 @@ and working space $\operatorname{poly}(M)$ bits, where implied constants depend 
 
    Assume now $M \ge M_0(r)$. Any index $n \in [1, N]$ for which some coordinate $i$ satisfies $a_i n + b_i = y_i^{j_i}$ with $y_i \in \{2, 3\}$ is uniquely fixed by $n = (y_i^{j_i} - b_i) / a_i$. Across all $1 \le i \le r$ and $y_i \in \{2, 3\}$, there are at most $2 r$ such integer candidates in $[1, N]$.
 
-   Enumerate and deduplicate these candidates, form $x_i := a_i n + b_i$ for each $1 \le i \le r$, and test each coordinate via deterministic perfect-power detection<sup>[Bernstein_1998](references.md#references::ref::Bernstein_1998)</sup> and AKS primality testing<sup>[AKS_2004](references.md#references::ref::AKS_2004)</sup> in $\operatorname{poly}(M)$ bit time. Reject $n$ if any $x_i < 2$, if any $x_i$ is not a prime power $p_i^{\nu_i}$, or if $j_i \nmid \nu_i$; otherwise add $\prod_{i = 1}^r (j_i / \nu_i)$ to form their exact rational contribution $S_0$.
+   Enumerate and deduplicate these candidates, form $x_i := a_i n + b_i$ for each $1 \le i \le r$, and test each coordinate via deterministic perfect-power detection<sup>[Bernstein_1998](references.md#references::ref::Bernstein_1998)</sup> and AKS primality testing<sup>[AKS_2004](references.md#references::ref::AKS_2004)</sup> in $\mathrm{poly}(M)$ bit time. Reject $n$ if any $x_i < 2$, if any $x_i$ is not a prime power $p_i^{\nu_i}$, or if $j_i \nmid \nu_i$; otherwise add $\prod_{i = 1}^r (j_i / \nu_i)$ to form their exact rational contribution $S_0$.
 
    For all remaining indices $n \in [1, N]$ with every $y_i \ge 4$, expand each von Mangoldt factor via $\Lambda(y_i) = \sum_{d_i m_i = y_i} \mu(d_i) \log m_i$<sup>[Montgomery_Vaughan_2007](references.md#references::ref::Montgomery_Vaughan_2007)</sup> into
 
@@ -70,11 +70,11 @@ and working space $\operatorname{poly}(M)$ bits, where implied constants depend 
    For each non-empty $I$, partition $\mathcal{D}_I$ over the $O((M')^{3 |I|})$ dyadic box tuples<sup>[quad_weight](quadrature_engine.md#quadrature_engine::def::quad_weight)</sup> (each $y_i \ge 4$ ensures $\ell_{y_i} \ge 2$) by clamping the leading-one bit and all higher zero bits on $d_i, m_i, y_i$ for each $i \in I$ while retaining $1 \le h_i < d_i$, and apply [quad_decomp](quadrature_engine.md#quadrature_engine::lem::quad_decomp) at bit-width $M'$ with $P_1 = 20 r M'$ to each $i \in I$, yielding $O_r(M^{13 |I|})$ outer sub-calls with $|\prod_{i \in I} \lambda_{\sigma_i}| = O_r(M^{|I|})$.
 
 3. **Linear-precision CRT matrix chain, telescoping error, and rounding.**
-   Combining the per-coordinate bound $\exp(42 P_1) = \exp(840 r M')$ from part 2 of [quad_decomp](quadrature_engine.md#quadrature_engine::lem::quad_decomp) across the $|I| \le r$ coordinates gives a joint partial-product bound $\exp(840 r^2 M') < 2^{1212 r^2 M'}$. Part 3 of [quad_decomp](quadrature_engine.md#quadrature_engine::lem::quad_decomp) with $P_2 = P_0 + 3 = \operatorname{poly}(s)$ supplies the $2^{-P_0 - 3}$ approximability required by [matrix_chain](quadrature_engine.md#quadrature_engine::lem::matrix_chain) at bit-width $M'$ and size parameter $s = r M'$ with fixed integer constants $C_1 = 3$, $C_2 = 1212$, and $C_3 = 20$, and parameters $P_1 = 20 r M'$, $K = 4 |I| M' \le 4 r M'$, and $P = O(r^3 M^2)$.
+   Combining the per-coordinate bound $\exp(42 P_1) = \exp(840 r M')$ from part 2 of [quad_decomp](quadrature_engine.md#quadrature_engine::lem::quad_decomp) across the $|I| \le r$ coordinates gives a joint partial-product bound $\exp(840 r^2 M') < 2^{1212 r^2 M'}$. Part 3 of [quad_decomp](quadrature_engine.md#quadrature_engine::lem::quad_decomp) with $P_2 = P_0 + 3 = \mathrm{poly}(s)$ supplies the $2^{-P_0 - 3}$ approximability required by [matrix_chain](quadrature_engine.md#quadrature_engine::lem::matrix_chain) at bit-width $M'$ and size parameter $s = r M'$ with fixed integer constants $C_1 = 3$, $C_2 = 1212$, and $C_3 = 20$, and parameters $P_1 = 20 r M'$, $K = 4 |I| M' \le 4 r M'$, and $P = O(r^3 M^2)$.
 
-   Evaluate each sub-call via the linear-precision CRT block-grouped matrix chain of [matrix_chain](quadrature_engine.md#quadrature_engine::lem::matrix_chain) (invoking [btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle) at precision $P_{\mathrm{lin}} = O(s)$) in bit time $2^{O_r(M / \sqrt{\log M})}$ and $\operatorname{poly}(M)$ space.
+   Evaluate each sub-call via the linear-precision CRT block-grouped matrix chain of [matrix_chain](quadrature_engine.md#quadrature_engine::lem::matrix_chain) (invoking [btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle) at precision $P_{\mathrm{lin}} = O(s)$) in bit time $2^{O_r(M / \sqrt{\log M})}$ and $\mathrm{poly}(M)$ space.
 
-   Compute the outer factor $\prod_{i \in I} \lambda_{\sigma_i}$ to $P_0$ fractional bits in $\operatorname{poly}(M)$ bit time and space by evaluating each factor via part 3 of [quad_decomp](quadrature_engine.md#quadrature_engine::lem::quad_decomp) to additive error $O_r(M^{-r} 2^{-P_0})$. Take the exact real part of each dyadic product and sum over aligned binary denominators in a single $O(r^3 M^2)$-bit signed integer accumulator, avoiding rounding drift and keeping each sub-call's scaling error below
+   Compute the outer factor $\prod_{i \in I} \lambda_{\sigma_i}$ to $P_0$ fractional bits in $\mathrm{poly}(M)$ bit time and space by evaluating each factor via part 3 of [quad_decomp](quadrature_engine.md#quadrature_engine::lem::quad_decomp) to additive error $O_r(M^{-r} 2^{-P_0})$. Take the exact real part of each dyadic product and sum over aligned binary denominators in a single $O(r^3 M^2)$-bit signed integer accumulator, avoiding rounding drift and keeping each sub-call's scaling error below
 
    $$2^{-P_0} \cdot 2^{C_1 r M' + C_2 r^2 M' + 1} < 2^{-20 r M'}.$$
 
@@ -90,7 +90,7 @@ and working space $\operatorname{poly}(M)$ bits, where implied constants depend 
 
    $$O_r\bigl(M^{13 r}\bigr) \cdot 2^{O_r(M / \sqrt{\log M})} = 2^{O_r(M / \sqrt{\log M})},$$
 
-   reusing $\operatorname{poly}(M)$ bits of working space across all outer sub-calls. $\blacksquare$
+   reusing $\mathrm{poly}(M)$ bits of working space across all outer sub-calls. $\blacksquare$
 
 ---
 
@@ -114,18 +114,18 @@ which equals $1$ precisely when every $a_i n + b_i$ is prime, establishing the i
 <a id="affine_counting::thm::affine_counting"></a>`thm::affine_counting` << [mtm_btn::def::mtm](mtm_btn.md#mtm_btn::def::mtm), [mtm_btn::as::btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle), [def::affine_counts](#affine_counting::def::affine_counts)
 
 **Theorem (Subexponential Affine Prime-Pattern Counting).**
-Under [btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle), fix $r \ge 1$, let $N \ge 1$, and let $a \in \mathbb{Z}_{> 0}^r$, $b \in \mathbb{Z}^r$, and $M \ge 3$ satisfy [affine_counts](#affine_counting::def::affine_counts). Then a deterministic MTM<sup>[mtm](mtm_btn.md#mtm_btn::def::mtm)</sup> computes $\pi_{a, b}(N)$ and $\Pi_{a, b}^{(1, \dots, 1)}(N)$ in bit time
-$$2^{O(M / \sqrt{\log M})} = 2^{o(M)}$$
-and working space $\operatorname{poly}(M)$ bits, with implied constants depending only on $r$.
+Under [btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle), fix $r \ge 1$, let $N \ge 1$, and let $a \in \mathbb{Z}_{> 0}^r$, $b \in \mathbb{Z}^r$, and $M \ge 3$ satisfy [affine_counts](#affine_counting::def::affine_counts). Then a deterministic MTM<sup>[mtm](mtm_btn.md#mtm_btn::def::mtm)</sup> computes $\pi_{a, b}(N)$ and $\Pi_{a, b}^{(1, \dots, 1)}(N)$ with worst-case cost
+$$\text{time } 2^{O(M / \sqrt{\log M})} = 2^{o(M)} \text{ bit operations}, \qquad \text{space } \mathrm{poly}(M) \text{ bits,}$$
+where implied constants depend only on $r$.
 
 **Proof.**
-Evaluating [coupled_eval](#affine_counting::lem::coupled_eval) once at $(j_1, \dots, j_r) = (1, \dots, 1)$ computes $\Pi_{a, b}^{(1, \dots, 1)}(N)$ directly in bit time $2^{O_r(M / \sqrt{\log M})}$ and $\operatorname{poly}(M)$ space.
+Evaluating [coupled_eval](#affine_counting::lem::coupled_eval) once at $(j_1, \dots, j_r) = (1, \dots, 1)$ computes $\Pi_{a, b}^{(1, \dots, 1)}(N)$ directly in bit time $2^{O_r(M / \sqrt{\log M})}$ and $\mathrm{poly}(M)$ space.
 
 For $\pi_{a, b}(N)$, iterate over all $M^r$ tuples $(j_1, \dots, j_r) \in \{1, \dots, M\}^r$, evaluate $\Pi_{a, b}^{(j_1, \dots, j_r)}(N)$ via [coupled_eval](#affine_counting::lem::coupled_eval), and accumulate the rational sum of [mobius_inv](#affine_counting::lem::mobius_inv) over common denominator $L_M^{2 r} \le 2^{4 r M}$ (from part 1 of [rounding](quadrature_engine.md#quadrature_engine::lem::rounding)). Because each correlation sum is at most $N \le 2^M$, each inversion coefficient has absolute value at most $1$, and there are $M^r$ terms, every signed partial numerator has magnitude at most $M^r N L_M^{2 r} \le 2^{(5 r + 1) M}$ and fits in a single $O(r M)$-bit integer accumulator. Dividing by $L_M^{2 r}$ returns $\pi_{a, b}(N)$ exactly by [mobius_inv](#affine_counting::lem::mobius_inv) in bit time
 
 $$M^r \cdot 2^{O_r(M / \sqrt{\log M})} = 2^{O_r(M / \sqrt{\log M})} = 2^{o(M)}$$
 
-and working space $\operatorname{poly}(M)$ bits. $\blacksquare$
+and working space $\mathrm{poly}(M)$ bits. $\blacksquare$
 
 ---
 
@@ -134,7 +134,7 @@ and working space $\operatorname{poly}(M)$ bits. $\blacksquare$
 **Corollary (Exact Prime Counting in Arithmetic Progressions).**
 Let $N \ge 2$, $q \ge 1$, and $1 \le k \le q$ be integers, and set $M := \max(3, \lfloor \log_2 \max(N, q) \rfloor + 1)$. Under [btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle), a deterministic MTM<sup>[mtm](mtm_btn.md#mtm_btn::def::mtm)</sup> computes
 $$\pi(N; q, k) := \#\bigl\{p \le N : p \text{ prime}, \; p \equiv k \pmod q\bigr\}$$
-in bit time $2^{O(M / \sqrt{\log M})} = \max(N, q)^{o(1)}$ and working space $\operatorname{poly}(M)$ bits.
+in bit time $2^{O(M / \sqrt{\log M})} = \max(N, q)^{o(1)}$ and working space $\mathrm{poly}(M)$ bits.
 
 **Proof.**
 If $N < k$, return $0$. If $g := \gcd(q, k) > 1$, every integer $m \equiv k \pmod q$ is divisible by $g$, so the only possible prime in the progression is $g$ itself; test primality of $g$ via AKS<sup>[AKS_2004](references.md#references::ref::AKS_2004)</sup> and return $1$ if $g$ is prime, $g \le N$, and $g \equiv k \pmod q$, and $0$ otherwise.
@@ -143,26 +143,26 @@ When $\gcd(q, k) = 1$, set
 $$N' := \biggl\lfloor \frac{N - k}{q} \biggr\rfloor + 1, \qquad r := 1, \qquad a_1 := q, \qquad b_1 := k - q.$$
 Then $a_1 n + b_1 = q (n - 1) + k$ maps $\{1, \dots, N'\}$ bijectively onto $\{m \in [1, N] : m \equiv k \pmod q\}$, and
 $$a_1 N' + |b_1| \le (N - k + q) + (q - k) = N + 2 q - 2 k < 3 \cdot 2^M < 2^{M + 2}.$$
-Hence [affine_counts](#affine_counting::def::affine_counts) holds at bit-length $M + 2$, and [affine_counting](#affine_counting::thm::affine_counting) computes $\pi(N; q, k) = \pi_{a, b}(N')$ in bit time $2^{O(M / \sqrt{\log M})}$ and working space $\operatorname{poly}(M)$ bits. $\blacksquare$
+Hence [affine_counts](#affine_counting::def::affine_counts) holds at bit-length $M + 2$, and [affine_counting](#affine_counting::thm::affine_counting) computes $\pi(N; q, k) = \pi_{a, b}(N')$ in bit time $2^{O(M / \sqrt{\log M})}$ and working space $\mathrm{poly}(M)$ bits. $\blacksquare$
 
 ---
 
 <a id="affine_counting::rem::alt_least_prime"></a>`rem::alt_least_prime` << [mtm_btn::def::mtm](mtm_btn.md#mtm_btn::def::mtm), [mtm_btn::as::btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle)
 
 **Remark (Independent Least-Prime Search via Exact Progression Counting).**
-Derived independently of the $F_{30}$ filter and CRT prime-power skipping, [pi_ap](#affine_counting::cor::pi_ap) yields a second deterministic MTM<sup>[mtm](mtm_btn.md#mtm_btn::def::mtm)</sup> algorithm under [btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle) computing $p(N, k)$ for coprime $1 \le k < N$ ($N \ge 2$, bit-length $M := \lfloor \log_2 N \rfloor + 1$) in bit time $2^{O(M / \sqrt{\log M})} = N^{o(1)}$ and working space $\operatorname{poly}(M)$ bits.
+Derived independently of the $F_{30}$ filter and CRT prime-power skipping, [pi_ap](#affine_counting::cor::pi_ap) yields a second deterministic MTM<sup>[mtm](mtm_btn.md#mtm_btn::def::mtm)</sup> algorithm under [btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle) computing $p(N, k)$ for coprime $1 \le k < N$ ($N \ge 2$, bit-length $M := \lfloor \log_2 N \rfloor + 1$) in bit time $2^{O(M / \sqrt{\log M})} = N^{o(1)}$ and working space $\mathrm{poly}(M)$ bits.
 
 **Proof.**
 Starting at $T \gets \max(2, k)$, while $\pi(T; N, k) = 0$ (evaluated by [pi_ap](#affine_counting::cor::pi_ap)), update $T \gets 2 T$. By Xylouris's unconditional Linnik theorem<sup>[Xylouris_2018](references.md#references::ref::Xylouris_2018)</sup>, $p(N, k) \le C_0 N^5$ for an absolute constant $C_0 \ge 1$, so the doubling loop halts at $T < 2 p(N, k) \le 2 C_0 N^5$ in $O(M)$ calls at bit-length $O(M)$.
 
-Because $T \mapsto \pi(T; N, k)$ is non-decreasing and first becomes positive at $p(N, k)$, binary search on $[\max(2, k), T]$ for the least integer $m^*$ with $\pi(m^*; N, k) > 0$ returns $p(N, k)$ in $O(M)$ further calls to [pi_ap](#affine_counting::cor::pi_ap), taking $O(M) \cdot 2^{O(M / \sqrt{\log M})} = 2^{O(M / \sqrt{\log M})}$ bit time and reusing $\operatorname{poly}(M)$ working space. $\blacksquare$
+Because $T \mapsto \pi(T; N, k)$ is non-decreasing and first becomes positive at $p(N, k)$, binary search on $[\max(2, k), T]$ for the least integer $m^*$ with $\pi(m^*; N, k) > 0$ returns $p(N, k)$ in $O(M)$ further calls to [pi_ap](#affine_counting::cor::pi_ap), taking $O(M) \cdot 2^{O(M / \sqrt{\log M})} = 2^{O(M / \sqrt{\log M})}$ bit time and reusing $\mathrm{poly}(M)$ working space. $\blacksquare$
 
 ---
 
 <a id="affine_counting::cor::twin_tuples"></a>`cor::twin_tuples` << [mtm_btn::def::mtm](mtm_btn.md#mtm_btn::def::mtm), [mtm_btn::as::btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle), [def::affine_counts](#affine_counting::def::affine_counts)
 
 **Corollary (Twin Primes and Prime $r$-Tuples).**
-Fix $r \ge 1$, $a \in \mathbb{Z}_{> 0}^r$, and $b \in \mathbb{Z}^r$ (for example, twin primes $\{n, n + 2\}$ or Sophie Germain primes $\{n, 2 n + 1\}$). Under [btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle), given $N \ge 2$ with $M := \max(3, \lfloor \log_2 N \rfloor + 1)$, a deterministic MTM<sup>[mtm](mtm_btn.md#mtm_btn::def::mtm)</sup> performs the following in bit time $2^{O(M / \sqrt{\log M})} = N^{o(1)}$ and working space $\operatorname{poly}(M)$ bits (with implied constants depending only on $r, a, b$):
+Fix $r \ge 1$, $a \in \mathbb{Z}_{> 0}^r$, and $b \in \mathbb{Z}^r$ (for example, twin primes $\{n, n + 2\}$ or Sophie Germain primes $\{n, 2 n + 1\}$). Under [btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle), given $N \ge 2$ with $M := \max(3, \lfloor \log_2 N \rfloor + 1)$, a deterministic MTM<sup>[mtm](mtm_btn.md#mtm_btn::def::mtm)</sup> performs the following in bit time $2^{O(M / \sqrt{\log M})} = N^{o(1)}$ and working space $\mathrm{poly}(M)$ bits (with implied constants depending only on $r, a, b$):
 
 1. *(Exact count.)* Computes $\pi_{a, b}(N)$.
 2. *(Dyadic search.)* Whenever $\pi_{a, b}(2 N) > \pi_{a, b}(N - 1)$, outputs the least $n \in [N, 2 N]$ such that $a_1 n + b_1, \dots, a_r n + b_r$ are all prime.
@@ -182,7 +182,7 @@ Fix $r \ge 1$, $a \in \mathbb{Z}_{> 0}^r$, and $b \in \mathbb{Z}^r$ (for example
 **Corollary (Goldbach Partition Counts and Minimal Pair Search).**
 Let $N \ge 4$ be even with $M := \lfloor \log_2 N \rfloor + 1 \ge 3$, let $2 \le N_0 \le \lfloor N / 2 \rfloor$, and define
 $$G(N; N_0) := \#\bigl\{2 \le n_1 \le N_0 : n_1 \text{ and } N - n_1 \text{ are prime}\bigr\}, \qquad G(N) := G\bigl(N; \lfloor N / 2 \rfloor\bigr).$$
-Under [btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle), a deterministic MTM<sup>[mtm](mtm_btn.md#mtm_btn::def::mtm)</sup> computes $G(N; N_0)$, $G(N)$, and, whenever $G(N) > 0$, the lexicographically least prime pair $(p, q)$ with $p \le q$ and $p + q = N$, in bit time $2^{O(M / \sqrt{\log M})} = N^{o(1)}$ and working space $\operatorname{poly}(M)$ bits.
+Under [btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle), a deterministic MTM<sup>[mtm](mtm_btn.md#mtm_btn::def::mtm)</sup> computes $G(N; N_0)$, $G(N)$, and, whenever $G(N) > 0$, the lexicographically least prime pair $(p, q)$ with $p \le q$ and $p + q = N$, in bit time $2^{O(M / \sqrt{\log M})} = N^{o(1)}$ and working space $\mathrm{poly}(M)$ bits.
 
 **Proof.**
 Let $M_0 \ge 16$ be a sufficiently large absolute constant, handling $M < M_0$ directly in $O(1)$ bit time. For $M \ge M_0$, repeat the constructions of [coupled_eval](#affine_counting::lem::coupled_eval) and [mobius_inv](#affine_counting::lem::mobius_inv) for $r = 2$ at wire bit-width $M' = M + 1$, replacing the affine relations $a_i n + b_i$ by the overflow-free additive coupling $n_1 + n_2 = N$ and range $2 \le n_1 \le N_0$ from parts 2 and 3 of [basic_gadgets](mtm_btn.md#mtm_btn::lem::basic_gadgets), together with the $O(M')$-edge exact powering gadgets $y_1^{j_1} = n_1$ and $y_2^{j_2} = n_2$ from part 1 of [power_gadget](fft_mul_gadget.md#fft_mul_gadget::lem::power_gadget) for $1 \le j_1, j_2 \le M$.
@@ -191,9 +191,9 @@ Because $n_1$ fixes $n_2 = N - n_1 \in [2, N - 2]$ and $N < 2^M < 2^{M'}$, the s
 
 For each fixed pair $(j_1, j_2) \in \{1, \dots, M\}^2$, at most $4$ pairs satisfy $y_1 \in \{2, 3\}$ or $y_2 \in \{2, 3\}$. Deduplicate these candidates, verify $n_1 \in [2, N_0]$, $n_2 \ge 2$, and that each $n_i = p_i^{\nu_i}$ is a prime power with $j_i \mid \nu_i$ via Bernstein's perfect-power test<sup>[Bernstein_1998](references.md#references::ref::Bernstein_1998)</sup> and AKS<sup>[AKS_2004](references.md#references::ref::AKS_2004)</sup>, and sum their exact contributions.
 
-On the remaining pairs with $y_1, y_2 \ge 4$, the identical four-subset quadrature, linear-precision CRT matrix-chain, and $L_M^2$-rounding analysis evaluates each weighted sum in bit time $2^{O(M / \sqrt{\log M})}$ and $\operatorname{poly}(M)$ space.
+On the remaining pairs with $y_1, y_2 \ge 4$, the identical four-subset quadrature, linear-precision CRT matrix-chain, and $L_M^2$-rounding analysis evaluates each weighted sum in bit time $2^{O(M / \sqrt{\log M})}$ and $\mathrm{poly}(M)$ space.
 
-Full coordinatewise Möbius inversion over the $M^2$ pairs $(j_1, j_2) \in \{1, \dots, M\}^2$ returns $G(N; N_0)$ in bit time $2^{O(M / \sqrt{\log M})}$ and $\operatorname{poly}(M)$ working space. Setting $N_0 = \lfloor N / 2 \rfloor$ gives $G(N)$ with multiplicity $1$ at $p = q = N / 2$, and $O(M)$ binary-search calls on $G(N; N_0) > 0$ over $N_0 \in [2, \lfloor N / 2 \rfloor]$ find the lexicographically least prime pair $(p, N - p)$. $\blacksquare$
+Full coordinatewise Möbius inversion over the $M^2$ pairs $(j_1, j_2) \in \{1, \dots, M\}^2$ returns $G(N; N_0)$ in bit time $2^{O(M / \sqrt{\log M})}$ and $\mathrm{poly}(M)$ working space. Setting $N_0 = \lfloor N / 2 \rfloor$ gives $G(N)$ with multiplicity $1$ at $p = q = N / 2$, and $O(M)$ binary-search calls on $G(N; N_0) > 0$ over $N_0 \in [2, \lfloor N / 2 \rfloor]$ find the lexicographically least prime pair $(p, N - p)$. $\blacksquare$
 
 ---
 
@@ -202,7 +202,7 @@ Full coordinatewise Möbius inversion over the $M^2$ pairs $(j_1, j_2) \in \{1, 
 **Remark (Multiplicative Summatory Functions via Strict Sub-Networks).**
 For any integer $N \ge 2$ with bit-length $M := \lfloor \log_2 N \rfloor + 1$, strict sub-networks of the linear-edge framework (requiring neither logarithmic weights nor Möbius inversion) compute the four classical multiplicative summatory functions
 $$\sum_{d \le N} \mu(d), \qquad \sum_{d^2 m \le N} \mu(d), \qquad \sum_{d m \le N} 1, \qquad \sum_{d \le N} \varphi(d)$$
-on a deterministic MTM<sup>[mtm](mtm_btn.md#mtm_btn::def::mtm)</sup> under [btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle) in bit time $2^{O(M / \sqrt{\log M})} = N^{o(1)}$ and working space $\operatorname{poly}(M)$ bits.
+on a deterministic MTM<sup>[mtm](mtm_btn.md#mtm_btn::def::mtm)</sup> under [btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle) in bit time $2^{O(M / \sqrt{\log M})} = N^{o(1)}$ and working space $\mathrm{poly}(M)$ bits.
 
 **Proof.**
 Handle bounded $M < M_0$ (for a sufficiently large absolute constant $M_0 \ge 16$) directly in $O(1)$ bit time. For $M \ge M_0$, work on $M' := M + 1$-bit wires using [basic_gadgets](mtm_btn.md#mtm_btn::lem::basic_gadgets) and [fft_mul](fft_mul_gadget.md#fft_mul_gadget::prop::fft_mul):
@@ -221,4 +221,4 @@ Handle bounded $M < M_0$ (for a sufficiently large absolute constant $M_0 \ge 16
 4. **Totient sum $\sum_{d \le N} \varphi(d)$.**
    Separate the $d = 1$ boundary term $+1$. For $2 \le d \le N$, part 1 of [bezout_witness](mtm_btn.md#mtm_btn::lem::bezout_witness) bijects coprime residues $1 \le h < d$ onto bounded Bézout tuples $(h, u, v)$, so $\sum_{2 \le d \le N} \varphi(d) \le N^2 < 2^{2 M'}$ equals the unweighted contraction of the Bézout indicator BTN over $\mathbb{Z} / 2^{2 M'} \mathbb{Z}$ via [btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle).
 
-Every case runs in bit time $2^{O(M / \sqrt{\log M})}$ and $\operatorname{poly}(M)$ working space. $\blacksquare$
+Every case runs in bit time $2^{O(M / \sqrt{\log M})}$ and $\mathrm{poly}(M)$ working space. $\blacksquare$

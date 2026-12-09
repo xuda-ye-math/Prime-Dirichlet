@@ -13,7 +13,7 @@ This module analyzes the classical sequential Miller–Bach search algorithm for
 <a id="grh_ap::as::grh_oracle"></a>`as::grh_oracle` << [mtm_btn::def::mtm](mtm_btn.md#mtm_btn::def::mtm)
 
 **Assumption (Dirichlet GRH Oracle and Imported Consequences).**
-Every zero $\rho$ with $0 < \operatorname{Re}(\rho) < 1$ of the Riemann zeta function $\zeta(s)$ and of every primitive Dirichlet $L$-function $L(s, \chi)$ over $\mathbb{Q}$ satisfies $\operatorname{Re}(\rho) = 1/2$<sup>[GRH_Lean_2026](references.md#references::ref::GRH_Lean_2026)</sup>. The proofs in this module are relative to Dirichlet GRH together with its two classical explicit analytic consequences from the literature:
+Every zero $\rho$ with $0 < \mathrm{Re}(\rho) < 1$ of the Riemann zeta function $\zeta(s)$ and of every primitive Dirichlet $L$-function $L(s, \chi)$ over $\mathbb{Q}$ satisfies $\mathrm{Re}(\rho) = 1/2$<sup>[GRH_Lean_2026](references.md#references::ref::GRH_Lean_2026)</sup>. The proofs in this module are relative to Dirichlet GRH together with its two classical explicit analytic consequences from the literature:
 
 1. *(Imported conditional Linnik bound.)* Under Dirichlet GRH, for all coprime $1 \le k < N$ with $N \ge 2$, $p(N, k) < 2 (N \log N)^2$<sup>[Bach_Sorenson_1996](references.md#references::ref::Bach_Sorenson_1996)</sup>, and for all $N > 3$, $p(N, k) \le (\varphi(N) \log N)^2$<sup>[Lamzouri_Li_Soundararajan_2015](references.md#references::ref::Lamzouri_Li_Soundararajan_2015)</sup>.
 2. *(Imported Miller–Bach witness bound.)* For every odd composite integer $n > 2$, the bases $a \in (\mathbb{Z} / n \mathbb{Z})^\times$ passing the strong probable prime test modulo $n$ lie in a proper subgroup of $(\mathbb{Z} / n \mathbb{Z})^\times$<sup>[Miller_1976](references.md#references::ref::Miller_1976)</sup>; under Dirichlet GRH, every proper subgroup of $(\mathbb{Z} / n \mathbb{Z})^\times$ omits a positive integer strictly below $2 (\log n)^2$<sup>[Bach_1990](references.md#references::ref::Bach_1990)</sup>.
@@ -80,9 +80,9 @@ and linear working space $O(M)$ bits.
 <a id="grh_ap::thm::grh_least_prime"></a>`thm::grh_least_prime` << [mtm_btn::def::mtm](mtm_btn.md#mtm_btn::def::mtm), [mtm_btn::as::tape_mul](mtm_btn.md#mtm_btn::as::tape_mul), [as::grh_oracle](#grh_ap::as::grh_oracle)
 
 **Theorem (Deterministic GRH Least-Prime Algorithm in Linear Space).**
-Under [grh_oracle](#grh_ap::as::grh_oracle) and [tape_mul](mtm_btn.md#mtm_btn::as::tape_mul), given coprime integers $1 \le k < N$ with $N \ge 2$, bit-length $M = \lfloor \log_2 N \rfloor + 1$, and any fixed $0 \le \kappa < 1/2$, a deterministic MTM<sup>[mtm](mtm_btn.md#mtm_btn::def::mtm)</sup> computes $p(N, k)$ in linear working space $O(M)$ bits and bit time $T_{\mathrm{scan}}(N, k)$ bounded by
-$$T_{\mathrm{scan}}(N, k) = O\biggl(\frac{N M^5}{\log M} M_{\mathbb{Z}}(M)\biggr) = O_\kappa\biggl(\frac{N M^6}{(\log M)^\kappa}\biggr),$$
-and in particular $T_{\mathrm{scan}}(N, k) \le N^{1 + o(1)}$.
+Under [grh_oracle](#grh_ap::as::grh_oracle) and [tape_mul](mtm_btn.md#mtm_btn::as::tape_mul), given coprime integers $1 \le k < N$ with $N \ge 2$, bit-length $M = \lfloor \log_2 N \rfloor + 1$, and any fixed $0 \le \kappa < 1/2$, a deterministic MTM<sup>[mtm](mtm_btn.md#mtm_btn::def::mtm)</sup> computes $p(N, k)$ with worst-case cost
+$$\text{time } O\left(\frac{N M^5}{\log M} M_{\mathbb{Z}}(M)\right) = O_\kappa\left(\frac{N M^6}{(\log M)^\kappa}\right) \text{ bit operations}, \qquad \text{space } O(M) \text{ bits.}$$
+In particular, its worst-case bit time is $N^{1 + o(1)}$.
 
 **Proof.**
 
@@ -98,8 +98,8 @@ and in particular $T_{\mathrm{scan}}(N, k) \le N^{1 + o(1)}$.
 
    $$t^* \le \frac{p(N, k)}{N} = O(N M^2), \qquad \lfloor \log_2 n \rfloor + 1 \le \lfloor \log_2 p(N, k) \rfloor + 1 = O(M).$$
 
-   Each of the $t^* + 1 = O(N M^2)$ candidates costs $O(M)$ bit operations for the addition and $\{2, 3\}$-filter plus at most $O(M^3 M_{\mathbb{Z}}(M) / \log M) = O_\kappa(M^4 / (\log M)^\kappa)$ bit operations by [miller_bach_cert](#grh_ap::lem::miller_bach_cert), reusing the same $O(M)$ bits of working space across all iterations. Multiplying $O(N M^2)$ candidates by the per-candidate bound yields
+   Each of the $t^* + 1 = O(N M^2)$ candidates costs $O(M)$ bit operations for the addition and $\{2, 3\}$-filter plus at most $O(M^3 M_{\mathbb{Z}}(M) / \log M) = O_\kappa(M^4 / (\log M)^\kappa)$ bit operations by [miller_bach_cert](#grh_ap::lem::miller_bach_cert), reusing the same $O(M)$ bits of working space across all iterations. Multiplying $O(N M^2)$ candidates by the per-candidate bound yields a total bit-time bound of
 
-   $$T_{\mathrm{scan}}(N, k) = O(N M^2) \cdot O\biggl(\frac{M^3}{\log M} M_{\mathbb{Z}}(M)\biggr) = O\biggl(\frac{N M^5}{\log M} M_{\mathbb{Z}}(M)\biggr) = O_\kappa\biggl(\frac{N M^6}{(\log M)^\kappa}\biggr),$$
+   $$O(N M^2) \cdot O\left(\frac{M^3}{\log M} M_{\mathbb{Z}}(M)\right) = O\left(\frac{N M^5}{\log M} M_{\mathbb{Z}}(M)\right) = O_\kappa\left(\frac{N M^6}{(\log M)^\kappa}\right),$$
 
-   which implies $T_{\mathrm{scan}}(N, k) \le N^{1 + o(1)}$ for fixed $0 \le \kappa < 1/2$, in linear working space $O(M)$ bits. $\blacksquare$
+   which is $N^{1 + o(1)}$ for fixed $0 \le \kappa < 1/2$, in linear working space $O(M)$ bits. $\blacksquare$

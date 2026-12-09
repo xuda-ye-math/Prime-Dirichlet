@@ -8,7 +8,7 @@ imports:
 
 # Subexponential Algorithm for Dirichlet's Least Prime
 
-This module proves the deterministic $2^{O(M / \sqrt{\log M})} = N^{o(1)}$ least-prime algorithm in $\operatorname{poly}(M)$ working space using the Linear-Precision BTN Contraction Oracle alone (without Dirichlet GRH). It introduces the monotone $8$-term prime-power filter $F_{30}(T; N, k)$, evaluates its constituent weighted progression sums $\Pi_j(T; N, k)$ via linear-edge BTNs and CRT block-grouped matrix chains, bounds the surviving composite prime powers $p^\nu$ ($\nu \ge 7$) below Xylouris's Linnik horizon via Chinese Remainder Theorem root counting, and combines exponential doubling, binary search, and AKS primality testing.
+This module proves the deterministic $2^{O(M / \sqrt{\log M})} = N^{o(1)}$ least-prime algorithm in $\mathrm{poly}(M)$ working space using the Linear-Precision BTN Contraction Oracle alone (without Dirichlet GRH). It introduces the monotone $8$-term prime-power filter $F_{30}(T; N, k)$, evaluates its constituent weighted progression sums $\Pi_j(T; N, k)$ via linear-edge BTNs and CRT block-grouped matrix chains, bounds the surviving composite prime powers $p^\nu$ ($\nu \ge 7$) below Xylouris's Linnik horizon via Chinese Remainder Theorem root counting, and combines exponential doubling, binary search, and AKS primality testing.
 
 ---
 
@@ -41,14 +41,14 @@ Because $30 = 2 \cdot 3 \cdot 5$, every $\nu \in \{2, 3, 4, 5, 6\}$ shares a pri
 <a id="least_prime_ap::lem::eval_Pi_j"></a>`lem::eval_Pi_j` << [mtm_btn::def::mtm](mtm_btn.md#mtm_btn::def::mtm), [mtm_btn::as::btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle), [def::F30_filter](#least_prime_ap::def::F30_filter)
 
 **Lemma (Subexponential Evaluation of $\Pi_j(T; N, k)$).**
-Let $1 \le k < N$ be coprime with $N \ge 2$, let $T \ge 1$ be an integer, let $j \mid 30$, and set $M_T := \max(M, \lfloor \log_2 T \rfloor + 1)$. Under [btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle), a deterministic MTM<sup>[mtm](mtm_btn.md#mtm_btn::def::mtm)</sup> computes the exact rational value $\Pi_j(T; N, k)$<sup>[F30_filter](#least_prime_ap::def::F30_filter)</sup> in bit time $2^{O(M_T / \sqrt{\log M_T})}$ and working space $\operatorname{poly}(M_T)$ bits.
+Let $1 \le k < N$ be coprime with $N \ge 2$, let $T \ge 1$ be an integer, let $j \mid 30$, and set $M_T := \max(M, \lfloor \log_2 T \rfloor + 1)$. Under [btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle), a deterministic MTM<sup>[mtm](mtm_btn.md#mtm_btn::def::mtm)</sup> computes the exact rational value $\Pi_j(T; N, k)$<sup>[F30_filter](#least_prime_ap::def::F30_filter)</sup> in bit time $2^{O(M_T / \sqrt{\log M_T})}$ and working space $\mathrm{poly}(M_T)$ bits.
 
 **Proof.**
 
 1. **Base cases, bit-width padding, and von Mangoldt decomposition.**
    If $T < 2^j$, the sum defining $\Pi_j(T; N, k)$ is empty, so return $0$. Let $M_0 \ge 16$ be a sufficiently large absolute constant such that, at size parameter $s = M'$ below, the degree hypothesis $\Delta(G) \le \lceil (M')^{9/10} \rceil$ of [btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle), the threshold $s_0(1)$ of [matrix_chain](quadrature_engine.md#quadrature_engine::lem::matrix_chain), and the final $1 / (4 L_{M'})$ rounding-error bounds hold for all $M' \ge M_0$. If $M_T < M_0$, evaluate $\Pi_j(T; N, k)$ directly in $O(1)$ bit time.
 
-   Assume now $M_T \ge M_0$. Compute $U := \lfloor T^{1 / j} \rfloor$ by binary search over $[1, T]$ in $\operatorname{poly}(M_T)$ bit time, and set the padded wire bit-width
+   Assume now $M_T \ge M_0$. Compute $U := \lfloor T^{1 / j} \rfloor$ by binary search over $[1, T]$ in $\mathrm{poly}(M_T)$ bit time, and set the padded wire bit-width
 
    $$M' := \max\bigl(\lfloor \log_2 U \rfloor + 1, M, M_0\bigr) + 1 \le M_T + 1 = O(M_T),$$
 
@@ -64,9 +64,9 @@ Let $1 \le k < N$ be coprime with $N \ge 2$, let $T \ge 1$ be an integer, let $j
    $$\Sigma^{(j)} := \sum_{\substack{4 \le n \le U, \; n^j \equiv k \pmod N \\ d m = n, \; d, m \ge 2}} \mu(d) \frac{\log m}{\log n}.$$
 
 2. **Exact computation of $S_1^{(j)}$.**
-   If $j = 1$, a single integer division computes $S_1^{(1)}$ in $O(M_{\mathbb{Z}}(M_T)) = \operatorname{poly}(M_T)$ bit time (using $M_{\mathbb{Z}}$ from [mtm](mtm_btn.md#mtm_btn::def::mtm)). For $j \ge 2$ with $j \mid 30$, build an unweighted indicator BTN over $M'$-bit wires enforcing $4 \le n \le U$ via part 3 of [basic_gadgets](mtm_btn.md#mtm_btn::lem::basic_gadgets) and $n^j \equiv k \pmod N$ via part 2 of [power_gadget](fft_mul_gadget.md#fft_mul_gadget::lem::power_gadget).
+   If $j = 1$, a single integer division computes $S_1^{(1)}$ in $O(M_{\mathbb{Z}}(M_T)) = \mathrm{poly}(M_T)$ bit time (using $M_{\mathbb{Z}}$ from [mtm](mtm_btn.md#mtm_btn::def::mtm)). For $j \ge 2$ with $j \mid 30$, build an unweighted indicator BTN over $M'$-bit wires enforcing $4 \le n \le U$ via part 3 of [basic_gadgets](mtm_btn.md#mtm_btn::lem::basic_gadgets) and $n^j \equiv k \pmod N$ via part 2 of [power_gadget](fft_mul_gadget.md#fft_mul_gadget::lem::power_gadget).
 
-   Since $j \le 30 = O(1)$, this BTN has $O(M') = O(M_T)$ edges and maximum degree $O(\sqrt{M' \log M'}) \le \lceil (M')^{9/10} \rceil$. Because $0 \le S_1^{(j)} \le U < 2^{M'} < 2^{2 M'}$, contracting over $\mathbb{Z} / 2^{2 M'} \mathbb{Z}$ via [btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle) (which obeys $2 M' = 2 s$) returns $S_1^{(j)}$ without wrap-around in bit time $2^{O(M_T / \sqrt{\log M_T})}$ and $\operatorname{poly}(M_T)$ space.
+   Since $j \le 30 = O(1)$, this BTN has $O(M') = O(M_T)$ edges and maximum degree $O(\sqrt{M' \log M'}) \le \lceil (M')^{9/10} \rceil$. Because $0 \le S_1^{(j)} \le U < 2^{M'} < 2^{2 M'}$, contracting over $\mathbb{Z} / 2^{2 M'} \mathbb{Z}$ via [btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle) (which obeys $2 M' = 2 s$) returns $S_1^{(j)}$ without wrap-around in bit time $2^{O(M_T / \sqrt{\log M_T})}$ and $\mathrm{poly}(M_T)$ space.
 
 3. **Indicator BTN and quadrature expansion of $\Sigma^{(j)}$.**
    Substituting part 2 of [bezout_witness](mtm_btn.md#mtm_btn::lem::bezout_witness) expresses $\Sigma^{(j)}$ as the sum of $W(d, h, m, n)$<sup>[quad_weight](quadrature_engine.md#quadrature_engine::def::quad_weight)</sup> over all tuples $(n, d, m, h, u, v)$ obeying $4 \le n \le U$, $n^j \equiv k \pmod N$, $d m = n$ with $d, m \ge 2$, $1 \le h < d$, and the bounded Bézout conditions $1 \le u < d$, $0 \le v < h$, $u h = v d + 1$.
@@ -80,11 +80,11 @@ Let $1 \le k < N$ be coprime with $N \ge 2$, let $T \ge 1$ be an integer, let $j
    Here $n \ge 4$ ensures $\ell_n \ge 2$ and $d, m \ge 2$ ensure $\ell_d, \ell_m \ge 1$. Applying [quad_decomp](quadrature_engine.md#quadrature_engine::lem::quad_decomp) with $r = 1$ and $P_1 = 20 M'$ to each box yields $O((M')^{13})$ outer sub-calls with $|\lambda_\sigma| = O(M')$.
 
 4. **Linear-precision CRT matrix chain, error budget, and exact rounding.**
-   By part 2 of [quad_decomp](quadrature_engine.md#quadrature_engine::lem::quad_decomp), the partial product is bounded by $\exp(42 P_1) = \exp(840 M') < 2^{1212 M'}$ (using $840 \log_2 e < 1212$). Together with part 3 of [quad_decomp](quadrature_engine.md#quadrature_engine::lem::quad_decomp) at $P_2 = P_0 + 3 = \operatorname{poly}(M')$, each sub-call satisfies [matrix_chain](quadrature_engine.md#quadrature_engine::lem::matrix_chain) at bit-width $M'$ and size parameter $s = M'$ with fixed integer constants $C_1 = 3$, $C_2 = 1212$, $C_3 = 20$, $K = 4 M'$, $P_1 = 20 M'$, and $P = O((M')^2)$.
+   By part 2 of [quad_decomp](quadrature_engine.md#quadrature_engine::lem::quad_decomp), the partial product is bounded by $\exp(42 P_1) = \exp(840 M') < 2^{1212 M'}$ (using $840 \log_2 e < 1212$). Together with part 3 of [quad_decomp](quadrature_engine.md#quadrature_engine::lem::quad_decomp) at $P_2 = P_0 + 3 = \mathrm{poly}(M')$, each sub-call satisfies [matrix_chain](quadrature_engine.md#quadrature_engine::lem::matrix_chain) at bit-width $M'$ and size parameter $s = M'$ with fixed integer constants $C_1 = 3$, $C_2 = 1212$, $C_3 = 20$, $K = 4 M'$, $P_1 = 20 M'$, and $P = O((M')^2)$.
 
-   Evaluate each sub-call via the linear-precision CRT block-grouped reduction of [matrix_chain](quadrature_engine.md#quadrature_engine::lem::matrix_chain) (invoking [btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle) at precision $P_{\mathrm{lin}} = O(M')$) in bit time $2^{O(M' / \sqrt{\log M'})}$ and $\operatorname{poly}(M')$ working space.
+   Evaluate each sub-call via the linear-precision CRT block-grouped reduction of [matrix_chain](quadrature_engine.md#quadrature_engine::lem::matrix_chain) (invoking [btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle) at precision $P_{\mathrm{lin}} = O(M')$) in bit time $2^{O(M' / \sqrt{\log M'})}$ and $\mathrm{poly}(M')$ working space.
 
-   Evaluate $\lambda_\sigma$ via part 3 of [quad_decomp](quadrature_engine.md#quadrature_engine::lem::quad_decomp) to $P_0$ fractional bits in $\operatorname{poly}(M')$ bit time and space, take the exact real part $\operatorname{Re}(\widehat{\lambda}_\sigma \widehat{S}_\sigma)$ of each dyadic product (since projection onto $\mathbb{R}$ does not increase error and [rounding](quadrature_engine.md#quadrature_engine::lem::rounding) uses only the real part), and sum over aligned binary denominators in a single $O((M')^2)$-bit signed integer accumulator. This avoids rounding drift across sub-calls and keeps each sub-call's scaling error below
+   Evaluate $\lambda_\sigma$ via part 3 of [quad_decomp](quadrature_engine.md#quadrature_engine::lem::quad_decomp) to $P_0$ fractional bits in $\mathrm{poly}(M')$ bit time and space, take the exact real part $\mathrm{Re}(\widehat{\lambda}_\sigma \widehat{S}_\sigma)$ of each dyadic product (since projection onto $\mathbb{R}$ does not increase error and [rounding](quadrature_engine.md#quadrature_engine::lem::rounding) uses only the real part), and sum over aligned binary denominators in a single $O((M')^2)$-bit signed integer accumulator. This avoids rounding drift across sub-calls and keeps each sub-call's scaling error below
 
    $$2^{-P_0} \cdot 2^{(C_1 + C_2) M' + 1} < 2^{-20 M'}.$$
 
@@ -96,7 +96,7 @@ Let $1 \le k < N$ be coprime with $N \ge 2$, let $T \ge 1$ be an integer, let $j
 
    $$O\bigl((M')^{13}\bigr) \cdot 2^{O(M' / \sqrt{\log M'})} = 2^{O(M_T / \sqrt{\log M_T})},$$
 
-   reusing $\operatorname{poly}(M_T)$ bits of working space across all outer sub-calls. $\blacksquare$
+   reusing $\mathrm{poly}(M_T)$ bits of working space across all outer sub-calls. $\blacksquare$
 
 ---
 
@@ -135,9 +135,8 @@ Every prime power $p^\nu \le T \le A N^5$ has exponent $\nu \le \lfloor \log_2 T
 <a id="least_prime_ap::thm::btn_least_prime"></a>`thm::btn_least_prime` << [mtm_btn::def::mtm](mtm_btn.md#mtm_btn::def::mtm), [mtm_btn::as::btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle)
 
 **Theorem (Subexponential Least-Prime Search via BTN Contraction).**
-Under [btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle) (without invoking Dirichlet GRH), given coprime integers $1 \le k < N$ with $N \ge 2$ and bit-length $M = \lfloor \log_2 N \rfloor + 1$, a deterministic MTM<sup>[mtm](mtm_btn.md#mtm_btn::def::mtm)</sup> computes $p(N, k)$ in bit time
-$$2^{O(M / \sqrt{\log M})} = N^{o(1)}$$
-and working space $\operatorname{poly}(M)$ bits.
+Under [btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle) (without invoking Dirichlet GRH), given coprime integers $1 \le k < N$ with $N \ge 2$ and bit-length $M = \lfloor \log_2 N \rfloor + 1$, a deterministic MTM<sup>[mtm](mtm_btn.md#mtm_btn::def::mtm)</sup> computes $p(N, k)$ with worst-case cost
+$$\text{time } 2^{O(M / \sqrt{\log M})} = N^{o(1)} \text{ bit operations}, \qquad \text{space } \mathrm{poly}(M) \text{ bits.}$$
 
 **Proof.**
 
@@ -162,8 +161,8 @@ and working space $\operatorname{poly}(M)$ bits.
 2. **Bit-time and working-space bounds.**
    Every composite jump point $m^*$ satisfies $m^* < p(N, k) \le 2 C_0 N^5$, $m^* \equiv k \pmod N$, and $m^* = p^\nu$ with $\nu \ge 7$. By [ap_skip](#least_prime_ap::lem::ap_skip) with the absolute constant $A = 2 C_0$, the outer loop executes at most $1 + 2^{O(M \log\log M / \log M)}$ iterations, and [doubling_ceiling](#least_prime_ap::ineq::doubling_ceiling) gives $M_T := \max(M, \lfloor \log_2 T \rfloor + 1) = O(M)$ uniformly for $N \ge 16$.
 
-   Each outer iteration performs $O(M)$ evaluations of $F_{30}$ (at most $8$ calls to [eval_Pi_j](#least_prime_ap::lem::eval_Pi_j) each) plus one $\operatorname{poly}(M)$-time AKS check, reusing $\operatorname{poly}(M)$ bits of working space. Since $\log\log M / \log M = o(1 / \sqrt{\log M})$, total bit time is
+   Each outer iteration performs $O(M)$ evaluations of $F_{30}$ (at most $8$ calls to [eval_Pi_j](#least_prime_ap::lem::eval_Pi_j) each) plus one $\mathrm{poly}(M)$-time AKS check, reusing $\mathrm{poly}(M)$ bits of working space. Since $\log\log M / \log M = o(1 / \sqrt{\log M})$, total bit time is
 
    $$2^{O(M \log\log M / \log M)} \cdot O(M) \cdot 2^{O(M / \sqrt{\log M})} = 2^{O(M / \sqrt{\log M})} = N^{o(1)},$$
 
-   in working space $\operatorname{poly}(M)$ bits. $\blacksquare$
+   in working space $\mathrm{poly}(M)$ bits. $\blacksquare$

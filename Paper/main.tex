@@ -92,7 +92,7 @@ Unconditionally, the peer-reviewed Linnik bound $L < 5$ of \citet{xylouris2018li
 
 This paper studies two complementary deterministic MTM algorithms for $p(N, k)$ and extends the underlying tensor-contraction framework to exact affine prime-pattern counting. We package Dirichlet GRH (cf.~\citep{grh2026lean}) and the quantitative linear-precision Boolean tensor contraction theorem of \citet{openai2026eth} as named oracles (Oracles~\ref{ora:grh} and~\ref{ora:btn}) and track explicitly which oracle each construction invokes. While \citet{grh2026lean} reports a machine-checked Lean~4 formalization of Dirichlet GRH and \citet{openai2026eth} provides a Lean~4 formalization of exact counting for bounded-width $k$-CNF formulas at a weaker quantitative exponent, our algorithmic bounds treat Oracles~\ref{ora:grh} and~\ref{ora:btn} as explicit mathematical hypotheses.
 
-As a classical baseline combining prior GRH bounds \citep{miller1976riemann,bach1990explicit,bach1996explicit,lamzouri2015conditional} with segmented sieving and linear-space tape multiplication \citep{openai2026tapes}, we analyze the sequential Miller--Bach scan (Algorithms~\ref{alg:grh-ap} and~\ref{alg:miller-bach}, Theorem~\ref{thm:grh-ap}) and report an instrumented C++ word-tape benchmark. This baseline runs in bit time $T_{\mathrm{scan}}(N, k) = O_\kappa(N M^6 / (\log M)^\kappa)$ (hence $T_{\mathrm{scan}}(N, k) \Le N^{1 + o(1)}$ for fixed $0 \Le \kappa < 1/2$) and linear working space $O(M)$ bits, where $\kappa$ denotes a fixed logarithmic savings exponent of linear-space $M$-bit MTM integer multiplication.
+As a classical baseline combining prior GRH bounds \citep{miller1976riemann,bach1990explicit,bach1996explicit,lamzouri2015conditional} with segmented sieving and linear-space tape multiplication \citep{openai2026tapes}, we analyze the sequential Miller--Bach scan (Algorithms~\ref{alg:grh-ap} and~\ref{alg:miller-bach}, Theorem~\ref{thm:grh-ap}) and report an instrumented C++ word-tape benchmark. This baseline runs in $O_\kappa(N M^6 / (\log M)^\kappa)$ bit operations (hence $N^{1 + o(1)}$ for fixed $0 \Le \kappa < 1/2$) and linear working space $O(M)$ bits, where $\kappa$ denotes a fixed logarithmic savings exponent of linear-space $M$-bit MTM integer multiplication.
 
 Our main algorithmic contribution (Algorithm~\ref{alg:btn-ap}, Theorem~\ref{thm:btn-ap}) improves upon the $N^1$ sequential-scan upper bound, achieving bit time \mbox{$2^{O(M / \sqrt{\log M})}$} (which is $N^{o(1)}$) and $\poly(M)$ space using Oracle~\ref{ora:btn} alone. The key principle is to replace candidate-by-candidate search by binary search over a monotone prime-power filter. Evaluating the filter adapts linear-edge FFT multiplication \citep{akshima2026ecdl} and extends the Cauchy-kernel Ramanujan-sum quadrature of \citet{ni2026prime} to linear-edge Boolean tensor networks, using a Chinese Remainder Theorem block-grouped matrix chain so that every contraction call stays within the linear modulus precision $P = O(s)$ required by Oracle~\ref{ora:btn}. Choosing a fixed bounded-exponent filter annihilates every proper prime power of exponent $2$ through $6$ while preserving primes with unit weight and keeping the edge count strictly linear; by Chinese Remainder Theorem root counting, the number of surviving higher prime powers below Xylouris's unconditional horizon has a strictly smaller exponent than the contraction bound.
 
@@ -256,12 +256,13 @@ Initialize a bit array $\texttt{base}[0 \dots S]$ to $\texttt{0}$ and set $\text
 \needspace{10\baselineskip}
 \begin{theorem}
 \label{thm:grh-ap}
-By Oracle~\ref{ora:grh}, given coprime integers $1 \Le k < N$ with $N \Ge 2$ and any fixed $0 \Le \kappa < 1/2$, Algorithm~\ref{alg:grh-ap} computes $p(N, k)$ on a deterministic MTM in linear working space $O(M)$ bits and bit time $T_{\mathrm{scan}}(N, k)$ bounded by
+Under Oracle~\ref{ora:grh}, for any fixed $0 \Le \kappa < 1/2$, Algorithm~\ref{alg:grh-ap} computes $p(N, k)$ for coprime integers $1 \Le k < N$ ($N \Ge 2$) on a deterministic MTM with worst-case cost
 \begin{equation}
 \label{eq:grh-time}
-  T_{\mathrm{scan}}(N, k) = O\biggl(\frac{N M^5}{\log M} \, \MZ(M)\biggr) = O_\kappa\biggl(\frac{N M^6}{(\log M)^\kappa}\biggr),
+  \text{time } O\biggl(\frac{N M^5}{\log M} \, \MZ(M)\biggr) = O_\kappa\biggl(\frac{N M^6}{(\log M)^\kappa}\biggr) \text{ bit operations}, \qquad
+  \text{space } O(M) \text{ bits.}
 \end{equation}
-and in particular $T_{\mathrm{scan}}(N, k) \Le N^{1 + o(1)}$.
+In particular, its worst-case bit time is $N^{1 + o(1)}$.
 \end{theorem}
 
 \begin{proof}[Proof of Theorem~\ref{thm:grh-ap}]
@@ -295,7 +296,7 @@ using $O(M)$ bits of space. By the scaling bound \eqref{eq:mul-scale}, each divi
 \label{eq:miller-single}
   O\biggl(\frac{M^3}{\log M} + \frac{M^2}{\log M} \cdot M \cdot \MZ(M)\biggr) = O\biggl(\frac{M^3}{\log M} \, \MZ(M)\biggr) = O_\kappa\biggl(\frac{M^4}{(\log M)^\kappa}\biggr) \text{ bit operations.}
 \end{equation}
-Multiplying the $t^* + 1 = O(N M^2)$ candidates from \eqref{eq:grh-t-bound} by \eqref{eq:miller-single} establishes \eqref{eq:grh-time} and $O(M)$ space.
+Multiplying the $t^* + 1 = O(N M^2)$ candidates from \eqref{eq:grh-t-bound} by \eqref{eq:miller-single} establishes \eqref{eq:grh-time}.
 \end{proof}
 
 \begin{remark}
@@ -1030,12 +1031,12 @@ $F_0 \gets 0$\;
 \needspace{8\baselineskip}
 \begin{theorem}
 \label{thm:btn-ap}
-Using Oracle~\ref{ora:btn}, given coprime integers $1 \Le k < N$ with $N \Ge 2$, Algorithm~\ref{alg:btn-ap} computes $p(N, k)$ on a deterministic MTM in bit time
+Under Oracle~\ref{ora:btn}, Algorithm~\ref{alg:btn-ap} computes $p(N, k)$ for coprime integers $1 \Le k < N$ ($N \Ge 2$) on a deterministic MTM with worst-case cost
 \begin{equation}
 \label{eq:btn-ap-time}
-  2^{O(M / \sqrt{\log M})} = N^{o(1)},
+  \text{time } 2^{O(M / \sqrt{\log M})} = N^{o(1)} \text{ bit operations}, \qquad
+  \text{space } \poly(M) \text{ bits.}
 \end{equation}
-using working space $\poly(M)$ bits.
 \end{theorem}
 
 \begin{proof}[Proof of Theorem~\ref{thm:btn-ap}]
@@ -1170,12 +1171,13 @@ which equals $1$ precisely when every $a_i n + b_i$ is prime, establishing \eqre
 \needspace{5\baselineskip}
 \begin{theorem}
 \label{thm:affine}
-Using Oracle~\ref{ora:btn}, fix $r \Ge 1$, let $N \Ge 1$, and let $a \in \Z_{> 0}^r$, $b \in \Z^r$, and $M \Ge 3$ satisfy \eqref{eq:affine-bound}. Then a deterministic MTM computes $\pi_{a, b}(N)$ in \eqref{eq:pi-ab-def} and $\Pi_{a, b}^{(1, \dotsc, 1)}(N)$ in \eqref{eq:Pi-ab-def} in bit time
+Under Oracle~\ref{ora:btn}, fix $r \Ge 1$, let $N \Ge 1$, and let $a \in \Z_{> 0}^r$, $b \in \Z^r$, and $M \Ge 3$ satisfy \eqref{eq:affine-bound}. Then a deterministic MTM computes $\pi_{a, b}(N)$ in \eqref{eq:pi-ab-def} and $\Pi_{a, b}^{(1, \dotsc, 1)}(N)$ in \eqref{eq:Pi-ab-def} with worst-case cost
 \begin{equation}
 \label{eq:affine-time}
-  2^{O(M / \sqrt{\log M})} = 2^{o(M)},
+  \text{time } 2^{O(M / \sqrt{\log M})} = 2^{o(M)} \text{ bit operations}, \qquad
+  \text{space } \poly(M) \text{ bits,}
 \end{equation}
-using working space $\poly(M)$ bits, with implied constants depending only on $r$.
+where implied constants depend only on $r$.
 \end{theorem}
 
 \begin{proof}[Proof of Theorem~\ref{thm:affine}]

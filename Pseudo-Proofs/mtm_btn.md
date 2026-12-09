@@ -19,7 +19,7 @@ A *deterministic multitape Turing machine (MTM)* has a fixed finite alphabet and
 1. *(Time and space.)* The *bit time* (or number of bit operations) of a computation is the worst-case number of transitions until halting. The *working space* is the worst-case number of tape cells visited across all work tapes, measured in bits.
 2. *(Arithmetic and multiplication notation.)* Unless stated otherwise, $N \ge 2$ is the primary integer input with binary bit-length $M := \lfloor \log_2 N \rfloor + 1$, and all logarithms are natural unless a base is written explicitly. For coprime integers $1 \le k < N$, let $p(N, k)$ denote the least prime satisfying $p(N, k) \equiv k \pmod N$. We use standard arithmetic functions $\varphi(m)$, $\mu(m)$, $\Lambda(m)$, $\pi(x)$, and $\omega(m)$ for Euler's totient, the Möbius function, the von Mangoldt function, prime counting, and distinct prime divisors, respectively.
 
-   We denote by $M_{\mathbb{Z}}(L)$ the worst-case deterministic MTM bit time to multiply two $L$-bit integers in linear working space $O(L)$ bits (obeying $M_{\mathbb{Z}}(L) = O(L^2)$ unconditionally via schoolbook multiplication), and write $\operatorname{poly}(M)$ for a quantity bounded by a fixed polynomial in $M$, and $O_r(\cdot)$, $O_\kappa(\cdot)$, or $O_A(\cdot)$ when implied constants depend only on the subscripted parameter.
+   We denote by $M_{\mathbb{Z}}(L)$ the worst-case deterministic MTM bit time to multiply two $L$-bit integers in linear working space $O(L)$ bits (obeying $M_{\mathbb{Z}}(L) = O(L^2)$ unconditionally via schoolbook multiplication), and write $\mathrm{poly}(M)$ for a quantity bounded by a fixed polynomial in $M$, and $O_r(\cdot)$, $O_\kappa(\cdot)$, or $O_A(\cdot)$ when implied constants depend only on the subscripted parameter.
 
 ---
 
@@ -49,7 +49,7 @@ Let $R := \mathbb{Z} / 2^P \mathbb{Z}$ for an integer $P \in \mathbb{Z}_{\ge 1}$
 
    $$\mathcal{D}(\mathcal{N}) := \Bigl\{x \in \{0, 1\}^E : \prod_{v \in V} T_v\bigl(x|_{\delta(v)}\bigr) = 1\Bigr\}.$$
 3. *(Open-port gadgets and gluing.)* A *BTN gadget* with open boundary wires $E_{\mathrm{bd}} \subseteq E$ has each boundary wire modeled as a dangling half-edge (equivalently, terminated by a placeholder degree-$1$ all-ones vertex) and represents the function of $x|_{E_{\mathrm{bd}}}$ obtained by summing the tensor product over all internal assignments $x|_{E \setminus E_{\mathrm{bd}}}$, with boundary wires counted in $|E|$. Gluing two gadgets along matching boundary wires identifies each matched pair into one internal edge, inserting a degree-$2$ equality vertex when both endpoints lie in the same bipartition part.
-4. *(Uniform polynomial-time evaluability.)* A family of BTNs parametrized by an integer $s \ge 1$ and an instance description of bit-length $\operatorname{poly}(s)$ is *uniformly polynomial-time evaluable* if a single deterministic MTM<sup>[mtm](#mtm_btn::def::mtm)</sup> computes the adjacency list of $G$ and every local tensor entry $T_v(y)$, given the instance description, $v \in V$, and $y \in \{0, 1\}^{\deg(v)}$, in $\operatorname{poly}(s)$ bit time and space.
+4. *(Uniform polynomial-time evaluability.)* A family of BTNs parametrized by an integer $s \ge 1$ and an instance description of bit-length $\mathrm{poly}(s)$ is *uniformly polynomial-time evaluable* if a single deterministic MTM<sup>[mtm](#mtm_btn::def::mtm)</sup> computes the adjacency list of $G$ and every local tensor entry $T_v(y)$, given the instance description, $v \in V$, and $y \in \{0, 1\}^{\deg(v)}$, in $\mathrm{poly}(s)$ bit time and space.
 
 ---
 
@@ -58,7 +58,7 @@ Let $R := \mathbb{Z} / 2^P \mathbb{Z}$ for an integer $P \in \mathbb{Z}_{\ge 1}$
 **Assumption (Linear-Precision BTN Contraction Oracle).**
 For any fixed constant $C > 0$ and any uniformly polynomial-time evaluable family of bipartite BTNs<sup>[btn](#mtm_btn::def::btn)</sup> $\mathcal{N} = (G, \{T_v\})$ over $R = \mathbb{Z} / 2^P \mathbb{Z}$ ($P \in \mathbb{Z}_{\ge 1}$) parametrized by an integer $s \ge 2$ and satisfying
 $$|E(G)| \le C s, \qquad \Delta(G) \le \lceil s^{9/10} \rceil, \qquad 1 \le P \le C s,$$
-a deterministic MTM<sup>[mtm](#mtm_btn::def::mtm)</sup> computes the contraction value $Z(\mathcal{N}) \in R$ in bit time $2^{O(s / \sqrt{\log s})}$ and working space $\operatorname{poly}(s)$ bits, with implied constants depending only on $C$ and the family's polynomial evaluation bounds. *(Quantitative linear-precision contraction theorem of [OpenAI_ETH_2026](references.md#references::ref::OpenAI_ETH_2026), whose accompanying Lean 4 development verifies exact #k-SAT counting at a weaker quantitative exponent.)*
+a deterministic MTM<sup>[mtm](#mtm_btn::def::mtm)</sup> computes the contraction value $Z(\mathcal{N}) \in R$ in bit time $2^{O(s / \sqrt{\log s})}$ and working space $\mathrm{poly}(s)$ bits, with implied constants depending only on $C$ and the family's polynomial evaluation bounds. *(Quantitative linear-precision contraction theorem of [OpenAI_ETH_2026](references.md#references::ref::OpenAI_ETH_2026), whose accompanying Lean 4 development verifies exact #k-SAT counting at a weaker quantitative exponent.)*
 
 ---
 
@@ -100,7 +100,7 @@ Let $M \ge 2$ and $R = \mathbb{Z} / 2^P \mathbb{Z}$. Represent $M$-bit unsigned 
 
    If $0 \le b < 2^M$, clamp an $M$-bit constant wire to $b$ and attach overflow-free addition $x + b = y$ from part 2; if $-2^M < b < 0$, clamp $-b \in [1, 2^M - 1]$ and attach $y + (-b) = x$.
 
-   In every case, internal wires are uniquely determined with multiplicity $1$, edge count is $O(M)$, and maximum degree is $O(1)$. Given a vertex's local data (such as its incident bit values and any clamped bit $a_j$), the local Boolean check takes $O(1)$ bit time, while a single uniform MTM<sup>[mtm](#mtm_btn::def::mtm)</sup> given the serial instance description locates the vertex data and evaluates every adjacency list and local tensor entry in $\operatorname{poly}(M)$ bit time and space. $\blacksquare$
+   In every case, internal wires are uniquely determined with multiplicity $1$, edge count is $O(M)$, and maximum degree is $O(1)$. Given a vertex's local data (such as its incident bit values and any clamped bit $a_j$), the local Boolean check takes $O(1)$ bit time, while a single uniform MTM<sup>[mtm](#mtm_btn::def::mtm)</sup> given the serial instance description locates the vertex data and evaluates every adjacency list and local tensor entry in $\mathrm{poly}(M)$ bit time and space. $\blacksquare$
 
 ---
 

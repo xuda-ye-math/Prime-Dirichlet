@@ -19,7 +19,7 @@ $$R_1 := 2^{\lfloor (\log_2 D) / 2 \rfloor}, \qquad R_2 := D / R_1, \qquad Q := 
 Then:
 
 1. *(Divisibility and size.)* One has $D \mid Q$ and $Q > K_0 2^{2 b}$.
-2. *(Polynomial-time construction.)* A deterministic MTM<sup>[mtm](mtm_btn.md#mtm_btn::def::mtm)</sup> computes in $\operatorname{poly}(M)$ bit time and space the least prime $p = c Q + 1$ with $c \ge 1$, obeying $p > K_0 2^{2 b}$, $D \mid (p - 1)$, $p = O(M^{15})$, and bit-length $w := \lceil \log_2 p \rceil = O(\log M)$, together with a primitive $D$-th root of unity $\rho \in \mathbb{F}_p^\times$ and $D^{-1} \bmod p$.
+2. *(Polynomial-time construction.)* A deterministic MTM<sup>[mtm](mtm_btn.md#mtm_btn::def::mtm)</sup> computes in $\mathrm{poly}(M)$ bit time and space the least prime $p = c Q + 1$ with $c \ge 1$, obeying $p > K_0 2^{2 b}$, $D \mid (p - 1)$, $p = O(M^{15})$, and bit-length $w := \lceil \log_2 p \rceil = O(\log M)$, together with a primitive $D$-th root of unity $\rho \in \mathbb{F}_p^\times$ and $D^{-1} \bmod p$.
 
 **Proof.**
 
@@ -35,11 +35,11 @@ Then:
 
    $$p \le C_0 Q^5 = O\biggl(\frac{M^{15}}{(\log M)^5}\biggr) = O(M^{15}), \qquad w := \lceil \log_2 p \rceil = O(\log M).$$
 
-   Because $p = c Q + 1$ with $c \ge 1$, part 1 gives $p > Q > K_0 2^{2 b}$ and $D \mid Q \mid (p - 1)$. Testing $c Q + 1$ sequentially for $c = 1, 2, \dots$ by trial division up to $\sqrt{c Q + 1} = O(M^{7.5})$ locates $p$ deterministically in $O(p^{3/2} \operatorname{poly}(\log M)) = \operatorname{poly}(M)$ bit time and space.
+   Because $p = c Q + 1$ with $c \ge 1$, part 1 gives $p > Q > K_0 2^{2 b}$ and $D \mid Q \mid (p - 1)$. Testing $c Q + 1$ sequentially for $c = 1, 2, \dots$ by trial division up to $\sqrt{c Q + 1} = O(M^{7.5})$ locates $p$ deterministically in $O(p^{3/2} \mathrm{poly}(\log M)) = \mathrm{poly}(M)$ bit time and space.
 
-   To find a primitive $D$-th root of unity $\rho \in \mathbb{F}_p^\times$, search $g = 2, 3, \dots, p - 1$ sequentially for the least residue satisfying $g^{(p - 1) / 2} \equiv -1 \pmod p$. Such a $g$ exists because $\mathbb{F}_p^\times$ is cyclic of even order $p - 1$, so $(p - 1) / 2$ elements are quadratic non-residues; searching up to $p - 1 = O(M^{15})$ with modular exponentiation takes $\operatorname{poly}(M)$ bit time.
+   To find a primitive $D$-th root of unity $\rho \in \mathbb{F}_p^\times$, search $g = 2, 3, \dots, p - 1$ sequentially for the least residue satisfying $g^{(p - 1) / 2} \equiv -1 \pmod p$. Such a $g$ exists because $\mathbb{F}_p^\times$ is cyclic of even order $p - 1$, so $(p - 1) / 2$ elements are quadratic non-residues; searching up to $p - 1 = O(M^{15})$ with modular exponentiation takes $\mathrm{poly}(M)$ bit time.
 
-   Set $\rho := g^{(p - 1) / D} \bmod p$. Since $D$ is a power of $2$ dividing $p - 1$, we have $\rho^D \equiv g^{p - 1} \equiv 1 \pmod p$ and $\rho^{D / 2} \equiv g^{(p - 1) / 2} \equiv -1 \not\equiv 1 \pmod p$, confirming exact order $D$. Finally, the extended Euclidean algorithm computes $D^{-1} \bmod p$ in $\operatorname{poly}(\log M)$ bit time. $\blacksquare$
+   Set $\rho := g^{(p - 1) / D} \bmod p$. Since $D$ is a power of $2$ dividing $p - 1$, we have $\rho^D \equiv g^{p - 1} \equiv 1 \pmod p$ and $\rho^{D / 2} \equiv g^{(p - 1) / 2} \equiv -1 \not\equiv 1 \pmod p$, confirming exact order $D$. Finally, the extended Euclidean algorithm computes $D^{-1} \bmod p$ in $\mathrm{poly}(\log M)$ bit time. $\blacksquare$
 
 ---
 
@@ -104,7 +104,7 @@ For $M < 16$, a single degree-$4 M$ indicator vertex enforces $x \cdot y = z$ di
 
    $$\Delta\bigl(G_{\mathrm{mul}}(M)\bigr) = O\bigl((R_1 + R_2) w\bigr) = O(\sqrt{M \log M}).$$
 
-   Given the incident bit assignment of any DFT vertex, checking its $R_1$ or $R_2$ linear equations over $\mathbb{F}_p$ takes $O((R_1^2 + R_2^2) M_{\mathbb{Z}}(w)) = \operatorname{poly}(M)$ bit time and space (with $M_{\mathbb{Z}}(w) = O(w^2)$ from [mtm](mtm_btn.md#mtm_btn::def::mtm)), and checking any twiddle, pointwise, or carry vertex takes $\operatorname{poly}(\log M)$ bit time. Hence $G_{\mathrm{mul}}(M)$ is uniformly polynomial-time evaluable. $\blacksquare$
+   Given the incident bit assignment of any DFT vertex, checking its $R_1$ or $R_2$ linear equations over $\mathbb{F}_p$ takes $O((R_1^2 + R_2^2) M_{\mathbb{Z}}(w)) = \mathrm{poly}(M)$ bit time and space (with $M_{\mathbb{Z}}(w) = O(w^2)$ from [mtm](mtm_btn.md#mtm_btn::def::mtm)), and checking any twiddle, pointwise, or carry vertex takes $\mathrm{poly}(\log M)$ bit time. Hence $G_{\mathrm{mul}}(M)$ is uniformly polynomial-time evaluable. $\blacksquare$
 
 ---
 
@@ -114,7 +114,7 @@ For $M < 16$, a single degree-$4 M$ indicator vertex enforces $x \cdot y = z$ di
 Let $M \ge 2$.
 
 1. *(Exact powering in $O(M)$ edges.)* For any $1 \le j \le M$, enforcing $y^j = z$ on $M$-bit unsigned integers $y, z \in [0, 2^M - 1]$ is realized by a uniformly polynomial-time evaluable bipartite BTN<sup>[btn](mtm_btn.md#mtm_btn::def::btn)</sup> over $R$ with $\{0, 1\}$-valued local tensors, unit multiplicity, $O(M)$ edges (independent of $j$), and maximum degree $O(\sqrt{M \log M})$.
-2. *(Modular powering.)* For any $j \ge 1$, modulus $N \in [2, 2^M - 1]$, and residue $k \in [0, N - 1]$, enforcing $n^j \equiv k \pmod N$ on $n \in [0, 2^M - 1]$ is realized in uniform construction time $\operatorname{poly}(M + \log(j + 1))$ by a bipartite BTN<sup>[btn](mtm_btn.md#mtm_btn::def::btn)</sup> over $R$ with $\{0, 1\}$-valued local tensors, unit multiplicity, $O(M (1 + \log j))$ edges, and maximum degree $O(\sqrt{M \log M})$.
+2. *(Modular powering.)* For any $j \ge 1$, modulus $N \in [2, 2^M - 1]$, and residue $k \in [0, N - 1]$, enforcing $n^j \equiv k \pmod N$ on $n \in [0, 2^M - 1]$ is realized in uniform construction time $\mathrm{poly}(M + \log(j + 1))$ by a bipartite BTN<sup>[btn](mtm_btn.md#mtm_btn::def::btn)</sup> over $R$ with $\{0, 1\}$-valued local tensors, unit multiplicity, $O(M (1 + \log j))$ edges, and maximum degree $O(\sqrt{M \log M})$.
 
 **Proof.**
 Write $j$ in binary from most significant to least significant bit as
@@ -147,4 +147,4 @@ and define the binary exponent prefixes $e_0 := 1$ and $e_i := 2 e_{i - 1} + j_i
 
    Each modular multiplication enforces $a b = q N + u'$ together with the explicit remainder comparator $u' < N$ from part 3 of [basic_gadgets](mtm_btn.md#mtm_btn::lem::basic_gadgets), using two copies of [fft_mul](#fft_mul_gadget::prop::fft_mul) and $2 M$-bit overflow-free addition with $u'$ zero-padded to $2 M$ bits. Since $0 \le a, b < N < 2^M$ implies $0 \le a b \le (N - 1)^2 < N^2 < 2^{2 M}$, the comparator $0 \le u' < N$ forces $q N \le a b < N^2$ and hence $q = \lfloor a b / N \rfloor \in [0, N - 1]$ with $u' = a b \bmod N$ uniquely determined by Euclidean division, costing $O(M)$ edges per step.
 
-   Clamping the final accumulator to $k$ yields unit multiplicity, uniform construction time $\operatorname{poly}(M + \log(j + 1))$ from the binary expansion of $j$, edge count $O(M (1 + \log j))$, and maximum degree $O(\sqrt{M \log M})$. $\blacksquare$
+   Clamping the final accumulator to $k$ yields unit multiplicity, uniform construction time $\mathrm{poly}(M + \log(j + 1))$ from the binary expansion of $j$, edge count $O(M (1 + \log j))$, and maximum degree $O(\sqrt{M \log M})$. $\blacksquare$

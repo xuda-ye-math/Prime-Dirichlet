@@ -15,31 +15,27 @@ Given coprime integers $1 \le k < N$ with binary bit-length $M := \lfloor \log_2
 
 ### Main Results
 
-- **Theorem 1 (Linear-Space Deterministic GRH Scan):** Under **Oracle 1** (Dirichlet GRH) and linear-space MTM integer multiplication $M_{\mathbb{Z}}(L) = O_\kappa(L (\log L)^{1 - \kappa})$ for fixed $0 \le \kappa < 1/2$, sequential Miller–Bach scanning with segmented sieving (Algorithms 1 and 2) computes $p(N, k)$ in linear working space $O(M)$ bits and bit time
+- **Theorem 1 (Linear-Space Deterministic GRH Scan):** Under **Oracle 1** (Dirichlet GRH) and linear-space MTM integer multiplication $M_{\mathbb{Z}}(L) = O_\kappa(L (\log L)^{1 - \kappa})$ for any fixed $0 \le \kappa < 1/2$, Algorithms 1 and 2 compute $p(N, k)$ for coprime integers $1 \le k < N$ ($N \ge 2$) on a deterministic MTM with worst-case cost
 
-  $$
-  T_{\mathrm{scan}}(N, k) = O\biggl(\frac{N M^5}{\log M} M_{\mathbb{Z}}(M)\biggr) = O_\kappa\biggl(\frac{N M^6}{(\log M)^\kappa}\biggr) \le N^{1 + o(1)}.
-  $$
+  $$\text{time } O\left(\frac{N M^5}{\log M} M_{\mathbb{Z}}(M)\right) = O_\kappa\left(\frac{N M^6}{(\log M)^\kappa}\right) \text{ bit operations}, \qquad \text{space } O(M) \text{ bits.}$$
 
-- **Theorem 2 (Subexponential Least-Prime Search via BTN Contraction):** Under **Oracle 2** (linear-precision bipartite Boolean tensor contraction over $\mathbb{Z} / 2^P \mathbb{Z}$ with $1 \le P \le C s$) alone—without Dirichlet GRH—Algorithm 3 computes $p(N, k)$ in bit time
+  In particular, its worst-case bit time is $N^{1 + o(1)}$.
 
-  $$
-  2^{O(M / \sqrt{\log M})} = N^{o(1)}
-  $$
+- **Theorem 2 (Subexponential Least-Prime Search via BTN Contraction):** Under **Oracle 2** (linear-precision bipartite Boolean tensor contraction over $\mathbb{Z} / 2^P \mathbb{Z}$ with $1 \le P \le C s$) alone—without Dirichlet GRH—Algorithm 3 computes $p(N, k)$ for coprime integers $1 \le k < N$ ($N \ge 2$) on a deterministic MTM with worst-case cost
 
-  and working space $\operatorname{poly}(M)$ bits. The construction combines an unconditional FFT prime via Xylouris's Linnik constant $L < 5$, a linear-edge two-stage Cooley–Tukey FFT integer multiplication BTN, dyadic-boxed rotated Laplace–Cauchy quadrature, a Chinese Remainder Theorem (CRT) block-grouped $2 \times 2$ integer matrix chain over linear modulus precision $P_{\mathrm{lin}} = O(s)$, the monotone $8$-term prime-power filter $F_{30}(T; N, k)$, and unconditional CRT root counting to bound surviving prime-power skips.
+  $$\text{time } 2^{O(M / \sqrt{\log M})} = N^{o(1)} \text{ bit operations}, \qquad \text{space } \mathrm{poly}(M) \text{ bits.}$$
 
-- **Theorem 3 (Subexponential Exact Affine Prime-Pattern Counting):** Under **Oracle 2**, for any fixed arity $r \ge 1$, integer $N \ge 1$, positive slopes $a \in \mathbb{Z}_{> 0}^r$, shifts $b \in \mathbb{Z}^r$, and bit-length bound $B \ge 3$ satisfying $\max_{1 \le i \le r} (a_i N + |b_i|) \le 2^B$, an $O(B)$-edge exact powering gadget (independent of the exponent $1 \le j \le B$) and full coordinatewise Möbius inversion compute
+  The construction combines an unconditional FFT prime via Xylouris's Linnik constant $L < 5$, a linear-edge two-stage Cooley–Tukey FFT integer multiplication BTN, dyadic-boxed rotated Laplace–Cauchy quadrature, a Chinese Remainder Theorem (CRT) block-grouped $2 \times 2$ integer matrix chain over linear modulus precision $P_{\mathrm{lin}} = O(s)$, the monotone $8$-term prime-power filter $F_{30}(T; N, k)$, and unconditional CRT root counting to bound surviving prime-power skips.
 
-  $$
-  \pi_{a, b}(N) := \#\bigl\{1 \le n \le N : a_1 n + b_1, \dots, a_r n + b_r \text{ are all prime}\bigr\}
-  $$
+- **Theorem 3 (Subexponential Exact Affine Prime-Pattern Counting):** Under **Oracle 2**, for any fixed arity $r \ge 1$, integer $N \ge 1$, positive slopes $a \in \mathbb{Z}_{> 0}^r$, shifts $b \in \mathbb{Z}^r$, and bit-length bound $M \ge 3$ satisfying $\max_{1 \le i \le r} (a_i N + |b_i|) \le 2^M$, an $O(M)$-edge exact powering gadget (independent of the exponent $1 \le j \le M$) and full coordinatewise Möbius inversion compute $\pi_{a, b}(N) := |\{1 \le n \le N : a_1 n + b_1, \dots, a_r n + b_r \text{ are all prime}\}|$ and $\Pi_{a, b}^{(1, \dots, 1)}(N)$ on a deterministic MTM with worst-case cost
 
-  and $\Pi_{a, b}^{(1, \dots, 1)}(N)$ in bit time $2^{O(B / \sqrt{\log B})} = 2^{o(B)}$ and working space $\operatorname{poly}(B)$ bits (with implied constants depending only on $r$). Specializations include:
-  - **Corollary 4 (Uniform arithmetic progressions):** Exact $\pi(N; q, k)$ in bit time $2^{O(M / \sqrt{\log M})} = \max(N, q)^{o(1)}$ and space $\operatorname{poly}(M)$ for $M := \max(3, \lfloor \log_2 \max(N, q) \rfloor + 1)$, yielding a second independent $N^{o(1)}$ least-prime search by doubling and binary search.
-  - **Corollary 5 (Twin primes and prime $r$-tuples):** Exact counts $\pi_{a, b}(N)$ (including twin primes $\pi_2(N)$ and Sophie Germain primes) and dyadic search in $[N, 2 N]$ in bit time $2^{O(M / \sqrt{\log M})} = N^{o(1)}$ and space $\operatorname{poly}(M)$.
-  - **Corollary 6 (Goldbach partitions):** Exact prefix counts $G(N; N_0)$, full count $G(N)$, and lexicographically minimal prime pair $(p, q)$ in bit time $2^{O(M / \sqrt{\log M})} = N^{o(1)}$ and space $\operatorname{poly}(M)$.
-  - **Remark 1 (Classical multiplicative summatory functions):** Strict sub-networks compute $\sum_{d \le N} \mu(d)$, $\sum_{d^2 m \le N} \mu(d)$, $\sum_{d m \le N} 1$, and $\sum_{d \le N} \varphi(d)$ in bit time $2^{O(M / \sqrt{\log M})}$ and space $\operatorname{poly}(M)$.
+  $$\text{time } 2^{O(M / \sqrt{\log M})} = 2^{o(M)} \text{ bit operations}, \qquad \text{space } \mathrm{poly}(M) \text{ bits,}$$
+
+  where implied constants depend only on $r$. Specializations include:
+  - **Corollary 4 (Uniform arithmetic progressions):** Exact $\pi(N; q, k)$ in bit time $2^{O(M / \sqrt{\log M})} = \max(N, q)^{o(1)}$ and space $\mathrm{poly}(M)$ for $M := \max(3, \lfloor \log_2 \max(N, q) \rfloor + 1)$, yielding a second independent $N^{o(1)}$ least-prime search by doubling and binary search.
+  - **Corollary 5 (Twin primes and prime $r$-tuples):** Exact counts $\pi_{a, b}(N)$ (including twin primes $\pi_2(N)$ and Sophie Germain primes) and dyadic search in $[N, 2 N]$ in bit time $2^{O(M / \sqrt{\log M})} = N^{o(1)}$ and space $\mathrm{poly}(M)$.
+  - **Corollary 6 (Goldbach partitions):** Exact prefix counts $G(N; N_0)$, full count $G(N)$, and lexicographically minimal prime pair $(p, q)$ in bit time $2^{O(M / \sqrt{\log M})} = N^{o(1)}$ and space $\mathrm{poly}(M)$.
+  - **Remark 1 (Classical multiplicative summatory functions):** Strict sub-networks compute $\sum_{d \le N} \mu(d)$, $\sum_{d^2 m \le N} \mu(d)$, $\sum_{d m \le N} 1$, and $\sum_{d \le N} \varphi(d)$ in bit time $2^{O(M / \sqrt{\log M})}$ and space $\mathrm{poly}(M)$.
 
 ### Empirical Benchmark (`Codes/`)
 
@@ -94,27 +90,27 @@ Prime-Dirichlet/
 
 ### 核心结论
 
-- **定理 1（Dirichlet GRH 下的线性空间顺序扫描）：** 在 **Oracle 1** 与线性空间整数乘法 $M_{\mathbb{Z}}(L) = O_\kappa(L (\log L)^{1 - \kappa})$（固定 $0 \le \kappa < 1/2$）下，结合分段筛的 Miller–Bach 顺序扫描算法（Algorithms 1–2）以线性工作空间 $O(M)$ 比特和比特时间
+- **定理 1（Dirichlet GRH 下的线性空间顺序扫描）：** 在 **Oracle 1** 与线性空间整数乘法 $M_{\mathbb{Z}}(L) = O_\kappa(L (\log L)^{1 - \kappa})$（任意固定 $0 \le \kappa < 1/2$）下，Algorithms 1–2 在确定性 MTM 上计算互素整数 $1 \le k < N$（$N \ge 2$）的 $p(N, k)$，其最坏情况代价为
 
-  $$
-  T_{\mathrm{scan}}(N, k) = O\biggl(\frac{N M^5}{\log M} M_{\mathbb{Z}}(M)\biggr) = O_\kappa\biggl(\frac{N M^6}{(\log M)^\kappa}\biggr) \le N^{1 + o(1)}
-  $$
+  $$\text{时间 } O\left(\frac{N M^5}{\log M} M_{\mathbb{Z}}(M)\right) = O_\kappa\left(\frac{N M^6}{(\log M)^\kappa}\right) \text{ 比特操作}, \qquad \text{空间 } O(M) \text{ 比特。}$$
 
-  计算 $p(N, k)$。
+  特别地，其最坏情况比特时间为 $N^{1 + o(1)}$。
 
-- **定理 2（基于布尔张量收缩的 $N^{o(1)}$ 最小素数算法）：** 仅在 **Oracle 2**（模 $2^P$ 线性精度 $1 \le P \le C s$ 的二部布尔张量收缩）下、**不依赖 Dirichlet GRH**，Algorithm 3 可在比特时间
+- **定理 2（基于布尔张量收缩的 $N^{o(1)}$ 最小素数算法）：** 仅在 **Oracle 2**（模 $2^P$ 线性精度 $1 \le P \le C s$ 的二部布尔张量收缩）下、**不依赖 Dirichlet GRH**，Algorithm 3 在确定性 MTM 上计算 $p(N, k)$，其最坏情况代价为
 
-  $$
-  2^{O(M / \sqrt{\log M})} = N^{o(1)}
-  $$
+  $$\text{时间 } 2^{O(M / \sqrt{\log M})} = N^{o(1)} \text{ 比特操作}, \qquad \text{空间 } \mathrm{poly}(M) \text{ 比特。}$$
 
-  和 $\operatorname{poly}(M)$ 比特工作空间内求出 $p(N, k)$。证明综合了基于 Xylouris Linnik 常数 $L < 5$ 的无条件 FFT 素数构造、线性边两阶段 Cooley–Tukey FFT 乘法网络、二进分箱旋转 Laplace–Cauchy 数值积分、线性精度 $P_{\mathrm{lin}} = O(s)$ 下的 CRT 分块 $2 \times 2$ 整数矩阵链、单调 8 项素数幂滤波器 $F_{30}(T; N, k)$，以及无条件 CRT 根计数素数幂跳过引理。
+  证明综合了基于 Xylouris Linnik 常数 $L < 5$ 的无条件 FFT 素数构造、线性边两阶段 Cooley–Tukey FFT 乘法网络、二进分箱旋转 Laplace–Cauchy 数值积分、线性精度 $P_{\mathrm{lin}} = O(s)$ 下的 CRT 分块 $2 \times 2$ 整数矩阵链、单调 8 项素数幂滤波器 $F_{30}(T; N, k)$，以及无条件 CRT 根计数素数幂跳过引理。
 
-- **定理 3（$2^{O(B / \sqrt{\log B})}$ 精确仿射素数模式计数）：** 在 **Oracle 2** 下，对固定元数 $r \ge 1$、$N \ge 1$、正斜率 $a \in \mathbb{Z}_{> 0}^r$、整数平移 $b \in \mathbb{Z}^r$ 及满足 $\max_{1 \le i \le r} (a_i N + |b_i|) \le 2^B$ 的位长界 $B \ge 3$，利用与指数 $1 \le j \le B$ 无关的 $O(B)$ 边精确幂次构件和全坐标 Möbius 反演，可在 $2^{O(B / \sqrt{\log B})} = 2^{o(B)}$ 比特时间与 $\operatorname{poly}(B)$ 工作空间内精确计算 $\pi_{a, b}(N)$ 与 $\Pi_{a, b}^{(1, \dots, 1)}(N)$，并直接推出：
-  - **推论 4（一致等差数列素数计数）：** 以 $2^{O(M / \sqrt{\log M})} = \max(N, q)^{o(1)}$ 时间和 $\operatorname{poly}(M)$ 空间精确计算 $\pi(N; q, k)$（$M := \max(3, \lfloor \log_2 \max(N, q) \rfloor + 1)$），并顺带给出独立于 $F_{30}$ 的第二种 $N^{o(1)}$ 最小素数搜索算法；
-  - **推论 5（孪生素数与素数 $r$-元组）：** 以 $2^{O(M / \sqrt{\log M})} = N^{o(1)}$ 时间和 $\operatorname{poly}(M)$ 空间精确计算 $\pi_{a, b}(N)$（含孪生素数 $\pi_2(N)$ 与 Sophie Germain 素数）并在 $[N, 2 N]$ 内定位最小素数元组；
-  - **推论 6（哥德巴赫分拆）：** 以 $2^{O(M / \sqrt{\log M})} = N^{o(1)}$ 时间和 $\operatorname{poly}(M)$ 空间精确计算前缀计数 $G(N; N_0)$、总分拆数 $G(N)$ 及字典序最小素数对 $(p, q)$；
-  - **注记 1（经典乘性求和函数）：** 严格子网络可在 $2^{O(M / \sqrt{\log M})}$ 时间与 $\operatorname{poly}(M)$ 空间内计算 Mertens 和 $\sum_{d \le N} \mu(d)$、无平方因子计数 $\sum_{d^2 m \le N} \mu(d)$、除数和 $\sum_{d m \le N} 1$ 与欧拉函数和 $\sum_{d \le N} \varphi(d)$。
+- **定理 3（$2^{O(M / \sqrt{\log M})}$ 精确仿射素数模式计数）：** 在 **Oracle 2** 下，对固定元数 $r \ge 1$、$N \ge 1$、正斜率 $a \in \mathbb{Z}_{> 0}^r$、整数平移 $b \in \mathbb{Z}^r$ 及满足 $\max_{1 \le i \le r} (a_i N + |b_i|) \le 2^M$ 的位长界 $M \ge 3$，利用与指数 $1 \le j \le M$ 无关的 $O(M)$ 边精确幂次构件和全坐标 Möbius 反演，确定性 MTM 可精确计算 $\pi_{a, b}(N)$ 与 $\Pi_{a, b}^{(1, \dots, 1)}(N)$，其最坏情况代价为
+
+  $$\text{时间 } 2^{O(M / \sqrt{\log M})} = 2^{o(M)} \text{ 比特操作}, \qquad \text{空间 } \mathrm{poly}(M) \text{ 比特，}$$
+
+  其中隐含常数仅依赖于 $r$。直接推论包括：
+  - **推论 4（一致等差数列素数计数）：** 以 $2^{O(M / \sqrt{\log M})} = \max(N, q)^{o(1)}$ 时间和 $\mathrm{poly}(M)$ 空间精确计算 $\pi(N; q, k)$（$M := \max(3, \lfloor \log_2 \max(N, q) \rfloor + 1)$），并顺带给出独立于 $F_{30}$ 的第二种 $N^{o(1)}$ 最小素数搜索算法；
+  - **推论 5（孪生素数与素数 $r$-元组）：** 以 $2^{O(M / \sqrt{\log M})} = N^{o(1)}$ 时间和 $\mathrm{poly}(M)$ 空间精确计算 $\pi_{a, b}(N)$（含孪生素数 $\pi_2(N)$ 与 Sophie Germain 素数）并在 $[N, 2 N]$ 内定位最小素数元组；
+  - **推论 6（哥德巴赫分拆）：** 以 $2^{O(M / \sqrt{\log M})} = N^{o(1)}$ 时间和 $\mathrm{poly}(M)$ 空间精确计算前缀计数 $G(N; N_0)$、总分拆数 $G(N)$ 及字典序最小素数对 $(p, q)$；
+  - **注记 1（经典乘性求和函数）：** 严格子网络可在 $2^{O(M / \sqrt{\log M})}$ 时间与 $\mathrm{poly}(M)$ 空间内计算 Mertens 和 $\sum_{d \le N} \mu(d)$、无平方因子计数 $\sum_{d^2 m \le N} \mu(d)$、除数和 $\sum_{d m \le N} 1$ 与欧拉函数和 $\sum_{d \le N} \varphi(d)$。
 
 ### 数值实验（`Codes/`）
 
