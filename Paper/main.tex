@@ -1244,8 +1244,16 @@ This paper analyzes two deterministic MTM regimes for computing Dirichlet's leas
 
 A primary open direction is constructing an explicit deterministic $o(N)$ algorithm for $p(N, k)$ without invoking a black-box contraction oracle, ideally achieving a power saving $O(N^{1 - \delta})$ for some $\delta > 0$ under Oracle~\ref{ora:grh}. As discussed in Remark~\ref{rem:grh-linear-barrier}, the sequential scan analysis under Dirichlet GRH alone yields the $N^{1 + o(1)}$ bound at the search ceiling $X \asymp N^2 M^2$, and standard analytic, combinatorial, and batch approaches face structural obstacles at that scale. Conversely, the subexponential algorithms of Sections~\ref{sec:btn-ap} and~\ref{sec:counting} (running in bit time $N^{o(1)}$ for $p(N, k)$ and fixed-coefficient or Goldbach specializations, $\max(N, q)^{o(1)}$ for uniform progressions, and $2^{O(B / \sqrt{\log B})}$ for general affine counting) rely critically on the black-box Boolean tensor contraction of Oracle~\ref{ora:btn} \citep{openai2026eth}, whose unquantified constants and asymptotic overhead limit practical utility. Bridging this gap requires explicit sublinear-in-$N$ algorithms that bypass black-box contraction.
 
+\subsection*{Data availability}
+
+The LaTeX source, modular Pseudo Proofs exposition, C++20 benchmark code, raw sweep data for all $4{,}096$ runs, and plotting scripts are publicly available at \url{https://github.com/xuda-ye-math/Prime-Dirichlet}.
+
+\subsection*{Declaration of AI use}
+
+The author used Gemini~4~Neon to assist in developing the proofs and writing the C++20 benchmark code, and used Gemini~4~Neon together with GPT~6.2~Astra for independent cross-model mathematical, bibliographic, and typesetting review. The author has reviewed all mathematical arguments and empirical data and holds full responsibility for the results of this paper.
+
 {\small\emergencystretch=2.5em
-\setlength{\bibsep}{1.5pt plus 0.5pt}
+\setlength{\bibsep}{0.6pt plus 0.3pt}
 \bibliographystyle{plainnat-clean}
 \bibliography{refs}
 }
