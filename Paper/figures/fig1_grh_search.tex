@@ -1,0 +1,99 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usetikzlibrary{decorations.pathreplacing,arrows.meta,calc}
+
+\definecolor{navy}{rgb}{0.10,0.24,0.48}
+\definecolor{navyfill}{rgb}{0.91,0.94,0.99}
+\definecolor{slatehdr}{rgb}{0.20,0.27,0.38}
+\definecolor{slatefill}{rgb}{0.94,0.95,0.97}
+\definecolor{amber}{rgb}{0.76,0.44,0.04}
+\definecolor{amberfill}{rgb}{1.00,0.94,0.82}
+\definecolor{teal}{rgb}{0.06,0.44,0.38}
+\definecolor{tealfill}{rgb}{0.89,0.97,0.95}
+
+\newcommand{\Le}{\leqslant}
+\newcommand{\Ge}{\geqslant}
+\newcommand{\MZ}{M_{\mathbb{Z}}}
+
+\begin{document}
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  font=\normalsize,
+  brace/.style={decorate, decoration={brace, amplitude=4.5pt}, semithick},
+  arr/.style={-{Stealth[length=6pt, width=4.5pt]}, thick},
+  zoom/.style={densely dashed, black!65, semithick}
+]
+
+\newcommand{\stagecard}[6]{% x, y, w, h, color, title
+  \pgfmathsetmacro{\xb}{#1}
+  \fill[white, rounded corners=3.5pt] (\xb, #2) rectangle ({\xb + #3}, {#2 + #4});
+  \begin{scope}
+    \clip[rounded corners=3.5pt] (\xb, #2) rectangle ({\xb + #3}, {#2 + #4});
+    \fill[#5] (\xb, {#2 + #4 - 0.46}) rectangle ({\xb + #3}, {#2 + #4});
+  \end{scope}
+  \draw[#5, very thick, rounded corners=3.5pt] (\xb, #2) rectangle ({\xb + #3}, {#2 + #4});
+  \node[white, font=\footnotesize\bfseries\boldmath] at ({\xb + #3/2}, {#2 + #4 - 0.23}) {#6};
+}
+
+% ============================================================
+% Linear-space sequential Miller-Bach scan (Algorithm 1, B = 1)
+% Horizontal alignment: left margin x = 0.35, right margin x = 16.55
+% ============================================================
+\def\yBarA{3.10}
+\def\hBar{0.68}
+\def\xL{2.75}
+\def\xR{16.55}
+
+\node[anchor=east, align=right, font=\footnotesize] at (\xL - 0.16, \yBarA + \hBar/2)
+  {Candidate\\$n = k + t N$:};
+\fill[slatefill] (\xL, \yBarA) rectangle (\xR, \yBarA + \hBar);
+\draw[navy, very thick] (\xL, \yBarA) rectangle (\xR, \yBarA + \hBar);
+
+\foreach \x in {4.20, 5.75, 7.25, 9.55, 11.05, 12.95, 14.70} {
+  \draw[semithick, navy!70] (\x, \yBarA) -- (\x, \yBarA + \hBar);
+}
+\fill[amberfill] (7.25, \yBarA) rectangle (9.55, \yBarA + \hBar);
+\draw[amber, very thick] (7.25, \yBarA) rectangle (9.55, \yBarA + \hBar);
+\fill[tealfill] (12.95, \yBarA) rectangle (14.70, \yBarA + \hBar);
+\draw[teal, very thick] (12.95, \yBarA) rectangle (14.70, \yBarA + \hBar);
+
+\node[font=\footnotesize] at (3.475, \yBarA + \hBar/2) {$k$};
+\node[font=\footnotesize] at (4.975, \yBarA + \hBar/2) {$k + N$};
+\node[font=\small] at (6.50, \yBarA + \hBar/2) {$\cdots$};
+\node[font=\footnotesize\bfseries] at (8.40, \yBarA + \hBar/2) {$n = k + t N$};
+\node[font=\small] at (10.30, \yBarA + \hBar/2) {$\cdots$};
+\node[font=\footnotesize] at (12.00, \yBarA + \hBar/2) {$p(N, k) - N$};
+\node[font=\footnotesize\bfseries] at (13.825, \yBarA + \hBar/2) {$p(N, k)$};
+\node[font=\small] at (15.625, \yBarA + \hBar/2) {$\cdots$};
+
+\draw[brace, navy] (\xL + 0.04, \yBarA + \hBar + 0.08) -- (14.66, \yBarA + \hBar + 0.08)
+  node[midway, above=4pt, font=\footnotesize, black]
+  {sequential scan: $t^* + 1 = O(N M^2)$ candidates up to $p(N, k)$};
+\draw[thick, navy] (\xR, \yBarA + \hBar) -- (\xR, \yBarA + \hBar + 0.14);
+\node[anchor=south east, font=\footnotesize] at (\xR, \yBarA + \hBar + 0.16)
+  {$n < 2 (N \log N)^2$};
+
+% Zoom lines from candidate n = k + tN to 3-stage certification pipeline
+\def\yPipeA{0.35}
+\def\hPipeA{1.92}
+\draw[zoom] (7.25, \yBarA) -- (0.35, \yPipeA + \hPipeA);
+\draw[zoom] (9.55, \yBarA) -- (16.55, \yPipeA + \hPipeA);
+
+\stagecard{0.35}{\yPipeA}{5.10}{\hPipeA}{slatehdr}{1. Guards \& base-$2$ filter}
+\node[align=center, font=\footnotesize] at (2.90, \yPipeA + 0.72)
+  {If $n \in \{2, 3\}$, return $n$;\\if $n < 2$, $2 \mid n$, or $3 \mid n$, skip;\\else base-$2$ test (fail $\to$ skip)};
+
+\stagecard{5.90}{\yPipeA}{4.95}{\hPipeA}{navy}{2. Linear-scan prime generator}
+\node[align=center, font=\footnotesize] at (8.375, \yPipeA + 0.72)
+  {Generate primes $q \Le H = O(M^2)$\\seg.\ length $\lfloor \sqrt{H} \rfloor = O(M)$\\$O(M^3 / \log M)$ ops, $O(M)$ bits};
+
+\stagecard{11.30}{\yPipeA}{5.25}{\hPipeA}{teal}{3. Miller--Bach certification}
+\node[align=center, font=\footnotesize] at (13.925, \yPipeA + 0.72)
+  {Test $\Le \pi(H) = O(M^2 / \log M)$ bases\\$O(M^4 / (\log M)^\kappa)$ ops per $n$\\working space $O(M)$ bits};
+
+\draw[arr] (5.50, \yPipeA + \hPipeA/2) -- (5.85, \yPipeA + \hPipeA/2);
+\draw[arr] (10.90, \yPipeA + \hPipeA/2) -- (11.25, \yPipeA + \hPipeA/2);
+
+\end{tikzpicture}
+\end{document}

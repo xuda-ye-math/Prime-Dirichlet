@@ -1,0 +1,162 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usetikzlibrary{decorations.pathreplacing,arrows.meta,calc}
+
+\definecolor{navy}{rgb}{0.10,0.24,0.48}
+\definecolor{navyfill}{rgb}{0.91,0.94,0.99}
+\definecolor{slatehdr}{rgb}{0.20,0.27,0.38}
+\definecolor{slatefill}{rgb}{0.94,0.95,0.97}
+\definecolor{rose}{rgb}{0.64,0.12,0.34}
+\definecolor{rosefill}{rgb}{0.99,0.92,0.95}
+\definecolor{amber}{rgb}{0.76,0.44,0.04}
+\definecolor{amberfill}{rgb}{1.00,0.94,0.82}
+\definecolor{teal}{rgb}{0.06,0.44,0.38}
+\definecolor{tealfill}{rgb}{0.89,0.97,0.95}
+
+\newcommand{\Le}{\leqslant}
+\newcommand{\Ge}{\geqslant}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\begin{document}
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  font=\normalsize,
+  brace/.style={decorate, decoration={brace, amplitude=4.5pt}, semithick},
+  arr/.style={-{Stealth[length=4.5pt, width=3.4pt]}, thick},
+  bigarr/.style={-{Stealth[length=5.8pt, width=4.2pt]}, thick}
+]
+
+\newcommand{\layerbox}[6]{% x, y, w, h, color, title
+  \pgfmathsetmacro{\xb}{#1}
+  \fill[white, rounded corners=3.5pt] (\xb, #2) rectangle ({\xb + #3}, {#2 + #4});
+  \begin{scope}
+    \clip[rounded corners=3.5pt] (\xb, #2) rectangle ({\xb + #3}, {#2 + #4});
+    \fill[#5] (\xb, {#2 + #4 - 0.46}) rectangle ({\xb + #3}, {#2 + #4});
+  \end{scope}
+  \draw[#5, very thick, rounded corners=3.5pt] (\xb, #2) rectangle ({\xb + #3}, {#2 + #4});
+  \node[white, font=\footnotesize\bfseries\boldmath] at ({\xb + #3/2}, {#2 + #4 - 0.23}) {#6};
+}
+
+% ============================================================
+% Panel (a): Six-layer linear-edge FFT multiplication BTN G_mul(M)
+% Total width: 0.00 to 17.00 (visible arrow shafts & generous box padding)
+% ============================================================
+\def\yA{6.60}
+\def\hA{2.26}
+
+\def\xZero{0.00}  \def\wZero{2.62}
+\def\xOne{2.94}   \def\wOne{2.28}
+\def\xTwo{5.54}   \def\wTwo{2.36}
+\def\xThree{8.22} \def\wThree{2.18}
+\def\xFour{10.72} \def\wFour{2.76}
+\def\xFive{13.80} \def\wFive{3.20}
+
+\layerbox{\xZero}{\yA}{\wZero}{\hA}{slatehdr}{Base-$2^b$ words}
+\node[align=center, font=\footnotesize] at ({\xZero + \wZero/2}, {\yA + 0.90})
+  {$x, y \in [0, 2^M)$\\$K_0$ $b$-bit words\\pad to $D = R_1 R_2$};
+
+\layerbox{\xOne}{\yA}{\wOne}{\hA}{navy}{1.\ $R_1$-DFT}
+\node[align=center, font=\footnotesize] at ({\xOne + \wOne/2}, {\yA + 0.90})
+  {$R_2$ per input\\root $\rho^{R_2} \in \F_p^\times$\\$\deg = O(R_1 w)$};
+
+\layerbox{\xTwo}{\yA}{\wTwo}{\hA}{navy}{2--3.\ Twiddle}
+\node[align=center, font=\footnotesize] at ({\xTwo + \wTwo/2}, {\yA + 0.90})
+  {Twiddles $\rho^{k_1 j_2}$\\then $R_2$-DFT\\$\deg = O(R_2 w)$};
+
+\layerbox{\xThree}{\yA}{\wThree}{\hA}{rose}{4.\ $\F_p$ prod.}
+\node[align=center, font=\footnotesize] at ({\xThree + \wThree/2}, {\yA + 0.90})
+  {$D$ products\\modulo $p$\\$\deg = 3 w$};
+
+\layerbox{\xFour}{\yA}{\wFour}{\hA}{navy}{5.\ 2-stage IDFT}
+\node[align=center, font=\footnotesize] at ({\xFour + \wFour/2}, {\yA + 0.90})
+  {Root $\rho^{-1}$, $D^{-1}$\\exact $c_j < p$\\$c_j = 0$ ($j \Ge 2 K_0$)};
+
+\layerbox{\xFive}{\yA}{\wFive}{\hA}{teal}{6.\ Carry chain}
+\node[align=center, font=\footnotesize] at ({\xFive + \wFive/2}, {\yA + 0.90})
+  {$c_j + \gamma_j = z_j + 2^b \gamma_{j+1}$\\$\gamma_0 = \gamma_{2 K_0} = 0$\\output $z = x \cdot y$};
+
+\draw[arr] ({\xZero + \wZero + 0.03}, \yA + \hA/2) -- ({\xOne - 0.03}, \yA + \hA/2);
+\draw[arr] ({\xOne + \wOne + 0.03}, \yA + \hA/2) -- ({\xTwo - 0.03}, \yA + \hA/2);
+\draw[arr] ({\xTwo + \wTwo + 0.03}, \yA + \hA/2) -- ({\xThree - 0.03}, \yA + \hA/2);
+\draw[arr] ({\xThree + \wThree + 0.03}, \yA + \hA/2) -- ({\xFour - 0.03}, \yA + \hA/2);
+\draw[arr] ({\xFour + \wFour + 0.03}, \yA + \hA/2) -- ({\xFive - 0.03}, \yA + \hA/2);
+
+\draw[brace, navy] (\xZero + 0.05, \yA + \hA + 0.10) -- ({\xFive + \wFive - 0.05}, \yA + \hA + 0.10)
+  node[midway, above=5pt, font=\small, black]
+  {$|E(G_{\mathrm{mul}}(M))| = O(M)$, \qquad $\Delta(G_{\mathrm{mul}}(M)) = O(\sqrt{M \log M})$};
+
+\node[font=\small\bfseries] at (8.50, 5.96)
+  {(a) Linear-edge FFT integer multiplication gadget $G_{\mathrm{mul}}(M)$ (Proposition~1)};
+
+% ============================================================
+% Panel (b): Quadrature bitwise factorization + CRT block-grouped matrix chain
+% ============================================================
+\def\yB{1.22}
+\def\hB{4.10}
+\layerbox{0.00}{\yB}{4.50}{\hB}{amber}{Quadrature (Lemma~5)}
+\node[align=center, font=\footnotesize] at (2.25, \yB + 1.84)
+  {On box $\ell = (\ell_d, \ell_m, \ell_y)$:\\[3pt]
+   $W(d, h, m, y) = e^{2\pi i h / d}\dfrac{\log m}{\log y}$\\[4pt]
+   Cauchy ($L_1$) +\\
+   rotated Laplace ($L_0$)\\[3pt]
+   $\displaystyle\sum_{\sigma \in \mathcal{Q}(\ell)} \lambda_\sigma \prod_{t=1}^K w_{\sigma, t}^{x_t}$\\[2pt]
+   (error $\Le 2^{-P_1}$)};
+
+\draw[bigarr, amber, very thick] (4.60, \yB + 2.05) -- (6.30, \yB + 2.05)
+  node[midway, above=3pt, font=\footnotesize, black] {fix $\sigma, q$}
+  node[midway, below=3pt, font=\footnotesize, black] {$b = \lceil\log_2 s\rceil$};
+
+% Right: CRT Block-Grouped Matrix Chain over linear modulus Z / 2^{P_lin} Z
+\fill[slatefill, rounded corners=4pt] (6.40, \yB) rectangle (17.00, \yB + \hB);
+\draw[slatehdr, very thick, rounded corners=4pt] (6.40, \yB) rectangle (17.00, \yB + \hB);
+
+\node[anchor=north, font=\small\bfseries\boldmath, slatehdr] at (11.70, \yB + \hB - 0.12)
+  {CRT block-grouped BTN $\mathcal{N}_{q,\beta}$ over $\Z / 2^{P_{\mathrm{lin}}} \Z$ ($P_{\mathrm{lin}} = O(s)$)};
+
+\node[anchor=north, align=center, font=\footnotesize] at (11.70, \yB + \hB - 0.56)
+  {$B = O(s / \log s)$ blocks (size $\Le b$, block-vertex degree $\Le b + 2$)\\
+   nonnegative local entries in $[0, q - 1]$};
+
+% State chain row with generous spacing around \xi_{B-1}
+\def\yNode{\yB + 2.12}
+\node[draw=teal, fill=tealfill, rounded corners=2.5pt, font=\footnotesize\bfseries, inner sep=3.5pt]
+  (s0) at (7.22, \yNode) {$\xi_0 = 0$};
+
+\node[draw=rose, fill=rosefill, rounded corners=3pt, font=\footnotesize\bfseries, inner xsep=5.5pt, inner ysep=4pt]
+  (T1) at (8.74, \yNode) {$T_1^{(q)}$};
+\node[draw=rose, fill=rosefill, rounded corners=3pt, font=\footnotesize\bfseries, inner xsep=5.5pt, inner ysep=4pt]
+  (T2) at (10.42, \yNode) {$T_2^{(q)}$};
+\node[font=\normalsize\bfseries] (dots) at (11.83, \yNode) {$\cdots$};
+\node[draw=rose, fill=rosefill, rounded corners=3pt, font=\footnotesize\bfseries, inner xsep=5.5pt, inner ysep=4pt]
+  (TB) at (13.78, \yNode) {$T_B^{(q)}$};
+
+\node[draw=teal, fill=tealfill, rounded corners=2.5pt, font=\footnotesize\bfseries, inner sep=3.5pt]
+  (sB) at (15.80, \yNode) {$\xi_B = \beta$};
+
+\draw[thick] (s0) -- (T1);
+\draw[thick] (T1) -- node[above=2pt, font=\footnotesize] {$\xi_1$} (T2);
+\draw[thick] (T2) -- node[above=2pt, font=\footnotesize] {$\xi_2$} (dots);
+\draw[thick] (dots) -- node[above=2pt, font=\footnotesize] {$\xi_{B-1}$} (TB);
+\draw[thick] (TB) -- (sB);
+
+% Base indicator BTN N_0 box at bottom
+\fill[navyfill, rounded corners=3pt] (6.68, \yB + 0.28) rectangle (16.72, \yB + 1.04);
+\draw[navy, thick, rounded corners=3pt] (6.68, \yB + 0.28) rectangle (16.72, \yB + 1.04);
+\node[font=\footnotesize] at (11.70, \yB + 0.66)
+  {Base indicator BTN $\mathcal{N}_0 = (G_0, \{T_v\})$ for support $\mathcal{D}$ ($\{0, 1\}$-valued)};
+
+% Vertical bit bundles x|_{I_j}
+\draw[thick, navy] (8.74, \yB + 1.04) -- node[right=2pt, font=\footnotesize] {$x|_{I_1}$} (T1.south);
+\draw[thick, navy] (10.42, \yB + 1.04) -- node[right=2pt, font=\footnotesize] {$x|_{I_2}$} (T2.south);
+\draw[thick, navy] (13.78, \yB + 1.04) -- node[right=2pt, font=\footnotesize] {$x|_{I_B}$} (TB.south);
+
+\node[font=\footnotesize] at (8.50, 0.72)
+  {Oracle~2 ($P_{\mathrm{lin}} = O(s)$) over $L_q = P + 1$ primes $q$ $\to$ CRT lift $Z_0, Z_1 \in (-2^{P-1}, 2^{P-1})$ $\to$ $\widehat{S} = 2^{-K P_0}(Z_0 + i Z_1)$};
+
+\node[font=\small\bfseries] at (8.50, 0.16)
+  {(b) Rotated Laplace--Cauchy quadrature and linear-precision CRT matrix chain (Lemmas~5 and~6)};
+
+\end{tikzpicture}
+\end{document}

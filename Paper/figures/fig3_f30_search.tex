@@ -1,0 +1,151 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usetikzlibrary{decorations.pathreplacing,arrows.meta,calc}
+
+\definecolor{navy}{rgb}{0.10,0.24,0.48}
+\definecolor{navyfill}{rgb}{0.91,0.94,0.99}
+\definecolor{slatehdr}{rgb}{0.20,0.27,0.38}
+\definecolor{slatefill}{rgb}{0.94,0.95,0.97}
+\definecolor{rose}{rgb}{0.64,0.12,0.34}
+\definecolor{rosefill}{rgb}{0.99,0.92,0.95}
+\definecolor{amber}{rgb}{0.76,0.44,0.04}
+\definecolor{amberfill}{rgb}{1.00,0.94,0.82}
+\definecolor{teal}{rgb}{0.06,0.44,0.38}
+\definecolor{tealfill}{rgb}{0.89,0.97,0.95}
+
+\newcommand{\Le}{\leqslant}
+\newcommand{\Ge}{\geqslant}
+\newcommand{\poly}{\operatorname{poly}}
+
+\begin{document}
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  font=\normalsize,
+  brace/.style={decorate, decoration={brace, amplitude=4.5pt}, semithick},
+  mbrace/.style={decorate, decoration={brace, amplitude=4.5pt, mirror}, semithick},
+  arr/.style={-{Stealth[length=6pt, width=4.5pt]}, thick}
+]
+
+\newcommand{\stagecard}[6]{% x, y, w, h, color, title
+  \pgfmathsetmacro{\xb}{#1}
+  \fill[white, rounded corners=3.5pt] (\xb, #2) rectangle ({\xb + #3}, {#2 + #4});
+  \begin{scope}
+    \clip[rounded corners=3.5pt] (\xb, #2) rectangle ({\xb + #3}, {#2 + #4});
+    \fill[#5] (\xb, {#2 + #4 - 0.50}) rectangle ({\xb + #3}, {#2 + #4});
+  \end{scope}
+  \draw[#5, very thick, rounded corners=3.5pt] (\xb, #2) rectangle ({\xb + #3}, {#2 + #4});
+  \node[white, font=\small\bfseries] at ({\xb + #3/2}, {#2 + #4 - 0.25}) {#6};
+}
+
+% ============================================================
+% Panel (a): Exact staircase F_30(T; 43, 42) up to p(43, 42) = 257
+% Candidates: 42, 85, 128 = 2^7 (+1/7), 171, 214, 257 prime (+1 -> 8/7)
+% Total width: 0.00 to 15.80 (near 1:1 scale at \linewidth)
+% ============================================================
+\def\xO{1.45}
+\def\yO{5.10}
+\def\xEnd{15.10}
+\def\yTop{8.85}
+
+% Coordinate mapping: T in [0, 275] -> x = 1.45 + T * 0.048
+% T = 42  -> x = 3.47
+% T = 85  -> x = 5.53
+% T = 128 -> x = 7.59
+% T = 171 -> x = 9.66
+% T = 214 -> x = 11.72
+% T = 257 -> x = 13.79
+% y mapping: F in [0, 8/7] -> y = 5.10 + F * 2.80
+% F = 0   -> y = 5.10
+% F = 1/7 -> y = 5.50
+% F = 8/7 -> y = 8.30
+
+\draw[arr] (\xO, \yO) -- (\xEnd, \yO) node[right, font=\small] {$T$};
+\draw[arr] (\xO, \yO) -- (\xO, \yTop) node[above, font=\small] {$F_{30}(T; 43, 42)$};
+
+% Candidate ticks on x-axis (short vertical tick marks, not function markers)
+\foreach \x/\lbl in {3.47/{42}, 5.53/{85}, 9.66/{171}, 11.72/{214}} {
+  \draw[black!65, semithick] (\x, \yO - 0.09) -- (\x, \yO + 0.09);
+  \node[anchor=north, font=\footnotesize, black!75] at (\x, \yO - 0.14) {$\lbl$};
+}
+
+\def\yOneSeven{5.50}
+\def\yEightSeven{8.30}
+
+% Exact staircase ending cleanly at T = 257
+\draw[navy, very thick] (\xO, \yO) -- (7.59, \yO);
+\draw[rose, very thick, dashed] (7.59, \yO) -- (7.59, \yOneSeven);
+\draw[navy, very thick] (7.59, \yOneSeven) -- (13.79, \yOneSeven);
+\draw[teal, very thick, dashed] (13.79, \yOneSeven) -- (13.79, \yEightSeven);
+
+\fill[rose] (7.59, \yOneSeven) circle (3.0pt);
+\fill[teal] (13.79, \yEightSeven) circle (3.4pt);
+
+\draw[thin, black!45, dotted] (13.79, \yO) -- (13.79, \yOneSeven);
+\draw[thin, black!45, dotted] (\xO, \yOneSeven) -- (7.59, \yOneSeven);
+\draw[thin, black!45, dotted] (\xO, \yEightSeven) -- (13.79, \yEightSeven);
+
+\node[anchor=north, font=\footnotesize\bfseries, rose] at (7.59, \yO - 0.14) {$128 = 2^7$};
+\node[anchor=north, font=\footnotesize\bfseries, teal] at (13.79, \yO - 0.14) {$257 = p(43, 42)$};
+
+% y-axis ticks
+\node[anchor=east, font=\footnotesize] at (\xO - 0.12, \yO) {$0$};
+\node[anchor=east, font=\footnotesize] at (\xO - 0.12, \yOneSeven) {$1/7$};
+\node[anchor=east, font=\footnotesize] at (\xO - 0.12, \yEightSeven) {$8/7$};
+
+% Callouts
+\node[draw=rose, fill=rosefill, rounded corners=3pt, font=\footnotesize, align=center, inner sep=4.5pt]
+  (skipbox) at (6.05, 7.25)
+  {First jump at $m^* = 128 = 2^7$:\\$c_7 = 1/7$; AKS rejects $\to$ skip\\($T_0 \gets 129$, $F_0 \gets 1/7$)};
+\draw[arr, rose] (skipbox.south) ++(0.65, 0) -- (7.52, \yOneSeven + 0.14);
+
+\node[draw=teal, fill=tealfill, rounded corners=3pt, font=\footnotesize, align=center, inner sep=4.5pt]
+  (pbox) at (11.15, 7.35)
+  {Second jump at $m^* = 257$:\\unit jump $c_1 = 1$\\AKS accepts $\to$ halt};
+\draw[arr, teal] (pbox.east) -- (13.66, 7.35);
+
+\node[font=\small\bfseries] at (7.90, 4.18)
+  {(a) Exact monotone staircase $F_{30}(T; 43, 42)$ along $42 + 43 t$ through $p(43, 42) = 257$};
+
+% ============================================================
+% Panel (b): Outer search & skipping loop of Algorithm 3
+% Total width: 0.00 to 15.80 (4 cards of 3.62 + 3 gaps of 0.44 = 15.80 cm)
+% ============================================================
+\def\yLoop{1.15}
+\def\hLoop{2.25}
+\def\wL{3.62}
+\def\gL{0.44}
+
+\stagecard{0.00}{\yLoop}{\wL}{\hLoop}{navy}{1.\ Doubling}
+\node[align=center, font=\footnotesize] at ({\wL/2}, \yLoop + 0.88)
+  {$T \gets T_0, 2 T_0, \dotsc$\\until $F_{30}(T; N, k) > F_0$\\$O(M)$ evaluations\\($T < 2 C_0 N^5$)};
+
+\stagecard{\wL + \gL}{\yLoop}{\wL}{\hLoop}{slatehdr}{2.\ Binary search}
+\node[align=center, font=\footnotesize] at ({\wL + \gL + \wL/2}, \yLoop + 0.88)
+  {Least jump $m^* \in [T_0, T]$\\$O(M)$ calls to $F_{30}$\\($\Le 8$ Lemma~9 calls each)};
+
+\stagecard{2*\wL + 2*\gL}{\yLoop}{\wL}{\hLoop}{amber}{3.\ AKS primality}
+\node[align=center, font=\footnotesize] at ({2*\wL + 2*\gL + \wL/2}, \yLoop + 0.88)
+  {Test $m^*$ in $\poly(M)$ time\\composite $\implies m^* = p^\nu$\\($\nu \Ge 7$, $\gcd(\nu, 30) = 1$)};
+
+\stagecard{3*\wL + 3*\gL}{\yLoop}{\wL}{\hLoop}{teal}{4.\ Halt or skip}
+\node[align=center, font=\footnotesize] at ({3*\wL + 3*\gL + \wL/2}, \yLoop + 0.88)
+  {Prime $\implies$ return $m^*$\\else $T_0 \gets m^* + 1$,\\$F_0 \gets F_{30}(m^*; N, k)$};
+
+\foreach \i in {0,1,2} {
+  \pgfmathsetmacro{\xa}{(\i + 1)*\wL + \i*\gL + 0.04}
+  \pgfmathsetmacro{\xb}{\xa + \gL - 0.08}
+  \draw[arr] (\xa, \yLoop + \hLoop/2) -- (\xb, \yLoop + \hLoop/2);
+}
+
+\pgfmathsetmacro{\xCfour}{3*\wL + 3*\gL + \wL/2}
+\pgfmathsetmacro{\xCone}{\wL/2}
+\draw[arr, rose, thick] (\xCfour, \yLoop) -- (\xCfour, 0.58) -- (\xCone, 0.58) -- (\xCone, \yLoop);
+\node[above=2pt, font=\footnotesize, rose] at (7.90, 0.58)
+  {composite: repeat (at most $2^{O(M \log\log M / \log M)}$ skips, Lemma~10)};
+
+\node[font=\small\bfseries] at (7.90, 0.08)
+  {(b) Doubling, binary-search, and prime-power skipping loop of Algorithm~3 (Theorem~2)};
+
+\end{tikzpicture}
+\end{document}
