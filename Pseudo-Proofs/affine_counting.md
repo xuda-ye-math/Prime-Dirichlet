@@ -10,7 +10,7 @@ imports:
 
 This module extends the linear-edge tensor and quadrature machinery to exact counting of primes in $r \ge 1$ coupled affine forms $a_1 n + b_1, \dots, a_r n + b_r$. Throughout this module, $M \ge 3$ overrides the default input bit-length and denotes the affine height parameter satisfying $\max_{1 \le i \le r} (a_i N + |b_i|) \le 2^M$.
 
-Using the $O(M)$-edge exact powering gadget of [power_gadget](fft_mul_gadget.md#fft_mul_gadget::lem::power_gadget) and the linear-precision CRT matrix chain of [matrix_chain](quadrature_engine.md#quadrature_engine::lem::matrix_chain), we establish uniform $2^{O(M / \sqrt{\log M})}$-time evaluation of all coupled prime-power correlation sums $\Pi_{a, b}^{(j_1, \dots, j_r)}(N)$ ($1 \le j_1, \dots, j_r \le M$), full coordinatewise Möbius inversion, the sharp $2^{O(M / \sqrt{\log M})} = 2^{o(M)}$ counting theorem, and corollaries for arithmetic progressions, prime $r$-tuples, and Goldbach partitions.
+Using the $O(M)$-edge exact powering gadget of [power_gadget](fft_mul_gadget.md#fft_mul_gadget::lem::power_gadget) and the linear-precision CRT matrix chain of [matrix_chain](quadrature_engine.md#quadrature_engine::lem::matrix_chain), we establish uniform $2^{O(M / \sqrt{\log M})}$-time evaluation of all coupled prime-power correlation sums $\Pi_{a, b}^{(j_1, \dots, j_r)}(N)$ ($1 \le j_1, \dots, j_r \le M$), full coordinatewise Möbius inversion, the $2^{O(M / \sqrt{\log M})} = 2^{o(M)}$ counting theorem, and corollaries for arithmetic progressions, prime $r$-tuples, and Goldbach partitions.
 
 ---
 

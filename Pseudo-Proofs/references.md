@@ -53,19 +53,19 @@ E. Bach and J. Sorenson, *Explicit bounds for primes in residue classes*, Mathem
 
 <a id="references::ref::Bernstein_1998"></a>`ref::Bernstein_1998`
 
-D. J. Bernstein, *Detecting perfect powers in essentially linear time*, Mathematics of Computation **67** (1998), no. 223, 1253–1283. *(Thm. 1.1: deterministic polynomial-time perfect-power detection and root extraction.)*
+D. J. Bernstein, *Detecting perfect powers in essentially linear time*, Mathematics of Computation **67** (1998), no. 223, 1253–1283. *(Thm. 1: deterministic polynomial-time perfect-power classification and maximal-exponent root extraction.)*
 
 ---
 
 <a id="references::ref::AKS_2004"></a>`ref::AKS_2004`
 
-M. Agrawal, N. Kayal, and N. Saxena, *PRIMES is in P*, Annals of Mathematics **160** (2004), no. 2, 781–793. *(Thm. 4.1: unconditional deterministic polynomial-time primality testing.)*
+M. Agrawal, N. Kayal, and N. Saxena, *PRIMES is in P*, Annals of Mathematics **160** (2004), no. 2, 781–793. *(Thms. 4.1 and 5.1: unconditional deterministic polynomial-time primality testing.)*
 
 ---
 
 <a id="references::ref::Montgomery_Vaughan_2007"></a>`ref::Montgomery_Vaughan_2007`
 
-H. L. Montgomery and R. C. Vaughan, *Multiplicative Number Theory I: Classical Theory*, Cambridge University Press, Cambridge, 2007. *(§2.1: von Mangoldt identity $\Lambda = \mu * \log$ and Chebyshev bound $\psi(M) \le (2 \log 2) M$; §2.4: $\omega(N) = O(M / \log M)$; Chapter 6: prime number theorem.)*
+H. L. Montgomery and R. C. Vaughan, *Multiplicative Number Theory I: Classical Theory*, Cambridge University Press, Cambridge, 2007. *(§2.1: von Mangoldt identity $\Lambda = \mu * \log$; §2.2: Chebyshev estimates for $\psi(x)$ and $\pi(x)$; §2.4: $\omega(N) = O(M / \log M)$; Chapter 6: prime number theorem.)*
 
 ---
 

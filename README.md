@@ -144,7 +144,7 @@ pdflatex main.tex
 
 ## 数值实验
 
-`Codes/` 目录提供了 Algorithms 1–2 的 64 位字打包 C++20 基准实现（`dirichlet_grh_limb.cpp`、`mtm_limb_tape.hpp`），并附带全部原始实测数据与生成 Figure 2 的绘图脚本（`plot_sweep_3panel.py`）。
+`Codes/` 目录提供了 Algorithms 1–2 的 64 位字打包朴素乘法 C++20 基准实现（`dirichlet_grh_limb.cpp`、`mtm_limb_tape.hpp`），并附带全部原始实测数据与生成 Figure 2 的绘图脚本（`plot_sweep_3panel.py`）。
 
 实验在 $2^8$ 到 $2^{1024}$ 共 128 个二进模数上各随机采样 32 个奇数缩系元，总计 4,096 次运行，713,279 个前置候选数全部经验证为合数或 $1$，在 $N = 2^{1024}$ 时建模工作数组访问峰值仅 12,032 比特（1.47 KiB）。
 

@@ -232,11 +232,13 @@ Let $r \ge 1$, $M \ge 1$ be integers, and write $L_t := \mathrm{lcm}(1, 2, \dots
 **Proof.**
 
 1. **Size and computability.**
-   By Chebyshev's elementary estimate for the second Chebyshev function,
+   Take integers $1 \le a \le b$ and a prime $p$ with maximal power $p^c \le a + b$. Either $p^c \le b$ (so $p^c \mid L_b$), or $b < p^c \le a + b \le p b$, so $p^{c - 1} \mid L_b$ and adding $a, b < p^c$ creates a base-$p$ carry into position $c$, giving $p \mid \binom{a + b}{a}$ by Kummer's theorem; hence $L_{a + b} \mid L_b \binom{a + b}{a}$.
 
-   $$\psi(M) := \sum_{n \le M} \Lambda(n) = \log L_M \le (2 \log 2) M$$
+   Strong induction from $L_1 = 1$ and $L_2 = 2$, using $\binom{2 m}{m} \le 4^m$ and $\binom{2 m + 1}{m} \le 4^m$, yields
 
-   (see [Montgomery_Vaughan_2007](references.md#references::ref::Montgomery_Vaughan_2007)), we have $L_M \le 2^{2 M}$. Computing $L_M$ iteratively via $\ell_1 := 1$ and $\ell_m := \ell_{m - 1} \cdot m / \gcd(\ell_{m - 1}, m)$ for $2 \le m \le M$ performs $M - 1$ Euclidean GCD and multiplication steps on $O(M)$-bit integers, taking $\mathrm{poly}(M)$ bit time and space.
+   $$L_M \le 4^M = 2^{2 M}$$
+
+   for all $M \ge 1$ (cf. Chebyshev's estimate in [Montgomery_Vaughan_2007](references.md#references::ref::Montgomery_Vaughan_2007)). Computing $L_M$ iteratively via $\ell_1 := 1$ and $\ell_m := \ell_{m - 1} \cdot m / \gcd(\ell_{m - 1}, m)$ for $2 \le m \le M$ performs $M - 1$ Euclidean GCD and multiplication steps on $O(M)$-bit integers, taking $\mathrm{poly}(M)$ bit time and space.
 
 2. **Unique recovery.**
    Because $S \in \mathbb{R}$, we have $|\mathrm{Re}(\widehat{S}) - S| \le |\widehat{S} - S| \le 1 / (4 L_M^r)$, so
