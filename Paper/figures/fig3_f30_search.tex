@@ -122,7 +122,7 @@
 
 \stagecard{\wL + \gL}{\yLoop}{\wL}{\hLoop}{slatehdr}{2.\ Binary search}
 \node[align=center, font=\footnotesize] at ({\wL + \gL + \wL/2}, \yLoop + 0.88)
-  {Least jump $m^* \in [T_0, T]$\\$O(M)$ calls to $F_{30}$\\($\Le 8$ Lemma~9 calls each)};
+  {Least jump $m^* \in [T_0, T]$\\$O(M)$ calls to $F_{30}$\\each using at most $8$\\calls to Lemma~10};
 
 \stagecard{2*\wL + 2*\gL}{\yLoop}{\wL}{\hLoop}{amber}{3.\ AKS primality}
 \node[align=center, font=\footnotesize] at ({2*\wL + 2*\gL + \wL/2}, \yLoop + 0.88)
@@ -142,7 +142,7 @@
 \pgfmathsetmacro{\xCone}{\wL/2}
 \draw[arr, rose, thick] (\xCfour, \yLoop) -- (\xCfour, 0.48) -- (\xCone, 0.48) -- (\xCone, \yLoop);
 \node[above=2pt, font=\footnotesize, rose] at (7.90, 0.48)
-  {composite: repeat (at most $2^{O(M \log\log M / \log M)}$ skips, Lemma~10)};
+  {composite: repeat (at most $2^{O(M \log\log M / \log M)}$ skips, Lemma~11)};
 
 \node[font=\small\bfseries] at (7.90, -0.02)
   {(b) Doubling, binary-search, and prime-power skipping loop of Algorithm~3 (Theorem~2)};

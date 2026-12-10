@@ -83,7 +83,7 @@ Y. Lamzouri, X. Li, and K. Soundararajan, *Conditional bounds for the least quad
 
 <a id="references::ref::Xylouris_2018"></a>`ref::Xylouris_2018`
 
-T. Xylouris, *Linniks Konstante ist kleiner als 5*, Chebyshevskii Sbornik **19** (2018), no. 3, 80–94. *(Main theorem: unconditional explicit Linnik exponent $L_{\mathrm{Lin}} < 5$, giving $p(N, k) \le C_0 N^5$ for an absolute constant $C_0 \ge 1$.)*
+T. Xylouris, *Linniks Konstante ist kleiner als 5*, Chebyshevskii Sbornik **19** (2018), no. 3, 80–94. *(Main theorem: unconditional explicit Linnik exponent strictly below $5$, giving $p(N, k) \le C_0 N^5$ for an absolute constant $C_0 \ge 1$.)*
 
 ---
 

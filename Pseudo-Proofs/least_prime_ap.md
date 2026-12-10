@@ -46,7 +46,7 @@ Let $1 \le k < N$ be coprime with $N \ge 2$, let $T \ge 1$ be an integer, let $j
 **Proof.**
 
 1. **Base cases, bit-width padding, and von Mangoldt decomposition.**
-   If $T < 2^j$, the sum defining $\Pi_j(T; N, k)$ is empty, so return $0$. Let $M_0 \ge 16$ be a sufficiently large absolute constant such that, at size parameter $s = M'$ below, the degree hypothesis $\Delta(G) \le \lceil (M')^{9/10} \rceil$ of [btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle), the threshold $s_0(1)$ of [matrix_chain](quadrature_engine.md#quadrature_engine::lem::matrix_chain), and the final $1 / (4 L_{M'})$ rounding-error bounds hold for all $M' \ge M_0$. If $M_T < M_0$, evaluate $\Pi_j(T; N, k)$ directly in $O(1)$ bit time.
+   If $T < 2^j$, the sum defining $\Pi_j(T; N, k)$ is empty, so return $0$. Let $M_0 \ge 16$ be a sufficiently large absolute constant such that, at size parameter $s = M'$ below, the degree hypothesis $\Delta(G) \le \lceil (M')^{9/10} \rceil$ of [btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle) and the final $1 / (4 L_{M'})$ rounding-error bounds hold for all $M' \ge M_0$. If $M_T < M_0$, evaluate $\Pi_j(T; N, k)$ directly in $O(1)$ bit time.
 
    Assume now $M_T \ge M_0$. Compute $U := \lfloor T^{1 / j} \rfloor$ by binary search over $[1, T]$ in $\mathrm{poly}(M_T)$ bit time, and set the padded wire bit-width
 
@@ -71,20 +71,20 @@ Let $1 \le k < N$ be coprime with $N \ge 2$, let $T \ge 1$ be an integer, let $j
 3. **Indicator BTN and quadrature expansion of $\Sigma^{(j)}$.**
    Substituting part 2 of [bezout_witness](mtm_btn.md#mtm_btn::lem::bezout_witness) expresses $\Sigma^{(j)}$ as the sum of $W(d, h, m, n)$<sup>[quad_weight](quadrature_engine.md#quadrature_engine::def::quad_weight)</sup> over all tuples $(n, d, m, h, u, v)$ obeying $4 \le n \le U$, $n^j \equiv k \pmod N$, $d m = n$ with $d, m \ge 2$, $1 \le h < d$, and the bounded Bézout conditions $1 \le u < d$, $0 \le v < h$, $u h = v d + 1$.
 
-   Build the base indicator BTN over $M'$-bit wires using part 2 of [power_gadget](fft_mul_gadget.md#fft_mul_gadget::lem::power_gadget), three copies of [fft_mul](fft_mul_gadget.md#fft_mul_gadget::prop::fft_mul), and [basic_gadgets](mtm_btn.md#mtm_btn::lem::basic_gadgets): clamp the upper $M'$ bits of $d m = n$ to $0$, enforce the strict comparison $h < d$ explicitly via part 3 of [basic_gadgets](mtm_btn.md#mtm_btn::lem::basic_gadgets) (while $0 \le v < h$ enforces $h \ge 1$), and enforce $u h = v d + 1$ by coupling two $M'$-bit products through a $2 M'$-bit $+1$ shift, which cannot overflow since $v d + 1 \le (2^{M'} - 2)(2^{M'} - 1) + 1 < 2^{2 M'}$.
+   Build the base indicator BTN over $M'$-bit wires using part 2 of [power_gadget](fft_mul_gadget.md#fft_mul_gadget::lem::power_gadget), three copies of [fft_mul](fft_mul_gadget.md#fft_mul_gadget::lem::fft_mul), and [basic_gadgets](mtm_btn.md#mtm_btn::lem::basic_gadgets): clamp the upper $M'$ bits of $d m = n$ to $0$, enforce the strict comparison $h < d$ explicitly via part 3 of [basic_gadgets](mtm_btn.md#mtm_btn::lem::basic_gadgets) (while $0 \le v < h$ enforces $h \ge 1$), and enforce $u h = v d + 1$ by coupling two $M'$-bit products through a $2 M'$-bit $+1$ shift, which cannot overflow since $v d + 1 \le (2^{M'} - 2)(2^{M'} - 1) + 1 < 2^{2 M'}$.
 
    Because $j \le 30$, this base BTN has $O(M')$ edges and degree $O(\sqrt{M' \log M'})$. Because every internal gadget has unit multiplicity, projection of the BTN support $\mathcal{D}$ onto the witness wires $(n, d, m, h, u, v)$ is a bijection with the admissible tuple set; each triple $(d, m, h) \in [0, 2^{M'} - 1]^3$ uniquely determines $n = d m$ and, by part 1 of [bezout_witness](mtm_btn.md#mtm_btn::lem::bezout_witness), determines at most one Bézout pair $(u, v)$ (none when $\gcd(d, h) > 1$), so $|\mathcal{D}| \le 2^{3 M'}$.
 
    Partition $\mathcal{D}$ over the $O((M')^3)$ dyadic boxes $\ell = (\ell_d, \ell_m, \ell_n)$<sup>[quad_weight](quadrature_engine.md#quadrature_engine::def::quad_weight)</sup> by clamping bits $\ell_d, \ell_m, \ell_n$ to $1$ and all higher bits to $0$ on $d, m, n$, respectively, while retaining $1 \le h < d$.
 
-   Here $n \ge 4$ ensures $\ell_n \ge 2$ and $d, m \ge 2$ ensure $\ell_d, \ell_m \ge 1$. Applying [quad_decomp](quadrature_engine.md#quadrature_engine::lem::quad_decomp) with $r = 1$ and $P_1 = 20 M'$ to each box yields $O((M')^{13})$ outer sub-calls indexed by pairs $(\ell, \sigma)$ with $\sigma \in \mathcal{Q}(\ell)$ and outer scalar $\lambda_{\ell, \sigma}$ (written $\lambda_\sigma$ on a fixed box $\ell$) satisfying $|\lambda_{\ell, \sigma}| = O(M')$.
+   Here $n \ge 4$ ensures $\ell_n \ge 2$ and $d, m \ge 2$ ensure $\ell_d, \ell_m \ge 1$. Applying [quad_decomp](quadrature_engine.md#quadrature_engine::lem::quad_decomp) with $P_1 = 20 M'$ to each box yields $O((M')^{13})$ outer sub-calls indexed by pairs $(\ell, \sigma)$ with $\sigma \in \mathcal{Q}(\ell)$ and outer scalar $\lambda_{\ell, \sigma}$ (written $\lambda_\sigma$ on a fixed box $\ell$) satisfying $|\lambda_{\ell, \sigma}| = O(M')$.
 
 4. **Linear-precision CRT matrix chain, error budget, and exact rounding.**
-   With $P_0$ and $P_{\mathrm{rec}}$ defined by [matrix_chain](quadrature_engine.md#quadrature_engine::lem::matrix_chain) at $K = 4 M'$, part 3 of [quad_decomp](quadrature_engine.md#quadrature_engine::lem::quad_decomp) at $P_2 = P_0 + 3 = \mathrm{poly}(M')$ supplies the required $2^{-P_0 - 3}$ approximability, while part 2 of [quad_decomp](quadrature_engine.md#quadrature_engine::lem::quad_decomp) bounds the partial product by $\exp(42 P_1) = \exp(840 M') < 2^{1212 M'}$ (using $840 \log_2 e < 1212$).
+   With $P_0$ defined by [matrix_chain](quadrature_engine.md#quadrature_engine::lem::matrix_chain) at $K = 4 M'$, part 3 of [quad_decomp](quadrature_engine.md#quadrature_engine::lem::quad_decomp) at $P_2 = P_0 + 3 = \mathrm{poly}(M')$ supplies the required $2^{-P_0 - 3}$ approximability, while part 2 of [quad_decomp](quadrature_engine.md#quadrature_engine::lem::quad_decomp) bounds the partial product by $\exp(42 P_1) = \exp(840 M') < 2^{1212 M'}$ (using $840 \log_2 e < 1212$).
 
-   Thus each sub-call satisfies [matrix_chain](quadrature_engine.md#quadrature_engine::lem::matrix_chain) at bit-width $M'$ and size parameter $s = M'$ with fixed integer constants $C_1 = 3$, $C_2 = 1212$, $C_3 = 20$, $K = 4 M'$, $P_1 = 20 M'$, and $P_{\mathrm{rec}} = O((M')^2)$.
+   Thus each sub-call satisfies [matrix_chain](quadrature_engine.md#quadrature_engine::lem::matrix_chain) at bit-width $M'$ and size parameter $s = M'$ with fixed integer constants $C_1 = 3$, $C_2 = 1212$, $C_3 = 20$, $K = 4 M'$, and $P_1 = 20 M'$.
 
-   Evaluate each sub-call via the linear-precision CRT block-grouped reduction of [matrix_chain](quadrature_engine.md#quadrature_engine::lem::matrix_chain) (invoking [btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle) at precision $P_{\mathrm{lin}} = O(M')$) in bit time $2^{O(M' / \sqrt{\log M'})}$ and $\mathrm{poly}(M')$ working space, returning a dyadic approximation $\widehat{S}_{\ell, \sigma} \in 2^{-K P_0} (\mathbb{Z} + i \mathbb{Z})$.
+   Evaluate each sub-call via [matrix_chain](quadrature_engine.md#quadrature_engine::lem::matrix_chain) (invoking [btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle) at linear modulus precision $O(M')$) in bit time $2^{O(M' / \sqrt{\log M'})}$ and $\mathrm{poly}(M')$ working space, returning a dyadic approximation $\widehat{S}_{\ell, \sigma} \in 2^{-K P_0} (\mathbb{Z} + i \mathbb{Z})$.
 
    Evaluate $\lambda_{\ell, \sigma}$ via part 3 of [quad_decomp](quadrature_engine.md#quadrature_engine::lem::quad_decomp) to additive error $2^{-P_0 - 3}$ and round its real and imaginary parts onto $2^{-P_0 - 2} \mathbb{Z}$ to obtain $\widehat{\lambda}_{\ell, \sigma} \in 2^{-P_0 - 2} (\mathbb{Z} + i \mathbb{Z})$ with $|\widehat{\lambda}_{\ell, \sigma} - \lambda_{\ell, \sigma}| \le 2^{-P_0}$.
 
@@ -92,7 +92,7 @@ Let $1 \le k < N$ be coprime with $N \ge 2$, let $T \ge 1$ be an integer, let $j
 
    $$2^{-P_0} \cdot 2^{(C_1 + C_2) M' + 1} < 2^{-20 M'}.$$
 
-   The exact integer $S_0^{(j)} + S_1^{(j)}$ is kept exact and added (scaled by $L_{M'}$) to the scaled quadrature accumulator immediately before rounding. Summing over all $O((M')^{13})$ sub-calls and using $L_{M'} \le 2^{2 M'}$ from part 1 of [rounding](quadrature_engine.md#quadrature_engine::lem::rounding) with $M' > M_0$, both the quadrature truncation error from part 1 of [quad_decomp](quadrature_engine.md#quadrature_engine::lem::quad_decomp) and the combined matrix-chain and scaling error from [matrix_chain](quadrature_engine.md#quadrature_engine::lem::matrix_chain) satisfy
+   The exact integer $S_0^{(j)} + S_1^{(j)}$ is kept exact and added (scaled by $L_{M'}$) to the scaled quadrature accumulator immediately before rounding. Summing over all $O((M')^{13})$ sub-calls and using $L_{M'} \le 2^{2 M'}$ from part 1 of [rounding](quadrature_engine.md#quadrature_engine::lem::rounding) with $M' > M_0$, both the quadrature truncation error from part 1 of [quad_decomp](quadrature_engine.md#quadrature_engine::lem::quad_decomp) and the sum of the matrix-chain errors from [matrix_chain](quadrature_engine.md#quadrature_engine::lem::matrix_chain) (weighted by $|\lambda_{\ell, \sigma}| = O(M')$) and the scalar-approximation errors above satisfy
 
    $$O\bigl(2^{3 M'} \cdot 2^{-20 M'}\bigr) < \frac{1}{8 L_{M'}}, \qquad O\bigl((M')^{14} \cdot 2^{-20 M'}\bigr) < \frac{1}{8 L_{M'}}.$$
 
@@ -107,7 +107,7 @@ Let $1 \le k < N$ be coprime with $N \ge 2$, let $T \ge 1$ be an integer, let $j
 <a id="least_prime_ap::lem::ap_skip"></a>`lem::ap_skip` << [mtm_btn::def::mtm](mtm_btn.md#mtm_btn::def::mtm)
 
 **Lemma (Unconditional Count of High Prime Powers in a Progression).**
-For any fixed constant $A \ge 1$, let $1 \le k < N$ be coprime with $N \ge 16$, and let $T$ be an integer with $1 \le T \le A N^5$. Then the number of proper prime powers $p^\nu \le T$ satisfying $p^\nu \equiv k \pmod N$ and $\nu \ge 7$ is $2^{O_A(M \log\log M / \log M)}$, where the implied constant depends only on $A$.
+For any fixed constant $A \ge 1$, let $1 \le k < N$ be coprime with $N \ge 16$, and let $T$ be an integer with $1 \le T \le A N^5$. Then the number of proper prime powers $p^\nu \le T$ satisfying $p^\nu \equiv k \pmod N$ and $\nu \ge 7$ is at most $2^{O_A(M \log\log M / \log M)}$, where the implied constant depends only on $A$.
 
 **Proof.**
 Every prime power $p^\nu \le T \le A N^5$ has exponent $\nu \le \lfloor \log_2 T \rfloor = O_A(M)$. Split the range $7 \le \nu \le \lfloor \log_2 T \rfloor$ at the threshold $\nu_0 := \lceil (\log M)^2 \rceil$.
@@ -117,7 +117,7 @@ Every prime power $p^\nu \le T \le A N^5$ has exponent $\nu \le \lfloor \log_2 T
 
    For $q = 2$, the group $(\mathbb{Z} / 2^f \mathbb{Z})^\times$ has order $1$ for $f = 1$ (giving $1$ solution) and order $2$ for $f = 2$ (giving at most $2$ solutions). For $f \ge 3$, it is isomorphic to $(\mathbb{Z} / 2 \mathbb{Z}) \times (\mathbb{Z} / 2^{f - 2} \mathbb{Z})$, giving at most $2 \gcd(\nu, 2^{f - 2})$ solutions.
 
-   In all three cases there are at most $2 \nu$ solutions; multiplying over all $\omega(N)$ distinct prime divisors of $N$ gives at most $2 \nu^{\omega(N)}$ residue classes modulo $N$.
+   In all three cases there are at most $2 \nu$ solutions; multiplying over all distinct prime divisors of $N$ gives at most $2 \nu^{\omega(N)}$ residue classes modulo $N$, where $\omega(N)$ denotes the number of distinct prime divisors of $N$.
 
    Because $T \le A N^5$, $A \ge 1$, and $\nu \ge 7$, every base prime $p$ satisfies
 

@@ -29,7 +29,7 @@ Fix $M \ge 16$ and an integer triple $\ell = (\ell_d, \ell_m, \ell_y) \in \mathb
 <a id="quadrature_engine::lem::quad_decomp"></a>`lem::quad_decomp` << [mtm_btn::def::mtm](mtm_btn.md#mtm_btn::def::mtm), [def::quad_weight](#quadrature_engine::def::quad_weight)
 
 **Lemma (Dyadic-Boxed Rotated Laplace–Cauchy Decomposition).**
-Fix integers $r \ge 1$, $M \ge 16$, $P_1 \ge 20 r M$, and a dyadic triple $\ell = (\ell_d, \ell_m, \ell_y)$ as in [quad_weight](#quadrature_engine::def::quad_weight). For fixed $(M, P_1, \ell)$, there exists a deterministic index set $\mathcal{Q}(\ell)$ of size $|\mathcal{Q}(\ell)| = O(M P_1^9)$ with an absolute implied constant, computable on an MTM<sup>[mtm](mtm_btn.md#mtm_btn::def::mtm)</sup> in $\mathrm{poly}(M, P_1)$ bit time and space.
+Fix integers $M \ge 16$, $P_1 \ge 20 M$, and a dyadic triple $\ell = (\ell_d, \ell_m, \ell_y)$ as in [quad_weight](#quadrature_engine::def::quad_weight). For fixed $(M, P_1, \ell)$, there exists a deterministic index set $\mathcal{Q}(\ell)$ of size $|\mathcal{Q}(\ell)| = O(M P_1^9)$ with an absolute implied constant, computable on an MTM<sup>[mtm](mtm_btn.md#mtm_btn::def::mtm)</sup> in $\mathrm{poly}(M, P_1)$ bit time and space.
 
 For each $\sigma \in \mathcal{Q}(\ell)$ there exist an explicit scalar $\lambda_\sigma \in \mathbb{C}$ with $|\lambda_\sigma| = O(M)$ (absolute implied constant) and bitwise factors $\alpha_{\sigma, j}^{(d)}, \alpha_{\sigma, j}^{(h)}, \alpha_{\sigma, j}^{(m)}, \alpha_{\sigma, j}^{(y)} \in \mathbb{C}$ for $0 \le j < M$ satisfying (with convention $z^0 := 1$):
 
@@ -111,7 +111,7 @@ For each $\sigma \in \mathcal{Q}(\ell)$ there exist an explicit scalar $\lambda_
 
    - *Assembly and error budget.* Let $\mathcal{Q}(\ell)$ consist of all tuples $\sigma = (n_1, n_2, n_3, \nu_1, \nu_2, \nu_3, k)$ with $0 \le n_a < L_1$ and $0 \le \nu_a < L_0$ ($a \in \{1, 2, 3\}$) together with $k \in \{-1, 0, \dots, \ell_d\}$, where $k = -1$ indexes the constant term $1 - 2^{-\ell_d - 1}$ in [d_tilde_expand](#quadrature_engine::eq::d_tilde_expand) and $0 \le k \le \ell_d$ indexes the signed bitwise terms, giving $|\mathcal{Q}(\ell)| = L_1^3 L_0^3 (\ell_d + 2) = O(M P_1^9)$.
 
-     Since each Laplace weight satisfies $t_{\nu_a} \eta = O(1)$ ($a \in \{1, 2, 3\}$), the Cauchy weights in [cauchy_exp](#quadrature_engine::eq::cauchy_exp) and [cauchy_invlog](#quadrature_engine::eq::cauchy_invlog) are $O(1)$, and the Cauchy weight in [cauchy_log](#quadrature_engine::eq::cauchy_log) is $O(M)$, every combined outer scalar obeys $|\lambda_\sigma| = O(M)$. Choosing the fixed integers $c_1, c_0 \ge 1$ in $L_1 = c_1 P_1$ and $L_0 = c_0 P_1^2$ sufficiently large ensures that multiplying the three approximations yields total error $O(M \cdot 2^{-2 P_1}) \le 2^{-P_1}$ for all $M \ge 16$ and $P_1 \ge 20 r M$.
+     Since each Laplace weight satisfies $t_{\nu_a} \eta = O(1)$ ($a \in \{1, 2, 3\}$), the Cauchy weights in [cauchy_exp](#quadrature_engine::eq::cauchy_exp) and [cauchy_invlog](#quadrature_engine::eq::cauchy_invlog) are $O(1)$, and the Cauchy weight in [cauchy_log](#quadrature_engine::eq::cauchy_log) is $O(M)$, every combined outer scalar obeys $|\lambda_\sigma| = O(M)$. Choosing the fixed integers $c_1, c_0 \ge 1$ in $L_1 = c_1 P_1$ and $L_0 = c_0 P_1^2$ sufficiently large ensures that multiplying the three approximations yields total error $O(M \cdot 2^{-2 P_1}) \le 2^{-P_1}$ for all $M \ge 16$ and $P_1 \ge 20 M$.
 
 2. **Partial-product growth bound.**
    Expanding the Laplace exponentials in binary gives, for $0 \le j \le \ell_d$,
@@ -136,11 +136,11 @@ For each $\sigma \in \mathcal{Q}(\ell)$ there exist an explicit scalar $\lambda_
 <a id="quadrature_engine::lem::matrix_chain"></a>`lem::matrix_chain` << [mtm_btn::def::mtm](mtm_btn.md#mtm_btn::def::mtm), [mtm_btn::def::btn](mtm_btn.md#mtm_btn::def::btn), [mtm_btn::as::btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle)
 
 **Lemma (Linear-Precision CRT Block-Grouped Matrix-Chain Contraction).**
-Fix integers $r \ge 1$, $M \ge 16$, $C_1, C_2, C_3 \ge 1$, and $s \ge \max(r M, s_0(r))$ (for a sufficiently large threshold $s_0(r) \ge 2$). Suppose a uniformly polynomial-time evaluable bipartite indicator BTN<sup>[btn](mtm_btn.md#mtm_btn::def::btn)</sup> $\mathcal{N}_0 = (G_0, \{T_v\})$ with $\{0, 1\}$-valued local tensors has support $\mathcal{D} := \mathcal{D}(\mathcal{N}_0)$ obeying $|\mathcal{D}| \le 2^{C_1 r M}$, $|E(G_0)| = O(s)$, and $\Delta(G_0) \le \lceil s^{9/10} \rceil$.
+Fix integers $r \ge 1$, $M \ge 16$, $C_1, C_2, C_3 \ge 1$, and $s \ge r M$. Suppose a uniformly polynomial-time evaluable bipartite indicator BTN<sup>[btn](mtm_btn.md#mtm_btn::def::btn)</sup> $\mathcal{N}_0 = (G_0, \{T_v\})$ with $\{0, 1\}$-valued local tensors has support $\mathcal{D} := \mathcal{D}(\mathcal{N}_0)$ obeying $|\mathcal{D}| \le 2^{C_1 r M}$, $|E(G_0)| = O(s)$, and $\Delta(G_0) \le \lceil s^{9/10} \rceil$.
 
-Let $(e_1, \dots, e_K)$ be $1 \le K \le 8 r M$ distinct designated edges of $G_0$ (with assigned bits $x_t := x(e_t) \in \{0, 1\}$) whose ordered edge list is computable from the instance description in $\mathrm{poly}(s)$ bit time and space, and let $w_1, \dots, w_K \in \mathbb{C}$ satisfy $\prod_{t = 1}^K \max(1, |w_t|) \le 2^{C_2 r^2 M}$. For any integer accuracy parameter $1 \le P_1 \le C_3 r M$, set
-$$P_0 := P_1 + (C_1 + 2 C_2 + 10) r^2 M + \lceil \log_2(2 K) \rceil, \qquad P_{\mathrm{rec}} := K P_0 + (C_1 + 2 C_2 + 10) r^2 M = O(r^3 M^2).$$
-If a single deterministic MTM<sup>[mtm](mtm_btn.md#mtm_btn::def::mtm)</sup>, given the instance description and $1 \le t \le K$, approximates $w_t$ to additive error $2^{-P_0 - 3}$ in $\mathrm{poly}(s)$ bit time and space, then under [btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle) (invoked solely at linear modulus precision $P_{\mathrm{lin}} = O(s)$), a deterministic MTM computes a dyadic approximation $\widehat{S} \in 2^{-K P_0} (\mathbb{Z} + i \mathbb{Z})$ satisfying
+Let $(e_1, \dots, e_K)$ be $1 \le K \le 8 r M$ distinct designated edges of $G_0$ (with assigned bits $x_t := x(e_t) \in \{0, 1\}$) whose ordered edge list is computable from the instance description in $\mathrm{poly}(s)$ bit time and space, and let $w_1, \dots, w_K \in \mathbb{C}$ satisfy $\prod_{t = 1}^K \max(1, |w_t|) \le 2^{C_2 r^2 M}$. For any integer accuracy parameter $1 \le P_1 \le C_3 r M$, set the per-factor rounding precision
+$$P_0 := P_1 + (C_1 + 2 C_2 + 10) r^2 M + \lceil \log_2(2 K) \rceil.$$
+If a single deterministic MTM<sup>[mtm](mtm_btn.md#mtm_btn::def::mtm)</sup>, given the instance description and $1 \le t \le K$, approximates $w_t$ to additive error $2^{-P_0 - 3}$ in $\mathrm{poly}(s)$ bit time and space, then under [btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle) (invoked solely at linear modulus precision $O(s)$), a deterministic MTM computes a dyadic approximation $\widehat{S} \in 2^{-K P_0} (\mathbb{Z} + i \mathbb{Z})$ satisfying
 $$\Biggl| \widehat{S} - \sum_{x \in \mathcal{D}} \prod_{t = 1}^K w_t^{x_t} \Biggr| \le 2^{-P_1}$$
 in bit time $2^{O(s / \sqrt{\log s})}$ and working space $\mathrm{poly}(s)$ bits, with implied constants depending only on $r$, $C_1$, $C_2$, $C_3$, the graph-size constant of $\mathcal{N}_0$, and the polynomial time and space bounds of the uniform base-network, edge-list, and weight evaluators.
 
@@ -170,7 +170,7 @@ in bit time $2^{O(s / \sqrt{\log s})}$ and working space $\mathrm{poly}(s)$ bits
    <a id="quadrature_engine::ineq::hat_prod"></a>`ineq::hat_prod`
    $$\prod_{t = 1}^K \max\bigl(1, |\widehat{w}_t|\bigr) \le (1 + 2^{-P_0})^K 2^{C_2 r^2 M} \le e^{1/2} 2^{C_2 r^2 M} < 2 \cdot 2^{C_2 r^2 M}.$$
 
-   Hence the signed integers in [matrix_contractions](#quadrature_engine::eq::matrix_contractions) satisfy
+   Setting the signed reconstruction bit-budget $P_{\mathrm{rec}} := K P_0 + (C_1 + 2 C_2 + 10) r^2 M = O(r^3 M^2)$, the signed integers in [matrix_contractions](#quadrature_engine::eq::matrix_contractions) satisfy
 
    <a id="quadrature_engine::ineq::Z_bound"></a>`ineq::Z_bound`
    $$|Z_\beta| \le 2^{K P_0} |\mathcal{D}| \cdot 2^{C_2 r^2 M + 1} \le 2^{K P_0 + (C_1 + C_2) r^2 M + 1} < 2^{P_{\mathrm{rec}} - 2}.$$
@@ -190,7 +190,9 @@ in bit time $2^{O(s / \sqrt{\log s})}$ and working space $\mathrm{poly}(s)$ bits
 
    where the ordered product multiplies $A_t(x_t)$ from largest to smallest $t \in I_j$ modulo $q$ and returns its unique nonnegative residue in $[0, q - 1]$, while all base vertices of $\mathcal{N}_0$ keep entries in $\{0, 1\}$.
 
-   The resulting bipartite network $\mathcal{N}_{q, \beta}$ has edge count $|E(\mathcal{N}_{q, \beta})| = |E(G_0)| + O(K + B) = O(s)$ and maximum degree $\Delta(\mathcal{N}_{q, \beta}) \le \max(\Delta(G_0), b_{\mathrm{blk}} + 2, 3) \le \lceil s^{9/10} \rceil$ for $s \ge s_0(r)$. Evaluating any block tensor multiplies at most $b_{\mathrm{blk}}$ explicit $2 \times 2$ integer matrices modulo $q$ (with entries reduced modulo $q$ from $(u_t, v_t)$ in $\mathrm{poly}(s)$ time), so the family $\{\mathcal{N}_{q, \beta}\}$ is uniformly polynomial-time evaluable.
+   The resulting bipartite network $\mathcal{N}_{q, \beta}$ has edge count $|E(\mathcal{N}_{q, \beta})| = |E(G_0)| + O(K + B) = O(s)$ and, since $s \ge r M \ge 16$ implies $b_{\mathrm{blk}} + 2 = \lceil \log_2 s \rceil + 2 \le \lceil s^{9/10} \rceil$, maximum degree $\Delta(\mathcal{N}_{q, \beta}) \le \max(\Delta(G_0), b_{\mathrm{blk}} + 2, 3) \le \lceil s^{9/10} \rceil$.
+
+   Evaluating any block tensor multiplies at most $b_{\mathrm{blk}}$ explicit $2 \times 2$ integer matrices modulo $q$ (with entries reduced modulo $q$ from $(u_t, v_t)$ in $\mathrm{poly}(s)$ time), so the family $\{\mathcal{N}_{q, \beta}\}$ is uniformly polynomial-time evaluable.
 
    Because every base entry lies in $\{0, 1\}$ and every block entry lies in $[0, q - 1]$, the exact unreduced nonnegative integer contraction $Z_{\mathrm{unred}}^{(q, \beta)} \in \mathbb{Z}_{\ge 0}$ satisfies
 

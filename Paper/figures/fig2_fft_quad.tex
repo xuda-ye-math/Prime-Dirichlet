@@ -88,14 +88,14 @@
   {$|E(G_{\mathrm{mul}}(M))| = O(M)$, \qquad $\Delta(G_{\mathrm{mul}}(M)) = O(\sqrt{M \log M})$};
 
 \node[font=\small\bfseries] at (8.50, 5.96)
-  {(a) Linear-edge FFT integer multiplication gadget $G_{\mathrm{mul}}(M)$ (Proposition~1)};
+  {(a) Linear-edge FFT integer multiplication gadget $G_{\mathrm{mul}}(M)$ (Lemma~4)};
 
 % ============================================================
 % Panel (b): Quadrature bitwise factorization + CRT block-grouped matrix chain
 % ============================================================
 \def\yB{1.22}
 \def\hB{4.10}
-\layerbox{0.00}{\yB}{4.50}{\hB}{amber}{Quadrature (Lemma~5)}
+\layerbox{0.00}{\yB}{4.50}{\hB}{amber}{Quadrature (Lemma~6)}
 \node[align=center, font=\footnotesize] at (2.25, \yB + 1.84)
   {On box $\ell = (\ell_d, \ell_m, \ell_y)$:\\[3pt]
    $W(d, h, m, y) = e^{2\pi i h / d}\dfrac{\log m}{\log y}$\\[4pt]
@@ -152,10 +152,10 @@
 \draw[thick, navy] (13.78, \yB + 1.04) -- node[right=2pt, font=\footnotesize] {$x|_{I_B}$} (TB.south);
 
 \node[font=\footnotesize] at (8.50, 0.72)
-  {Oracle~2 ($P_{\mathrm{lin}} = O(s)$) over $N_{\mathrm{CRT}} = P_{\mathrm{rec}} + 1$ primes $q$ $\to$ CRT lift $Z_0, Z_1 \in (-2^{P_{\mathrm{rec}}-1}, 2^{P_{\mathrm{rec}}-1})$ $\to$ $\widehat{S} = 2^{-K P_0}(Z_0 + i Z_1)$};
+  {Contract via Oracle~2 at modulus precision $O(s)$ for each CRT prime $q$ and $\beta = 0, 1$, lift $Z_0, Z_1$, and return $\widehat{S} = 2^{-K P_0} (Z_0 + i Z_1)$};
 
 \node[font=\small\bfseries] at (8.50, 0.16)
-  {(b) Rotated Laplace--Cauchy quadrature and linear-precision CRT matrix chain (Lemmas~5 and~6)};
+  {(b) Rotated Laplace--Cauchy quadrature and linear-precision CRT matrix chain (Lemmas~6 and~7)};
 
 \end{tikzpicture}
 \end{document}

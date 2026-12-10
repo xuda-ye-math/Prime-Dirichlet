@@ -19,9 +19,9 @@ A *deterministic multitape Turing machine (MTM)* has a fixed finite alphabet and
 1. *(Time and space.)* The *bit time* (or number of bit operations) of a computation is the worst-case number of transitions until halting on canonical binary inputs placed on the read-only input tape. The *working space* is the worst-case number of tape cells visited across all work tapes, measured in bits (up to a constant factor depending only on the tape alphabet).
 2. *(Arithmetic and multiplication notation.)* Unless stated otherwise, $N \ge 2$ is the primary integer input with binary bit-length $M := \lfloor \log_2 N \rfloor + 1$, and all logarithms are natural unless a base is written explicitly. We write $\mathbf{1}_E \in \{0, 1\}$ for the indicator of a condition $E$, and for coprime integers $1 \le k < N$, let $p(N, k)$ denote the least prime satisfying $p(N, k) \equiv k \pmod N$.
 
-   We use standard arithmetic functions $\varphi(m)$, $\mu(m)$, $\Lambda(m)$, $\pi(x)$, and $\omega(m)$ for Euler's totient, the Möbius function, the von Mangoldt function, prime counting, and distinct prime divisors, respectively.
+   We use standard arithmetic functions $\varphi(m)$, $\mu(m)$, $\Lambda(m)$, and $\pi(x)$ for Euler's totient, the Möbius function, the von Mangoldt function, and prime counting, respectively.
 
-   For integers $L \ge 2$, we denote by $M_{\mathbb{Z}}(L)$ a regular upper bound on the deterministic MTM bit time to multiply two $L$-bit integers in linear working space $O(L)$ bits (obeying $M_{\mathbb{Z}}(L) = O(L^2)$ unconditionally via schoolbook multiplication), and write $\mathrm{poly}(M)$ for a quantity bounded by a fixed polynomial in $M$, and $O_r(\cdot)$, $O_\kappa(\cdot)$, or $O_A(\cdot)$ when implied constants depend only on the subscripted parameter.
+   For integers $L \ge 2$, we denote by $M_{\mathbb{Z}}(L)$ a regular upper bound on the deterministic MTM bit time to multiply two $L$-bit integers in linear working space $O(L)$ bits (obeying $M_{\mathbb{Z}}(L) = O(L^2)$ unconditionally via schoolbook multiplication), and write $\mathrm{poly}(M)$ for a quantity bounded by a fixed polynomial in $M$, with a subscript on $O(\cdot)$ recording the permitted dependence of the implied constant.
 
 ---
 
