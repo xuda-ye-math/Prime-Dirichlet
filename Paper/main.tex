@@ -357,7 +357,7 @@ $768$ & $769$ & $238.1$ & $47{,}384.9$ & $3.995 \times 10^{10}$ & $9{,}216$ & $5
 $1024$ & $1025$ & $319.5$ & $80{,}189.9$ & $1.487 \times 10^{11}$ & $12{,}032$ & $18{,}145.375$ \\
 \bottomrule
 \end{tabular}
-\caption{Representative dyadic moduli ($32$ random odd residues each; fixed-point upper bound for $2 (\log n)^2$ capped at $n - 1$, with $H_{\mathrm{final}}$ at the returned prime; $64$-bit schoolbook code; per-run timings under $16$-way execution).}
+\caption{Representative dyadic moduli ($32$ random odd residues each; fixed-point upper bound for $2 (\log n)^2$ capped at $n - 1$, with $H_{\mathrm{final}}$ at the returned prime; $64$-bit schoolbook code; $16$-way per-run timings).}
 \label{tab:grh-num}
 \end{table}
 
@@ -605,7 +605,7 @@ In Lemma~\ref{lem:quad-decomp}, we carry an accuracy parameter $P_1 \Ge 20 r M$ 
 
 \begin{lemma}
 \label{lem:quad-decomp}
-Fix integers $r \Ge 1$, $M \Ge 16$, an integer accuracy parameter $P_1 \Ge 20 r M$, and a dyadic triple $\ell = (\ell_d, \ell_m, \ell_y)$ as in Definition~\ref{def:quad-weight}. For these fixed parameters $(M, P_1, \ell)$, there exist a deterministic set of quadrature tuples $\mathcal{Q}(\ell)$, computable in $\poly(M, P_1)$ bit time and space, and, for each $\sigma \in \mathcal{Q}(\ell)$, an explicit scalar $\lambda_\sigma \in \C$ and bitwise factors $\alpha_{\sigma, j}^{(d)}, \alpha_{\sigma, j}^{(h)}, \alpha_{\sigma, j}^{(m)}, \alpha_{\sigma, j}^{(y)} \in \C$ ($0 \Le j < M$) obeying, with absolute implied constants,
+Fix integers $r \Ge 1$, $M \Ge 16$, $P_1 \Ge 20 r M$, and a dyadic triple $\ell = (\ell_d, \ell_m, \ell_y)$ as in Definition~\ref{def:quad-weight}. For these fixed parameters $(M, P_1, \ell)$, there exist a deterministic set of quadrature tuples $\mathcal{Q}(\ell)$, computable in $\poly(M, P_1)$ bit time and space, and, for each $\sigma \in \mathcal{Q}(\ell)$, an explicit scalar $\lambda_\sigma \in \C$ and bitwise factors $\alpha_{\sigma, j}^{(d)}, \alpha_{\sigma, j}^{(h)}, \alpha_{\sigma, j}^{(m)}, \alpha_{\sigma, j}^{(y)} \in \C$ ($0 \Le j < M$) obeying, with absolute implied constants,
 \begin{equation*}
   |\mathcal{Q}(\ell)| = O(M P_1^9), \qquad |\lambda_\sigma| = O(M).
 \end{equation*}
