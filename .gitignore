@@ -1,9 +1,6 @@
 Lean/
-.Lean/
-.archive/
-.directory
-.gitmodules
-.lake/
+.*
+!.gitignore
 *.olean
 *.ilean
 *.trace
