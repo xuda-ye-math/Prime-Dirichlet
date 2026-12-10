@@ -1,4 +1,5 @@
-Lean/
+Lean/.lake/
+Lean/external/
 .*
 !.gitignore
 *.olean

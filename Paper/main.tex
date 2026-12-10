@@ -8,7 +8,11 @@
 \usepackage[amsmath,thmmarks,framed]{ntheorem}
 \usepackage{authblk}
 \usepackage{xcolor}
+\usepackage{alltt}
 \definecolor{darkgreen}{rgb}{0.0,0.5,0.0}
+\definecolor{leankeyword}{HTML}{CF222E}
+\definecolor{leandefname}{HTML}{8250DF}
+\definecolor{leannumeral}{HTML}{0550AE}
 \usepackage[ruled,vlined,linesnumbered]{algorithm2e}
 \DontPrintSemicolon
 \SetArgSty{textnormal}
@@ -49,6 +53,9 @@
 \newcommand{\ind}{\mathbf{1}}
 \newcommand{\poly}{\operatorname{poly}}
 \newcommand{\MZ}{M_{\Z}}
+\newcommand{\leankw}[1]{\textcolor{leankeyword}{#1}}
+\newcommand{\leandef}[1]{\textcolor{leandefname}{#1}}
+\newcommand{\leannum}[1]{\textcolor{leannumeral}{#1}}
 
 \title{Computing Dirichlet's Primes: From Dirichlet's GRH to $N^{o(1)}$}
 \author{Xuda Ye}
@@ -59,12 +66,12 @@
 \maketitle
 
 \begin{abstract}
-Given coprime integers $1 \Le k < N$, let $M := \lfloor \log_2 N \rfloor + 1$ be the binary bit-length of $N$; we study deterministic multitape Turing machine (MTM) algorithms for computing Dirichlet's least prime $p(N, k) \equiv k \pmod N$. As a classical baseline under the Generalized Riemann Hypothesis for Dirichlet $L$-functions (Dirichlet GRH), we analyze a linear-space sequential Miller--Bach scan taking at most $O(N M^6)$ bit operations (hence at most $N^{1 + o(1)}$) in working space $O(M)$ bits. Invoking linear-edge Boolean tensor contraction at linear bit-precision as a black-box oracle, we compute $p(N, k)$ deterministically in
+Given an integer $N \Ge 2$ of binary bit-length $M := \lfloor \log_2 N \rfloor + 1$ and an integer $1 \Le k < N$ coprime to $N$, we study deterministic multitape Turing machine (MTM) algorithms for computing Dirichlet's least prime $p(N, k) \equiv k \pmod N$; as a classical baseline under the Generalized Riemann Hypothesis for Dirichlet $L$-functions (Dirichlet GRH), we analyze a linear-space sequential Miller--Bach scan taking at most $O(N M^6)$ bit operations (hence at most $N^{1 + o(1)}$) in working space $O(M)$ bits. Invoking linear-edge Boolean tensor contraction at linear bit-precision as a black-box oracle, we compute $p(N, k)$ deterministically in
 \begin{equation*}
   \text{time } 2^{O(M / \sqrt{\log M})} = N^{o(1)} \text{ bit operations}, \qquad
   \text{space } \poly(M) \text{ bits,}
 \end{equation*}
-extending by the same linear-edge arithmetic and quadrature framework to exact affine prime-pattern counting for any fixed number of affine forms in subexponential bit time and polynomial working space.
+extending by the same linear-edge arithmetic and quadrature framework to exact affine prime-pattern counting for any fixed number of affine forms in subexponential bit time and polynomial working space. All main results are formally verified in Lean~4 on Mathlib's multi-stack model under the stated interfaces.
 
 \medskip
 \noindent\textbf{Keywords:} Dirichlet's theorem, least prime in an arithmetic progression, multitape Turing machine, Boolean tensor contraction, prime patterns.
@@ -94,7 +101,7 @@ This heuristic predicts rapid halting on typical inputs, and the central questio
 
 Unconditionally, the peer-reviewed Linnik bound $p(N, k) \ll N^{5}$ (with exponent strictly below $5$) of \citet{xylouris2018linnik} combined with deterministic polynomial-time Agrawal--Kayal--Saxena (AKS) primality testing \citep{agrawal2004primes,lenstra2019primality} yields a deterministic search upper bound of $N^{4 + o(1)}$, while the recent preprint of \citet{naslund2026linnik} lowers Linnik's exponent to at most $3.99$ and sequential AKS search to at most $N^{2.99 + o(1)}$; we use \citet{xylouris2018linnik} in our proofs. Under the Generalized Riemann Hypothesis for Dirichlet $L$-functions (Dirichlet GRH), \citet{bach1996explicit} and \citet{lamzouri2015conditional} tighten the search horizon to roughly $N^2 (\log N)^2$, while the deterministic primality test of \citet{miller1976riemann} and \citet{bach1990explicit} certifies each candidate in polynomial time in $M$. Even with Dirichlet GRH, however, the worst-case upper bound for sequential testing remains $N^{1 + o(1)}$, because up to $O(N (\log N)^2)$ candidates lie below this ceiling.
 
-This paper studies two complementary deterministic MTM algorithms for $p(N, k)$ and extends the underlying tensor-contraction framework to exact affine prime-pattern counting. We package Dirichlet GRH (cf.~\citep{grh2026lean}) and the quantitative linear-precision Boolean tensor contraction theorem of \citet{openai2026eth} as named oracles (Oracles~\ref{ora:grh} and~\ref{ora:btn}) and track explicitly which oracle each construction invokes. While \citet{grh2026lean} reports a machine-checked Lean~4 formalization of Dirichlet GRH and \citet{openai2026eth} provides a Lean~4 formalization of exact counting for bounded-width conjunctive normal form (CNF) formulas at a weaker quantitative exponent, our algorithmic bounds treat Oracles~\ref{ora:grh} and~\ref{ora:btn} as explicit mathematical hypotheses.
+This paper studies two complementary deterministic MTM algorithms for $p(N, k)$ and extends the underlying tensor-contraction framework to exact affine prime-pattern counting. We package Dirichlet GRH (cf.~\citep{grh2026lean}) and the quantitative linear-precision Boolean tensor contraction theorem of \citet{openai2026eth} as named oracles (Oracles~\ref{ora:grh} and~\ref{ora:btn}) and track explicitly which oracle each construction invokes. While \citet{grh2026lean} report a machine-checked Lean~4 formalization of Dirichlet GRH and \citet{openai2026eth} provides a Lean~4 formalization of exact counting for bounded-width conjunctive normal form (CNF) formulas at a weaker quantitative exponent, our algorithmic bounds treat Oracles~\ref{ora:grh} and~\ref{ora:btn} as explicit mathematical hypotheses.
 
 As a classical baseline combining prior GRH bounds \citep{miller1976riemann,bach1990explicit,bach1996explicit,lamzouri2015conditional} with segmented sieving and linear-space tape multiplication \citep{openai2026tapes}, we analyze the sequential Miller--Bach scan (Algorithms~\ref{alg:grh-ap} and~\ref{alg:miller-bach}, Theorem~\ref{thm:grh-ap}) and report an instrumented C++ word-tape benchmark. For any fixed logarithmic savings exponent $0 \Le \kappa < 1/2$ of linear-space $M$-bit MTM integer multiplication, this baseline runs in at most $O_\kappa(N M^6 / (\log M)^\kappa)$ bit operations (hence at most $N^{1 + o(1)}$) and linear working space $O(M)$ bits.
 
@@ -383,7 +390,7 @@ where $x|_{\delta(v)}$ is the restriction of $x$ to the ordered tuple $\delta(v)
 
 A BTN gadget with open boundary wires $E_{\mathrm{bd}} \subseteq E$ has each boundary wire modeled as a dangling half-edge (equivalently, terminated by a placeholder degree-$1$ all-ones vertex) and represents the function of a fixed boundary assignment $x|_{E_{\mathrm{bd}}}$ obtained by summing the product over all internal assignments $x|_{E \setminus E_{\mathrm{bd}}}$ (with inadmissible boundary assignments having zero satisfying extensions), counting boundary wires in $|E|$. Gluing two gadgets along matching boundary wires identifies each matched pair into one internal edge, inserting a degree-$2$ equality vertex when both endpoints lie in the same bipartition part.
 
-A family of BTNs parametrized by an integer $s \Ge 1$ (and an instance description of bit-length $\poly(s)$) is uniformly polynomial-time evaluable if a single deterministic MTM computes the adjacency list of $G$ and every entry $T_v(y)$, given the instance description, $v \in V$, and $y \in \{0, 1\}^{\deg(v)}$, in $\poly(s)$ bit time and space.
+A family of BTNs parametrized by an integer $s \Ge 1$ (and an instance description of bit-length $\poly(s)$) is uniformly polynomial-time evaluable if a single deterministic MTM computes the modulus bit-precision $P$, the adjacency list of $G$, and every entry $T_v(y)$, given the instance description, $v \in V$, and $y \in \{0, 1\}^{\deg(v)}$, in $\poly(s)$ bit time and space.
 \end{definition}
 
 \needspace{5\baselineskip}
@@ -404,7 +411,7 @@ To encode arithmetic constraints inside BTNs while keeping linear edge counts an
 
 \begin{lemma}
 \label{lem:basic-gadgets}
-Let $M \Ge 2$ and $R = \Z / 2^P \Z$. On $M$-bit unsigned integers encoded in binary on $M$ edges, each of the following constraints is realized by a uniformly polynomial-time evaluable bipartite BTN over $R$ whose local tensors take values in $\{0, 1\}$ and whose internal edges are uniquely determined with multiplicity $1$ by the boundary variables:
+Let $M \Ge 2$ and $R = \Z / 2^P \Z$. On $M$-bit unsigned integers encoded in binary on $M$ edges, each of the following constraints is realized by a uniformly polynomial-time evaluable bipartite BTN over $R$ whose local tensors take values in $\{0, 1\}$ and whose internal edges are uniquely determined with multiplicity $1$ by each admissible boundary assignment:
 \begin{enumerate}[(a)]
   \item Bipartite edge subdivision at most doubles $|E|$, and fanout replication into $c = O(1)$ copies uses $O(c M)$ edges and maximum degree $c + 1$.
   \item Overflow-free addition $x + y = z$, carry addition $x + y = z + 2^M \gamma$ ($\gamma \in \{0, 1\}$), and constant clamping $x = a$ ($a \in [0, 2^M - 1]$) each use $O(M)$ edges and maximum degree $O(1)$.
@@ -489,7 +496,7 @@ To construct $\rho$, search $g = 2, 3, \dotsc, p - 1$ for the least residue sati
 Finally, the extended Euclidean algorithm finds $D^{-1} \bmod p$ in $\poly(\log M)$ time.
 \end{proof}
 
-Using the prime $p$ and root $\rho$ from Lemma~\ref{lem:fft-prime}, a two-stage number-theoretic transform over $\F_p$ realizes $M$-bit integer multiplication in linear edge count and $O(\sqrt{M \log M})$ degree, as illustrated in Figure~\ref{fig:fft-quad}(a).
+Using $p$ and $\rho$ from Lemma~\ref{lem:fft-prime}, a two-stage number-theoretic transform over $\F_p$ realizes $M$-bit multiplication in linear edge count and $O(\sqrt{M \log M})$ degree; see Figure~\ref{fig:fft-quad}(a) (p.~\pageref{fig:fft-quad}).
 
 \begin{lemma}
 \label{lem:fft-mul}
@@ -599,7 +606,7 @@ where $\ell_y \Ge 2$ ensures $y \Ge 4$ and bounds $\log y$ away from $0$. On \eq
 \end{equation}
 \end{definition}
 
-In Lemma~\ref{lem:quad-decomp}, the accuracy parameter $P_1 \Ge 20 M$ can be chosen separately for each application, serving both the $r = 1$ search in Section~\ref{sec:btn-ap} and the $r$-form counting engine in Section~\ref{sec:counting}. Figure~\ref{fig:fft-quad}(b) summarizes the pipeline connecting Lemmas~\ref{lem:quad-decomp} and~\ref{lem:matrix-chain}.
+In Lemma~\ref{lem:quad-decomp}, the accuracy parameter $P_1 \Ge 20 M$ can be chosen separately for each application, serving both the $r = 1$ search in Section~\ref{sec:btn-ap} and the $r$-form counting engine in Section~\ref{sec:counting}. Figure~\ref{fig:fft-quad}(b) (p.~\pageref{fig:fft-quad}) summarizes the pipeline connecting Lemmas~\ref{lem:quad-decomp} and~\ref{lem:matrix-chain}.
 
 \begin{lemma}
 \label{lem:quad-decomp}
@@ -840,11 +847,10 @@ Setting the signed reconstruction bit-budget $P_{\mathrm{rec}} := K P_0 + (C_1 +
 \begin{equation}
 \label{eq:crt-mod}
   Q_{\mathrm{CRT}} := \prod_{m = 1}^{N_{\mathrm{CRT}}} q_m \Ge 2^{P_{\mathrm{rec}} + 1} > 2^{P_{\mathrm{rec}}}, \qquad
-  q_{N_{\mathrm{CRT}}} = O\bigl(P_{\mathrm{rec}} \log(P_{\mathrm{rec}} + 2)\bigr) = \poly(s),
+  q_{N_{\mathrm{CRT}}} = O\bigl(P_{\mathrm{rec}} \log(P_{\mathrm{rec}} + 2)\bigr) = \poly(s).
 \end{equation}
-so every prime $q$ in the list obeys $\log_2 q = O(\log s)$.
 
-Fix $\beta \in \{0, 1\}$ and a prime $q$ from this list. Set the block width $b_{\mathrm{blk}} := \lceil \log_2 s \rceil$ and partition the $K \Le 8 r M = O(s)$ matrix sites into $B := \lceil K / b_{\mathrm{blk}} \rceil = O(s / \log s)$ contiguous blocks $I_1, \dotsc, I_B$ of size at most $b_{\mathrm{blk}}$. Tap each distinct edge $e_t$ of $\mathcal{N}_0$ via a degree-$3$ fanout vertex and at most two degree-$2$ equality subdivisions from Lemma~\ref{lem:basic-gadgets} so all tapped copies lie on the side opposite to the block vertices, and introduce $B - 1$ Boolean state edges $\xi_1, \dotsc, \xi_{B - 1} \in \{0, 1\}$, subdivided once if needed for bipartiteness (with fixed boundary states $\xi_0 = 0$ and $\xi_B = \beta$). For each block $j \in \{1, \dotsc, B\}$, place a vertex incident to the at most $b_{\mathrm{blk}}$ tapped bit edges $\{e_t : t \in I_j\}$ and its boundary states $(\xi_{j - 1}, \xi_j)$, with local tensor
+Fix $\beta \in \{0, 1\}$ and a prime $q$ from this list; by \eqref{eq:crt-mod}, $\log_2 q = O(\log s)$. Set the block width $b_{\mathrm{blk}} := \lceil \log_2 s \rceil$ and partition the $K \Le 8 r M = O(s)$ matrix sites into $B := \lceil K / b_{\mathrm{blk}} \rceil = O(s / \log s)$ contiguous blocks $I_1, \dotsc, I_B$ of size at most $b_{\mathrm{blk}}$. Tap each distinct edge $e_t$ of $\mathcal{N}_0$ via a degree-$3$ fanout vertex and at most two degree-$2$ equality subdivisions from Lemma~\ref{lem:basic-gadgets} so all tapped copies lie on the side opposite to the block vertices, and introduce $B - 1$ Boolean state edges $\xi_1, \dotsc, \xi_{B - 1} \in \{0, 1\}$, subdivided once if needed for bipartiteness (with fixed boundary states $\xi_0 = 0$ and $\xi_B = \beta$). For each block $j \in \{1, \dotsc, B\}$, place a vertex incident to the at most $b_{\mathrm{blk}}$ tapped bit edges $\{e_t : t \in I_j\}$ and its boundary states $(\xi_{j - 1}, \xi_j)$, with local tensor
 \begin{equation}
 \label{eq:matrix-tensor}
   T_j^{(q)}\bigl(x|_{I_j}, \xi_{j - 1}, \xi_j\bigr)
@@ -1135,7 +1141,7 @@ Summing over integers $n, y_1, \dotsc, y_r$, define the affine prime-pattern cou
 Using Oracle~\ref{ora:btn}, let $r, N, a, b, M$ be as in Definition~\ref{def:affine-counts} (satisfying \eqref{eq:affine-bound}), and let $1 \Le j_1, \dotsc, j_r \Le M$ be integers. Then a deterministic MTM computes the exact rational value $\Pi_{a, b}^{(j_1, \dotsc, j_r)}(N)$ in \eqref{eq:Pi-ab-def} in
 \begin{equation*}
   \text{bit time } 2^{O(M / \sqrt{\log M})}, \qquad
-  \text{working space } \poly(M) \text{ bits},
+  \text{working space } \poly(M) \text{ bits,}
 \end{equation*}
 where implied constants depend only on $r$.
 \end{lemma}
@@ -1143,7 +1149,7 @@ where implied constants depend only on $r$.
 \begin{proof}[Proof of Lemma~\ref{lem:coupled-eval}]
 (a)~Let $M_0(r) \Ge 16$ be a sufficiently large constant depending only on $r$ so that, for size parameter $s = r M'$ with $M' := M + 1$, the degree condition in \eqref{eq:btn-cond} of Oracle~\ref{ora:btn} and the rounding-error inequalities below hold for all $M \Ge M_0(r)$. When $M < M_0(r)$, direct enumeration over $1 \Le n \Le N \Le 2^{M_0(r)}$ computes \eqref{eq:Pi-ab-def} in $O_r(1)$ bit time.
 
-Assume now $M \Ge M_0(r)$. Any $n \in [1, N]$ for which some coordinate satisfies $a_i n + b_i = y_i^{j_i}$ with $y_i \in \{2, 3\}$ is uniquely determined by $n = (y_i^{j_i} - b_i) / a_i$. Across all $1 \Le i \Le r$ and $y_i \in \{2, 3\}$, there are at most $2 r$ such integer candidates in $[1, N]$; enumerate and deduplicate them, form $x_i := a_i n + b_i$ for each $1 \Le i \Le r$, and reject $n$ if any $x_i < 2$. For each surviving coordinate $x_i \Ge 2$, extract its primitive base $p_i \Ge 2$ and maximal perfect-power exponent $\nu_i \Ge 1$ (with $\nu_i = 1$ if $x_i$ is not a proper power) via \citet{bernstein1998detecting}, and test primality of $p_i$ via \citet{agrawal2004primes} in $\poly(M)$ bit time. Reject $n$ if any $p_i$ is composite or if $j_i \nmid \nu_i$; otherwise add $\prod_{i = 1}^r (j_i / \nu_i)$ forming their exact rational contribution $S_0$ (with $L_M^r S_0 \in \Z$ because $1 \Le \nu_i / j_i \Le M$).
+Assume now $M \Ge M_0(r)$. Any $n \in [1, N]$ for which some coordinate satisfies $a_i n + b_i = y_i^{j_i}$ with $y_i \in \{2, 3\}$ is uniquely determined by $n = (y_i^{j_i} - b_i) / a_i$. Across all $1 \Le i \Le r$ and $y_i \in \{2, 3\}$, there are at most $2 r$ such integer candidates in $[1, N]$; enumerate and deduplicate them, form $x_i := a_i n + b_i$ for each $1 \Le i \Le r$, and reject $n$ if any $x_i < 2$. For each surviving coordinate $x_i \Ge 2$, extract its primitive base $p_i \Ge 2$ and maximal perfect-power exponent $\nu_i \Ge 1$ (with $\nu_i = 1$ if $x_i$ is not a proper power) via \citet{bernstein1998detecting}, and test primality of $p_i$ via \citet{agrawal2004primes} in $\poly(M)$ bit time. Reject $n$ if any $p_i$ is composite or if $j_i \nmid \nu_i$; otherwise add $\prod_{i = 1}^r (j_i / \nu_i)$ to form their exact rational contribution $S_0$, which satisfies $L_M^r S_0 \in \Z$ since $1 \Le \nu_i / j_i \Le M$.
 
 For the remaining indices with every $y_i \Ge 4$, expand each von Mangoldt factor as
 \begin{equation}
@@ -1167,26 +1173,29 @@ For each $i \in I$, attach three copies of Lemma~\ref{lem:fft-mul}, a $2 M'$-bit
   \Delta(\mathcal{N}_I) = O(\sqrt{M \log M}).
 \end{equation}
 
-(c)~For $I = \varnothing$, since $0 \Le \Sigma_\varnothing \Le N < 2^{2 M'}$, contracting \eqref{eq:btn-contraction} for $\mathcal{N}_\varnothing$ over $\Z / 2^{2 M'} \Z$ via Oracle~\ref{ora:btn} (which obeys $2 M' \Le 2 s$) yields the exact integer $\Sigma_\varnothing$. For each non-empty $I$, partition over the $O((M')^{3 |I|})$ dyadic box tuples $\{\ell^{(i)}\}_{i \in I}$ of \eqref{eq:dyadic-domain} by clamping the leading-one bit and higher zeros on $d_i, m_i, y_i$ for each $i \in I$ while retaining $1 \Le h_i < d_i$, and apply Lemma~\ref{lem:quad-decomp} at bit-width $M'$ with $P_1 = 20 r M'$ to each $i \in I$. This produces $O_r(M^{13 |I|})$ outer sub-calls indexed by tuples $\{(\ell^{(i)}, \sigma_i)\}_{i \in I}$ with $\sigma_i \in \mathcal{Q}(\ell^{(i)})$ (writing $\lambda_{\ell^{(i)}, \sigma_i}$ for the scalar $\lambda_{\sigma_i}$ of Lemma~\ref{lem:quad-decomp} on box $\ell^{(i)}$). With $P_{0, I}$ defined by \eqref{eq:P-choice} at $K_I := 4 |I| M'$, evaluating Lemma~\ref{lem:quad-decomp} at $P_2 = P_{0, I} + 3 = \poly(s)$ supplies the $2^{-P_{0, I} - 3}$ approximability required by Lemma~\ref{lem:matrix-chain}, while combining the per-coordinate bound $\exp(42 P_1) = \exp(840 r M')$ from \eqref{eq:partial-prod} of Lemma~\ref{lem:quad-decomp} across $|I| \Le r$ coordinates yields the product bound for Lemma~\ref{lem:matrix-chain} at bit-width $M'$ with fixed constants $C_1 = 3$, $C_2 = 1212$, $C_3 = 20$ and
-\begin{equation*}
+(c)~For $I = \varnothing$, since $0 \Le \Sigma_\varnothing \Le N < 2^{2 M'}$, contracting \eqref{eq:btn-contraction} for $\mathcal{N}_\varnothing$ over $\Z / 2^{2 M'} \Z$ via Oracle~\ref{ora:btn} at precision $P = 2 M' \Le 2 s$ yields the exact integer $\Sigma_\varnothing$. For each non-empty $I$, partition over the $O((M')^{3 |I|})$ dyadic box tuples $\{\ell^{(i)}\}_{i \in I}$ of \eqref{eq:dyadic-domain} by clamping the leading-one bit and higher zeros on $d_i, m_i, y_i$ for each $i \in I$ while retaining $1 \Le h_i < d_i$, and apply Lemma~\ref{lem:quad-decomp} at bit-width $M'$ with $P_1 = 20 r M'$ to each $i \in I$. This produces $O_r(M^{13 |I|})$ outer sub-calls indexed by tuples $\{(\ell^{(i)}, \sigma_i)\}_{i \in I}$ with $\sigma_i \in \mathcal{Q}(\ell^{(i)})$ (writing $\lambda_{\ell^{(i)}, \sigma_i}$ for the scalar $\lambda_{\sigma_i}$ of Lemma~\ref{lem:quad-decomp} on box $\ell^{(i)}$). With $P_{0, I}$ defined by \eqref{eq:P-choice} at $K_I := 4 |I| M'$, evaluating Lemma~\ref{lem:quad-decomp} at $P_2 = P_{0, I} + 3 = \poly(s)$ supplies the $2^{-P_{0, I} - 3}$ approximability required by Lemma~\ref{lem:matrix-chain}, while combining the per-coordinate bound $\exp(42 P_1) = \exp(840 r M')$ from \eqref{eq:partial-prod} of Lemma~\ref{lem:quad-decomp} across $|I| \Le r$ coordinates yields the product bound for Lemma~\ref{lem:matrix-chain} at bit-width $M'$ with fixed constants $C_1 = 3$, $C_2 = 1212$, $C_3 = 20$ and
+\begin{equation}
+\label{eq:coupled-params}
   \exp(840 r^2 M') < 2^{1212 r^2 M'}, \qquad
   P_1 = 20 r M', \qquad
   K_I = 4 |I| M' \Le 4 r M', \qquad
   \Biggl|\prod_{i \in I} \lambda_{\ell^{(i)}, \sigma_i}\Biggr| = O_r(M^{|I|}).
-\end{equation*}
-Each sub-call invokes Lemma~\ref{lem:matrix-chain} at size parameter $s = r M'$ using Oracle~\ref{ora:btn} at linear modulus precision $O(s)$, returning a dyadic output in $2^{-K_I P_{0, I}} (\Z + i \Z)$ in bit time $2^{O_r(M / \sqrt{\log M})}$ and $\poly(M)$ space. To form the outer factor $\prod_{a \in I} \lambda_{\ell^{(a)}, \sigma_a}$, evaluate each coordinate factor via Lemma~\ref{lem:quad-decomp} to additive error $O_r(M^{-r} 2^{-P_{0, I}})$ in $\poly(M)$ bit time and space, multiply these approximations, and round the resulting product's real and imaginary parts onto $2^{-P_{0, I} - 2} \Z$, achieving absolute error at most $2^{-P_{0, I}}$. For each non-empty subset $I$, every dyadic product has common denominator $2^{E_I}$ with $E_I := (K_I + 1) P_{0, I} + 2$; setting $E_* := \max_{I \neq \varnothing} E_I = O(r^3 M^2)$ and shifting each subset-$I$ numerator left by $E_* - E_I$ bits aligns all non-empty subsets over $2^{E_*}$ in a single $O(r^3 M^2)$-bit signed integer accumulator. Taking exact real parts avoids rounding drift and, by \eqref{eq:P-choice}, keeps each sub-call's scalar-approximation error below
-\begin{equation*}
+\end{equation}
+Each sub-call invokes Lemma~\ref{lem:matrix-chain} at size parameter $s = r M'$ using Oracle~\ref{ora:btn} at linear modulus precision $O(s)$, returning a dyadic output in $2^{-K_I P_{0, I}} (\Z + i \Z)$ in bit time $2^{O_r(M / \sqrt{\log M})}$ and $\poly(M)$ space. To form the outer factor $\prod_{i \in I} \lambda_{\ell^{(i)}, \sigma_i}$, evaluate each coordinate factor via Lemma~\ref{lem:quad-decomp} to additive error $O_r(M^{-r} 2^{-P_{0, I}})$ in $\poly(M)$ bit time and space, multiply these approximations, and round the resulting product's real and imaginary parts onto $2^{-P_{0, I} - 2} \Z$, achieving absolute error at most $2^{-P_{0, I}}$. For each non-empty subset $I$, every dyadic product has common denominator $2^{E_I}$ with $E_I := (K_I + 1) P_{0, I} + 2$; setting $E_* := \max_{I \neq \varnothing} E_I = O(r^3 M^2)$ and shifting each subset-$I$ numerator left by $E_* - E_I$ bits aligns all non-empty subsets over $2^{E_*}$ in a single $O(r^3 M^2)$-bit signed integer accumulator. Taking exact real parts avoids rounding drift and, by \eqref{eq:P-choice}, keeps each sub-call's scalar-approximation error below
+\begin{equation}
+\label{eq:coupled-scalar-err}
   2^{-P_{0, I}} \cdot 2^{C_1 r M' + C_2 r^2 M' + 1} < 2^{-20 r M'}.
-\end{equation*}
+\end{equation}
 The exact terms $S_0$ (with $L_M^r S_0 \in \Z$) and $\Sigma_\varnothing$ are kept exact; their scaled integer contributions $L_M^r S_0$ and $L_M^r \Sigma_\varnothing$ are added after scaling the dyadic quadrature accumulator by $L_M^r$ before rounding.
 
 (d)~On $\mathcal{D}_I$, set $W_i := W(d_i, h_i, m_i, y_i)$ for $i \in I$. Each coordinate satisfies $|W_i| = (\log m_i) / (\log y_i) < 1$, and its quadrature sum $\widehat{W}_i$ obeys $|\widehat{W}_i - W_i| \Le 2^{-20 r M'}$ by \eqref{eq:quad-approx}; telescoping across $i \in I$ gives
-\begin{equation*}
+\begin{equation}
+\label{eq:coupled-prod-err}
   \Biggl|\prod_{i \in I} \widehat{W}_i - \prod_{i \in I} W_i\Biggr|
   \Le |I| \bigl(1 + 2^{-20 r M'}\bigr)^{|I| - 1} 2^{-20 r M'}
   = O_r\bigl(2^{-20 r M'}\bigr).
-\end{equation*}
-Sum the preceding product estimate over the support in \eqref{eq:coupled-support} and all $2^r$ subsets $I$. For the second bound, sum the matrix-chain error in \eqref{eq:chain-err}, multiplied by the outer-scalar bound above, and the scalar-approximation error from part~(c). Since $L_M^r \Le 2^{2 r M}$ (Lemma~\ref{lem:rounding}), for \mbox{$M \Ge M_0(r)$} both totals lie below $1 / (8 L_M^r)$:
+\end{equation}
+Sum \eqref{eq:coupled-prod-err} over the support in \eqref{eq:coupled-support} and all $2^r$ subsets $I$. For the second bound, sum the matrix-chain error in \eqref{eq:chain-err}, multiplied by the outer-scalar bound in \eqref{eq:coupled-params}, together with \eqref{eq:coupled-scalar-err}. Since $L_M^r \Le 2^{2 r M}$ (Lemma~\ref{lem:rounding}), for \mbox{$M \Ge M_0(r)$} both totals lie below $1 / (8 L_M^r)$:
 \begin{equation*}
   O_r\bigl(2^{(2 r + 1) M' - 20 r M'}\bigr) < \frac{1}{8 L_M^r}, \qquad
   O_r\bigl(M^{14 r} 2^{-20 r M'}\bigr) < \frac{1}{8 L_M^r}.
@@ -1234,11 +1243,11 @@ Evaluating Lemma~\ref{lem:coupled-eval} once at $(1, \dotsc, 1)$ computes $\Pi_{
 \begin{equation*}
   M^r N L_M^{2 r} \Le 2^{(5 r + 1) M},
 \end{equation*}
-fitting in a single $O(r M)$-bit integer accumulator. By Lemma~\ref{lem:mobius-inv}, dividing by $L_M^{2 r}$ returns $\pi_{a, b}(N)$ exactly in $\poly(M)$ working space and bit time
+fitting in a single $O(r M)$-bit integer accumulator. By Lemma~\ref{lem:mobius-inv}, dividing by $L_M^{2 r}$ recovers $\pi_{a, b}(N)$ in time
 \begin{equation*}
   M^r \cdot 2^{O_r(M / \sqrt{\log M})} = 2^{O_r(M / \sqrt{\log M})},
 \end{equation*}
-establishing~\eqref{eq:affine-time}.
+matching~\eqref{eq:affine-time} in $\poly(M)$ working space.
 \end{proof}
 
 \needspace{5\baselineskip}
@@ -1300,20 +1309,40 @@ and every prime-power exponent divides $L_M$.
 For each fixed $(j_1, j_2)$, at most $4$ pairs satisfy $y_1 \in \{2, 3\}$ or $y_2 \in \{2, 3\}$; these are deduplicated and evaluated directly in $\poly(M)$ bit time after checking $n_1 \in [2, N_0]$ and $n_2 \Ge 2$, extracting each primitive base $p_i \Ge 2$ and maximal perfect-power exponent $\nu_i \Ge 1$ ($\nu_i = 1$ for non-powers) via \citet{bernstein1998detecting}, testing primality of $p_1, p_2$ via \citet{agrawal2004primes}, retaining the pair only if $j_i \mid \nu_i$ for both $i \in \{1, 2\}$, and adding $(j_1 / \nu_1)(j_2 / \nu_2)$ so the exact rational contribution is scaled by $L_M^2$ before rounding. Full coordinatewise M\"obius inversion \eqref{eq:full-mobius} over the $M^2$ pairs $(j_1, j_2) \in \{1, \dotsc, M\}^2$ returns $G(N; N_0)$ in bit time $2^{O(M / \sqrt{\log M})}$ and $\poly(M)$~space. Setting $N_0 = \lfloor N / 2 \rfloor$ yields $G(N)$ with multiplicity $1$ at $p = q = N / 2$, and $O(M)$ binary-search calls on $G(N; N_0) > 0$ find the least pair.
 \end{proof}
 
+\section{Formal verification in Lean~4}
+\label{sec:lean}
+
+The standalone Lean~4 library \texttt{PrimeDirichletTM2} (in \texttt{Lean/}, built under Lean~\texttt{v4.34.1} with Mathlib, totaling $145{,}485$ lines across $199$ files) constructs concrete deterministic machines in Mathlib's multi-stack model \texttt{Turing.FinTM2} and proves Theorems~\ref{thm:grh-ap}, \ref{thm:btn-ap}, and~\ref{thm:affine}, Corollaries~\ref{cor:pi-ap}--\ref{cor:goldbach}, and the four multiplicative summatory bounds of Section~\ref{sec:related}. Because Mathlib bounds steps only, the Mathlib-only specification layer \texttt{PrimeDirichletTM2/Model} defines working space as the total number of symbols held on non-I/O stacks at every step and enforces \texttt{TM2IODiscipline} (distinct input and output stacks, no pushes to input, no pops or reads from output); every such machine can be simulated in the MTM model of Definition~\ref{def:mtm} with constant-factor overhead in time and working space. No file contains \texttt{sorry} or a custom axiom, and \texttt{AxiomAudit.lean} checks in the Lean kernel that every exported theorem depends only on the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+For Theorem~\ref{thm:btn-ap}, an inhabitant \texttt{x} of \texttt{APInput} packages coprime integers $1 \Le k < N$ with $N \Ge 2$ and bit-length \texttt{x.M} $= \lfloor \log_2 N \rfloor + 1$; \texttt{encodeAPInput} encodes $(N, k)$ at width \texttt{x.M}, \texttt{natBitEnc} is Mathlib's binary encoding of $\mathbb{N}$, and \texttt{leastPrimeOfInput} maps \texttt{x} to $p(N, k)$. A term \texttt{M} of \texttt{TM2ComputableInTimeSpace} pairs a \texttt{FinTM2} machine \texttt{M.tm} computing the target function with worst-case step and working-space bounds \texttt{M.time} and \texttt{M.space}. The three hypotheses are \texttt{BTNOracleTM2} (the per-family consequence of Oracle~\ref{ora:btn}), \texttt{UnconditionalLinnik5} ($p(N, k) \Le C_0 N^5$ of \citet{xylouris2018linnik}), and \texttt{TrefethenWeidemanInterface} (the quadrature bounds of \citet{trefethen2014exponential}). In \texttt{Model/MainStatements.lean}, Theorem~\ref{thm:btn-ap} reads:
+\begin{alltt}\footnotesize
+\leankw{def} \leandef{Theorem2\_BTNLeastPrime} : \leankw{Prop} :=
+  BTNOracleTM2 \(\to\) UnconditionalLinnik5 \(\to\) TrefethenWeidemanInterface \(\to\)
+  \(\exists\) M : TM2ComputableInTimeSpace encodeAPInput natBitEnc leastPrimeOfInput,
+    TM2IODiscipline M.tm \(\land\)
+    \(\exists\) C\_t C\_s : \(\R\), \(\exists\) d\_s : \(\mathbb{N}\), \leannum{0} < C\_t \(\land\) \leannum{0} < C\_s \(\land\)
+      \(\forall\) x : APInput,
+        (M.time (encodeAPInput x).length : \(\R\)) \(\le\)
+          (\leannum{2} : \(\R\)) ^ (C\_t * (x.M : \(\R\)) / Real.sqrt (Real.log (x.M : \(\R\)))) \(\land\)
+        (M.space (encodeAPInput x).length : \(\R\)) \(\le\) C\_s * (x.M : \(\R\)) ^ d\_s
+\end{alltt}
+\noindent
+In \texttt{PrimeDirichletTM2/MainTheorems.lean}, \texttt{main\_theorem2\_btnLeastPrime} proves this proposition by realizing Algorithm~\ref{alg:btn-ap} on \texttt{FinTM2} with initial threshold $T_0 = \max(2, k)$. The same file derives all six Oracle~\ref{ora:btn} results directly from the literal uniform-constant interface \texttt{UniformPaperBTNOracle2} and verifies the remaining results on \texttt{FinTM2}: Theorem~\ref{thm:grh-ap} under Oracle~\ref{ora:grh} and its analytic bridge \texttt{GRHAnalyticBridge} (with the imported \texttt{FinTM2} multiplier of \citet{platypii2026lean} giving space $O(M (\log M)^{1 - \kappa})$ for a positive $\kappa > 0$ and no multiplication premise, or in linear space $O(M)$ for every fixed $0 \Le \kappa < 1/2$ assuming the ported multi-tape specification of \citet{openai2026tapes}), Theorem~\ref{thm:affine}, Corollaries~\ref{cor:pi-ap}--\ref{cor:goldbach}, and the four Section~\ref{sec:related} sums. Module details and the clean build log appear in \texttt{Lean/README.md} and \texttt{Lean/logs/FullBuild.log}.
+
 \section{Conclusion}
 \label{sec:conclusion}
 
-This paper analyzes two deterministic MTM regimes for computing Dirichlet's least prime $p(N, k)$: a linear-space $N^{1 + o(1)}$ upper bound via a Miller--Bach scan under Oracle~\ref{ora:grh} (Theorem~\ref{thm:grh-ap}) and a subexponential $N^{o(1)}$ algorithm in $\poly(M)$ space under the linear-precision contraction Oracle~\ref{ora:btn} (Theorem~\ref{thm:btn-ap}). The same linear-edge arithmetic and CRT block-grouped quadrature framework extends to exact affine prime-pattern counting at height bound $2^B$ ($B \Ge 3$, denoted $2^M$ in Definition~\ref{def:affine-counts}) in $2^{O(B / \sqrt{\log B})} = 2^{o(B)}$ time and $\poly(B)$ space, plus uniform progression, prime-tuple, and Goldbach specializations (Theorem~\ref{thm:affine} and \mbox{Corollaries~\ref{cor:pi-ap}--\ref{cor:goldbach}}).
+This paper analyzes two deterministic MTM regimes for computing Dirichlet's least prime $p(N, k)$: a linear-space $N^{1 + o(1)}$ upper bound via a Miller--Bach scan under Oracle~\ref{ora:grh} (Theorem~\ref{thm:grh-ap}) and a subexponential $N^{o(1)}$ algorithm in $\poly(M)$ space under the linear-precision contraction Oracle~\ref{ora:btn} (Theorem~\ref{thm:btn-ap}). The same linear-edge arithmetic and CRT block-grouped quadrature framework extends to exact affine prime-pattern counting at height bound $2^B$ ($B \Ge 3$, denoted $2^M$ in Definition~\ref{def:affine-counts}) in $2^{O(B / \sqrt{\log B})} = 2^{o(B)}$ time and $\poly(B)$ space, plus uniform progression, prime-tuple, and Goldbach specializations (Theorem~\ref{thm:affine} and \mbox{Corollaries~\ref{cor:pi-ap}--\ref{cor:goldbach}}). All these results and the four sums of Section~\ref{sec:related} are verified in Lean~4 under the stated interfaces (Section~\ref{sec:lean}).
 
 A primary open direction is constructing an explicit deterministic $o(N)$ algorithm for $p(N, k)$ without invoking a black-box contraction oracle, ideally achieving a power saving $O(N^{1 - \delta})$ for some $\delta > 0$ under Oracle~\ref{ora:grh}. As discussed in Remark~\ref{rem:grh-linear-barrier}, the sequential scan analysis under Dirichlet GRH alone yields the $N^{1 + o(1)}$ upper bound at the search ceiling $X \asymp N^2 M^2$, and standard analytic, combinatorial, and batch approaches face structural obstacles at that scale. Conversely, the subexponential algorithms of Sections~\ref{sec:btn-ap} and~\ref{sec:counting} (Theorem~\ref{thm:btn-ap}, Theorem~\ref{thm:affine}, and \mbox{Corollaries~\ref{cor:pi-ap}--\ref{cor:goldbach}}) rely critically on the black-box Boolean tensor contraction of Oracle~\ref{ora:btn} \citep{openai2026eth}, whose unquantified constants and asymptotic overhead limit practical utility, motivating explicit sublinear-in-$N$ algorithms bypassing black-box contraction.
 
 \subsection*{Data availability}
 
-The LaTeX source, modular Pseudo Proofs exposition, C++20 benchmark code, raw sweep data for all $4{,}096$ runs, and plotting scripts are publicly available at \url{https://github.com/xuda-ye-math/Prime-Dirichlet}.
+The C++20 benchmark code, raw sweep data for all $4{,}096$ runs, plotting scripts, and complete Lean~4 formalization (\texttt{Lean/}) are publicly available at \url{https://github.com/xuda-ye-math/Prime-Dirichlet}.
 
 \subsection*{Declaration of AI use}
 
-The author used Gemini~4~Neon to assist in developing the proofs and writing the C++20 benchmark code, and used Gemini~4~Neon together with GPT~6.2~Astra for independent cross-model mathematical, bibliographic, and typesetting review. The author has reviewed all mathematical arguments and empirical data and holds full responsibility for the results of this paper.
+The author used Gemini~4~Neon to assist with the proofs, C++20 benchmark, and Lean~4 formalization. The author has reviewed all arguments and data, and holds full responsibility for this paper.
 
 {\small\raggedright
 \interlinepenalty=10000

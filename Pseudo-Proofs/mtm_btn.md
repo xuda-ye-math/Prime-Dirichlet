@@ -52,7 +52,7 @@ Let $R := \mathbb{Z} / 2^P \mathbb{Z}$ for an integer $P \in \mathbb{Z}_{\ge 1}$
 3. *(Open-port gadgets and gluing.)* A *BTN gadget* with open boundary wires $E_{\mathrm{bd}} \subseteq E$ has each boundary wire modeled as a dangling half-edge (equivalently, terminated by a placeholder degree-$1$ all-ones vertex) and represents the function of a fixed boundary assignment $x|_{E_{\mathrm{bd}}}$ obtained by summing the tensor product over all internal assignments $x|_{E \setminus E_{\mathrm{bd}}}$, with boundary wires counted in $|E|$.
 
    For an indicator gadget enforcing a relation on $x|_{E_{\mathrm{bd}}}$, *unit multiplicity* means every admissible boundary assignment has a unique satisfying internal extension and every inadmissible boundary assignment has zero satisfying internal extensions. Gluing two gadgets along matching boundary wires identifies each matched pair into one internal edge, inserting a degree-$2$ equality vertex when both endpoints lie in the same bipartition part.
-4. *(Uniform polynomial-time evaluability.)* A family of BTNs parametrized by an integer $s \ge 1$ and an instance description of bit-length $\mathrm{poly}(s)$ is *uniformly polynomial-time evaluable* if a single deterministic MTM<sup>[mtm](#mtm_btn::def::mtm)</sup> computes the adjacency list of $G$ and every local tensor entry $T_v(y)$, given the instance description, $v \in V$, and $y \in \{0, 1\}^{\deg(v)}$, in $\mathrm{poly}(s)$ bit time and space.
+4. *(Uniform polynomial-time evaluability.)* A family of BTNs parametrized by an integer $s \ge 1$ and an instance description of bit-length $\mathrm{poly}(s)$ is *uniformly polynomial-time evaluable* if a single deterministic MTM<sup>[mtm](#mtm_btn::def::mtm)</sup> computes the modulus bit-precision $P$, the adjacency list of $G$, and every local tensor entry $T_v(y)$, given the instance description, $v \in V$, and $y \in \{0, 1\}^{\deg(v)}$, in $\mathrm{poly}(s)$ bit time and space.
 
 ---
 
@@ -68,7 +68,7 @@ a deterministic MTM<sup>[mtm](#mtm_btn::def::mtm)</sup> computes the contraction
 <a id="mtm_btn::lem::basic_gadgets"></a>`lem::basic_gadgets` << [def::btn](#mtm_btn::def::btn)
 
 **Lemma (Elementary Linear-Edge Gadgets).**
-Let $M \ge 2$ and $R = \mathbb{Z} / 2^P \mathbb{Z}$. Represent $M$-bit unsigned integers in binary on $M$ Boolean edges. Each of the following constraints is realized by a uniformly polynomial-time evaluable bipartite BTN<sup>[btn](#mtm_btn::def::btn)</sup> over $R$ whose local tensors take values in $\{0, 1\}$ and whose internal edges are uniquely determined with multiplicity $1$ by the boundary variables:
+Let $M \ge 2$ and $R = \mathbb{Z} / 2^P \mathbb{Z}$. Represent $M$-bit unsigned integers in binary on $M$ Boolean edges. Each of the following constraints is realized by a uniformly polynomial-time evaluable bipartite BTN<sup>[btn](#mtm_btn::def::btn)</sup> over $R$ whose local tensors take values in $\{0, 1\}$ and whose internal edges are uniquely determined with multiplicity $1$ by each admissible boundary assignment:
 
 1. *(Subdivision and fanout.)* Bipartite edge subdivision at most doubles $|E|$, and replicating an $M$-bit integer into $c = O(1)$ copies uses $O(c M)$ edges and maximum degree $c + 1$.
 2. *(Addition and clamping.)* Overflow-free addition $x + y = z$, addition with carry bit $x + y = z + 2^M \gamma$ for $\gamma \in \{0, 1\}$, and constant clamping $x = a$ for any $a \in [0, 2^M - 1]$ each use $O(M)$ edges and maximum degree $O(1)$.

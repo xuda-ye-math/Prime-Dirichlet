@@ -43,7 +43,7 @@ and working space $\mathrm{poly}(M)$ bits, where implied constants depend only o
 
    On each surviving candidate ($x_i \ge 2$ for all $1 \le i \le r$), apply deterministic perfect-power extraction<sup>[Bernstein_1998](references.md#references::ref::Bernstein_1998)</sup> to write $x_i = p_i^{\nu_i}$ with primitive base $p_i \ge 2$ and maximal exponent $\nu_i \ge 1$ ($\nu_i = 1$ when $x_i$ is not a proper power), and test primality of $p_i$ via AKS<sup>[AKS_2004](references.md#references::ref::AKS_2004)</sup> in $\mathrm{poly}(M)$ bit time.
 
-   Reject $n$ if any $p_i$ is composite or $j_i \nmid \nu_i$; otherwise add $\prod_{i = 1}^r (j_i / \nu_i)$ to form their exact rational contribution $S_0$ (which satisfies $L_M^r S_0 \in \mathbb{Z}$).
+   Reject $n$ if any $p_i$ is composite or $j_i \nmid \nu_i$; otherwise add $\prod_{i = 1}^r (j_i / \nu_i)$ to form their exact rational contribution $S_0$, which satisfies $L_M^r S_0 \in \mathbb{Z}$ since $1 \le \nu_i / j_i \le M$.
 
    For all remaining indices $n \in [1, N]$ with every $y_i \ge 4$, expand each von Mangoldt factor via $\Lambda(y_i) = \sum_{d_i m_i = y_i} \mu(d_i) \log m_i$<sup>[Montgomery_Vaughan_2007](references.md#references::ref::Montgomery_Vaughan_2007)</sup> into
 
@@ -69,7 +69,7 @@ and working space $\mathrm{poly}(M)$ bits, where implied constants depend only o
 
    $$|\mathcal{D}_I| \le 2^{(2 |I| + 1) M'} \le 2^{3 r M'}, \qquad |E(\mathcal{N}_I)| = O(s) = O(r M'), \qquad \Delta(\mathcal{N}_I) = O(\sqrt{M \log M}).$$
 
-   For $I = \varnothing$, since $0 \le \Sigma_\varnothing \le N < 2^{2 M'}$, contracting $\mathcal{N}_\varnothing$ once over $\mathbb{Z} / 2^{2 M'} \mathbb{Z}$ via [btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle) (which obeys $2 M' \le 2 s$) returns the exact integer $\Sigma_\varnothing$.
+   For $I = \varnothing$, since $0 \le \Sigma_\varnothing \le N < 2^{2 M'}$, contracting $\mathcal{N}_\varnothing$ once over $\mathbb{Z} / 2^{2 M'} \mathbb{Z}$ via [btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle) at precision $P = 2 M' \le 2 s$ returns the exact integer $\Sigma_\varnothing$.
 
    For each non-empty $I$, partition $\mathcal{D}_I$ over the $O((M')^{3 |I|})$ dyadic box tuples $\{\ell^{(i)}\}_{i \in I}$<sup>[quad_weight](quadrature_engine.md#quadrature_engine::def::quad_weight)</sup> (each $y_i \ge 4$ ensures $\ell_{y_i} \ge 2$) by clamping the leading-one bit and all higher zero bits on $d_i, m_i, y_i$ for each $i \in I$ while retaining $1 \le h_i < d_i$.
 
@@ -82,7 +82,7 @@ and working space $\mathrm{poly}(M)$ bits, where implied constants depend only o
 
    Evaluate each sub-call via [matrix_chain](quadrature_engine.md#quadrature_engine::lem::matrix_chain) (invoking [btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle) at linear modulus precision $O(s)$) in bit time $2^{O_r(M / \sqrt{\log M})}$ and $\mathrm{poly}(M)$ space, returning a dyadic output in $2^{-K_I P_{0, I}} (\mathbb{Z} + i \mathbb{Z})$.
 
-   To form the outer factor $\prod_{a \in I} \lambda_{\ell^{(a)}, \sigma_a}$, evaluate each coordinate factor via part 3 of [quad_decomp](quadrature_engine.md#quadrature_engine::lem::quad_decomp) to additive error $O_r(M^{-r} 2^{-P_{0, I}})$ in $\mathrm{poly}(M)$ bit time and space, multiply these approximations, and round the product's real and imaginary parts onto $2^{-P_{0, I} - 2} \mathbb{Z}$, achieving absolute error at most $2^{-P_{0, I}}$.
+   To form the outer factor $\prod_{i \in I} \lambda_{\ell^{(i)}, \sigma_i}$, evaluate each coordinate factor via part 3 of [quad_decomp](quadrature_engine.md#quadrature_engine::lem::quad_decomp) to additive error $O_r(M^{-r} 2^{-P_{0, I}})$ in $\mathrm{poly}(M)$ bit time and space, multiply these approximations, and round the product's real and imaginary parts onto $2^{-P_{0, I} - 2} \mathbb{Z}$, achieving absolute error at most $2^{-P_{0, I}}$.
 
    For each non-empty subset $I$, every dyadic product has common denominator $2^{E_I}$ with $E_I := (K_I + 1) P_{0, I} + 2$; setting $E_* := \max_{I \neq \varnothing} E_I = O(r^3 M^2)$ and left-shifting each subset-$I$ numerator by $E_* - E_I$ bits aligns all non-empty subsets over $2^{E_*}$ in a single $O(r^3 M^2)$-bit signed integer accumulator. Taking exact real parts avoids rounding drift and keeps each sub-call's scalar-approximation error below
 

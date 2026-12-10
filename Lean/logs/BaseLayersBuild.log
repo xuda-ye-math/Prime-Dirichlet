@@ -1,0 +1,25 @@
+EXIT=0 TIME=99.5s
+--- STDOUT ---
+✔ [3939/3956] Built PrimeDirichletTM2.Model.MainStatements (1.1s)
+✔ [3940/3956] Built PrimeDirichletTM2.StackMachine.StackProgram (1.7s)
+✔ [3941/3956] Built PrimeDirichletTM2.Model (985ms)
+✔ [3942/3956] Built PrimeDirichletTM2.StackMachine.SubroutineCall (731ms)
+✔ [3943/3956] Built PrimeDirichletTM2.StackMachine.StackPrimitivesAndTwoStackTape (963ms)
+✔ [3944/3956] Built PrimeDirichletTM2.PrimalityTesting.AKSCorrectness (5.3s)
+✔ [3945/3956] Built PrimeDirichletTM2.StackMachine.MachineEmbedding (2.4s)
+✔ [3946/3956] Built PrimeDirichletTM2.StackMachine.MultiplierSubroutine (1.5s)
+✔ [3947/3956] Built PrimeDirichletTM2.StackMachine.MachineFamilyEmbedding (2.9s)
+✔ [3948/3956] Built PrimeDirichletTM2.StackMachine.Composition (2.4s)
+✔ [3949/3956] Built PrimeDirichletTM2.StackMachine.LoopAndStreamOutput (3.0s)
+✔ [3950/3956] Built PrimeDirichletTM2.StackMachine.StrictInputOutput (1.5s)
+✔ [3951/3956] Built PrimeDirichletTM2.StackMachine.PairAndConditional (5.2s)
+✔ [3952/3956] Built PrimeDirichletTM2.StackMachine (633ms)
+✔ [3953/3956] Built PrimeDirichletTM2.TapeSubroutines.BinaryArithmetic (23s)
+✔ [3954/3956] Built PrimeDirichletTM2.TapeSubroutines (658ms)
+✔ [3955/3956] Built PrimeDirichletTM2.PrimalityTesting.AKSMachine (52s)
+✔ [3956/3956] Built PrimeDirichletTM2.PrimalityTesting (896ms)
+Build completed successfully (3956 jobs).
+
+--- STDERR ---
+Running as unit: run-p312989-i345731.scope; invocation ID: 978183728db443b99581a0114a4b3d0c
+

@@ -1,0 +1,28 @@
+EXIT=0 TIME=4.1s
+--- STDOUT ---
+✔ [3776/3778] Built PrimeDirichletTM2.Model.Oracles (1.2s)
+⚠ [3777/3778] Built PrimeDirichletTM2.Model.MainStatements (1.1s)
+warning: PrimeDirichletTM2/Model/MainStatements.lean:89:37: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: PrimeDirichletTM2/Model/MainStatements.lean:127:35: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: PrimeDirichletTM2/Model/MainStatements.lean:127:64: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [3778/3778] Built PrimeDirichletTM2.Model (895ms)
+Build completed successfully (3778 jobs).
+
+--- STDERR ---
+Running as unit: run-p312880-i345723.scope; invocation ID: a50aef16bd044727a974cb5bf654ba6a
+

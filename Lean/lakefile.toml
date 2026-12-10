@@ -1,0 +1,19 @@
+name = "PrimeDirichletTM2"
+version = "0.1.0"
+defaultTargets = ["PrimeDirichletTM2"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.34.1"
+
+# External dependency: sub-n log n integer multiplication on `Turing.FinTM2`.
+#   Kenny Daniel (GitHub user platypii), "Integer multiplication in Lean",
+#   https://github.com/platypii/integer-mult-bounds-lean (commit 94b7e77e)
+[[require]]
+name = "integer_mult_bounds"
+path = "external/integer-mult-bounds-lean"
+
+[[lean_lib]]
+name = "PrimeDirichletTM2"
+moreLeanArgs = ["-M", "16384"]

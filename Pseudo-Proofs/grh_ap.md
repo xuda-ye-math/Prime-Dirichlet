@@ -6,7 +6,7 @@ imports:
 
 # Classical Linear-Space Algorithm via Dirichlet GRH
 
-This module analyzes the classical sequential Miller–Bach search algorithm for computing Dirichlet's least prime $p(N, k)$, assembling prior GRH bounds, segmented sieving, and linear-space MTM integer multiplication into an explicit $O(M)$-space deterministic MTM upper bound of $O_\kappa(N M^6 / (\log M)^\kappa) \le N^{1 + o(1)}$ bit operations under the Dirichlet GRH Oracle. Throughout this document, let $N \ge 2$ and $1 \le k < N$ be coprime integers with bit-length $M := \lfloor \log_2 N \rfloor + 1$<sup>[mtm](mtm_btn.md#mtm_btn::def::mtm)</sup>.
+This module analyzes the classical sequential Miller–Bach search algorithm for computing Dirichlet's least prime $p(N, k)$, assembling prior GRH bounds, segmented sieving, and linear-space MTM integer multiplication into an explicit $O(M)$-space deterministic MTM upper bound of $O_\kappa(N M^6 / (\log M)^\kappa) \le N^{1 + o(1)}$ bit operations under the Dirichlet GRH Oracle. Throughout this document, let $N \ge 2$ have binary bit-length $M := \lfloor \log_2 N \rfloor + 1$ and let $1 \le k < N$ be coprime to $N$<sup>[mtm](mtm_btn.md#mtm_btn::def::mtm)</sup>.
 
 ---
 

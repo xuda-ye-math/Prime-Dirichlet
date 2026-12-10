@@ -5,13 +5,13 @@
 - **Manuscript (`Paper/`):** **Complete.** The 31-page LaTeX manuscript (`Paper/main.tex`, `Paper/refs.bib`, `Paper/main.pdf`, and Figures 1–4) is finalized.
 - **Pseudo Proofs (`Pseudo-Proofs/`):** **Complete.** The 6-module self-contained [Pseudo Proofs](https://github.com/xuda-ye-math/Pseudo-Proofs) blueprint and bibliography (`Pseudo-Proofs/references.md`) are aligned with the final manuscript and pass strict automated validation.
 - **C++20 Benchmark (`Codes/`):** **Complete.** All 4,096 empirical runs across dyadic moduli from $2^8$ to $2^{1024}$ and the 3-panel scaling plots are recorded and reproduced.
-- **Lean 4 Formalization:** **In Progress.** The repository is actively advancing the Lean 4 formalization of the main theorems on top of a machine-level multitape Turing machine (`FinTM2`) foundation (`Lean/` is currently excluded from Git tracking while under active development).
+- **Lean 4 Formalization (`Lean/`):** **Complete.** The standalone Lean 4 library `PrimeDirichletTM2` (199 files, 145,485 lines) formally verifies Theorems 1–3, Corollaries 4–6, and all four Section 2 multiplicative summatory bounds under their stated explicit interfaces on Mathlib's `Turing.FinTM2` model with zero `sorry` and an executable kernel axiom gate (`propext`, `Classical.choice`, `Quot.sound` only; clean build recorded in `Lean/logs/FullBuild.log`).
 
 ---
 
 ## Overview
 
-Given coprime integers $1 \le k < N$ with binary bit-length $M$, this project studies deterministic multitape Turing machine (MTM) algorithms for computing Dirichlet's least prime $p(N, k) \equiv k \pmod N$. We isolate Dirichlet's Generalized Riemann Hypothesis (**Oracle 1**) and OpenAI's quantitative linear-precision Boolean tensor contraction theorem (**Oracle 2**) as explicit mathematical hypotheses and track which oracle each construction invokes.
+Given an integer $N \ge 2$ of binary bit-length $M$ and an integer $1 \le k < N$ coprime to $N$, this project studies deterministic multitape Turing machine (MTM) algorithms for computing Dirichlet's least prime $p(N, k) \equiv k \pmod N$. We isolate Dirichlet's Generalized Riemann Hypothesis (**Oracle 1**) and OpenAI's quantitative linear-precision Boolean tensor contraction theorem (**Oracle 2**) as explicit mathematical hypotheses and track which oracle each construction invokes.
 
 ### Main Results
 
@@ -33,7 +33,15 @@ Prime-Dirichlet/
 │   ├── main.pdf                       # Compiled PDF
 │   ├── refs.bib                       # 49 verified references
 │   ├── plainnat-clean.bst             # Bibliography style
-│   └── figures/                       # TikZ sources and compiled PDFs (Figures 1–4)
+│   └── figures/                       # Compiled PDFs (Figures 1–4) and TikZ sources (Figures 1, 3, and 4)
+├── Lean/                              # Complete Lean 4 formalization (199 files, 145,485 lines)
+│   ├── README.md                      # Lean library overview, statements, module table, build log summary
+│   ├── lakefile.toml                  # Lake configuration (Lean v4.34.1, Mathlib v4.34.1)
+│   ├── PrimeDirichletTM2.lean         # Package root importing all 15 modules and AxiomAudit
+│   ├── PrimeDirichletTM2/             # Model, NumberTheory, StackMachine, TapeSubroutines, PrimalityTesting,
+│   │                                  # IntegerMultiplication, BTNMath, QuadratureMath, ArithSubroutines, GRHSearch,
+│   │                                  # BTNEngine, SubexpLeastPrime, MultSummatory, AffineCounting, MainTheorems, AxiomAudit
+│   └── logs/FullBuild.log             # Clean from-scratch build and executable axiom-gate log
 ├── Pseudo-Proofs/                     # Validated modular Pseudo Proofs (6 modules + refs)
 │   ├── README.md                      # Module dependency DAG, file overview, reading order
 │   ├── references.md                  # Bibliography with pinpoint theorem/section locators
@@ -62,13 +70,13 @@ Prime-Dirichlet/
 - **论文主体（`Paper/`）：** **已完成。** 31 页完整 LaTeX 论文（`Paper/main.tex`、`Paper/refs.bib`、`Paper/main.pdf` 及 Figures 1–4）已完成定稿与多轮交叉审阅。
 - **结构化证明（`Pseudo-Proofs/`）：** **已完成。** 6 个证明模块与文献索引（`Pseudo-Proofs/references.md`）已与最终正文完全同步，并通过严格自动化校验（0 错误、0 警告）。
 - **C++20 数值实验（`Codes/`）：** **已完成。** 覆盖 $2^8$ 到 $2^{1024}$ 共 4,096 组实测数据与三联标度图已完整复现。
-- **Lean 4 形式化验证：** **持续推进中。** 论文主体已经完成，目前项目正在继续推进基于底层多带图灵机（`FinTM2`）框架的 Lean 4 形式化验证工作（开发中的 `Lean/` 目录当前暂通过 `.gitignore` 隔离）。
+- **Lean 4 形式化验证（`Lean/`）：** **已完成。** 独立 Lean 4 库 `PrimeDirichletTM2`（199 个文件、145,485 行）在 Mathlib 的 `Turing.FinTM2` 机器模型上、基于显式声明的前提接口形式化证明了 Theorems 1–3、Corollaries 4–6 以及 Section 2 全部四项乘性求和界，0 `sorry`、无自定义公理，并通过编译期可执行公理白名单门禁（完整从零构建日志见 `Lean/logs/FullBuild.log`）。
 
 ---
 
 ## 项目概述
 
-给定互素整数 $1 \le k < N$（二进制位长 $M$），本项目研究确定性多带图灵机（MTM）上计算 Dirichlet 最小素数 $p(N, k) \equiv k \pmod N$ 的算法。论文将 Dirichlet GRH（**Oracle 1**）与 OpenAI 的线性精度定量布尔张量收缩定理（**Oracle 2**）显式封装为独立假设，严格区分各定理所依赖的外部前提。
+给定二进制位长为 $M$ 的整数 $N \ge 2$ 及满足 $1 \le k < N$、$\gcd(N, k) = 1$ 的整数 $k$，本项目研究确定性多带图灵机（MTM）上计算 Dirichlet 最小素数 $p(N, k) \equiv k \pmod N$ 的算法。论文将 Dirichlet GRH（**Oracle 1**）与 OpenAI 的线性精度定量布尔张量收缩定理（**Oracle 2**）显式封装为独立假设，严格区分各定理所依赖的外部前提。
 
 ### 核心结论
 
@@ -84,5 +92,6 @@ Prime-Dirichlet/
 
 详见上方 **Repository Structure** 目录树，或直接查阅：
 - 论文 PDF：[`Paper/main.pdf`](Paper/main.pdf)
+- Lean 4 形式化说明与构建日志：[`Lean/README.md`](Lean/README.md)、[`Lean/logs/FullBuild.log`](Lean/logs/FullBuild.log)
 - Pseudo Proofs 入口与依赖图：[`Pseudo-Proofs/README.md`](Pseudo-Proofs/README.md)
 - 数值实验绘图脚本与原始数据：[`Codes/plot_sweep_3panel.py`](Codes/plot_sweep_3panel.py)、[`Codes/sweep_alg1_2p8_to_2p1024.csv`](Codes/sweep_alg1_2p8_to_2p1024.csv)

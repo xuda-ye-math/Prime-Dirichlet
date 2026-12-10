@@ -1,0 +1,24 @@
+EXIT=0 TIME=91.9s
+--- STDOUT ---
+✔ [3108/3124] Built PrimeDirichletTM2.Core.InputOutputDiscipline (548ms)
+✔ [3109/3124] Built PrimeDirichletTM2.Core.TimeAndWorkSpace (620ms)
+✔ [3110/3124] Built PrimeDirichletTM2.Core.MultiplicationInterface (706ms)
+✔ [3111/3124] Built PrimeDirichletTM2.Core.StackProgram (1.7s)
+✔ [3112/3124] Built PrimeDirichletTM2.Core.SubroutineCall (696ms)
+✔ [3113/3124] Built PrimeDirichletTM2.Core.StackPrimitivesAndTwoStackTape (986ms)
+✔ [3114/3124] Built PrimeDirichletTM2.Core.AKSCorrectness (5.4s)
+✔ [3115/3124] Built PrimeDirichletTM2.Core.MachineEmbedding (2.4s)
+✔ [3116/3124] Built PrimeDirichletTM2.Core.MultiplierSubroutine (1.4s)
+✔ [3117/3124] Built PrimeDirichletTM2.Core.MachineFamilyEmbedding (2.9s)
+✔ [3118/3124] Built PrimeDirichletTM2.Core.Composition (2.5s)
+✔ [3119/3124] Built PrimeDirichletTM2.Core.LoopAndStreamOutput (4.2s)
+✔ [3120/3124] Built PrimeDirichletTM2.Core.StrictInputOutput (1.6s)
+✔ [3121/3124] Built PrimeDirichletTM2.Core.PairAndConditional (5.4s)
+✔ [3122/3124] Built PrimeDirichletTM2.Core.BinaryArithmetic (24s)
+✔ [3123/3124] Built PrimeDirichletTM2.Core.AKSMachine (42s)
+✔ [3124/3124] Built PrimeDirichletTM2.Core (823ms)
+Build completed successfully (3124 jobs).
+
+--- STDERR ---
+Running as unit: run-p309774-i304850.scope; invocation ID: 78347c379bb3424fad9aa96c7a7cceaa
+

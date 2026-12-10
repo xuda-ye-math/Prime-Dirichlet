@@ -1,0 +1,1160 @@
+[2026-12-10 12:01:34] === Full build of PrimeDirichletTM2 ===
+[2026-12-10 12:01:34] command:   systemd-run --user --scope -p MemoryMax=48G -- lake --no-ansi build PrimeDirichletTM2
+[2026-12-10 12:01:34] build folder .lake/build at the start: absent (trashed via trash-put; every file of this library is compiled from scratch)
+[2026-12-10 12:01:34] toolchain: leanprover/lean4:v4.34.1
+[2026-12-10 12:01:34] lean:      Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+[2026-12-10 12:01:34] lake:      Lake version 5.0.0-src+5045d00 (Lean version 4.34.1)
+[2026-12-10 12:01:34] host:      32 cores, 60 GB RAM
+[2026-12-10 12:01:34] dependency: integer_mult_bounds external/integer-mult-bounds-lean
+[2026-12-10 12:01:34] dependency: mathlib d13f23b723b8a846827a245b89c10fc7d3f11612 v4.34.1
+[2026-12-10 12:01:34] dependency: plausible 118aa17ee84656b8bd727fef7c458ee8c833385c main
+[2026-12-10 12:01:34] dependency: LeanSearchClient ddf04cf3949fa556442341e87d47f9f6e6074707 main
+[2026-12-10 12:01:34] dependency: importGraph e928b72544873815af278d38681b31c0293588e3 main
+[2026-12-10 12:01:34] dependency: proofwidgets 106ff4fafc74ef4ac99d81dbf3ab399118f497a5 main
+[2026-12-10 12:01:34] dependency: aesop 355695d523e41d0554926416cba2a2b3544fbbc9 master
+[2026-12-10 12:01:34] dependency: Qq 6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259 master
+[2026-12-10 12:01:34] dependency: batteries f2effa3d803fda822b1f97b806c47cf2adfbcbc2 main
+[2026-12-10 12:01:34] dependency: Cli e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204 v4.34.0
+[2026-12-10 12:01:34] === Build output ===
+[2026-12-10 12:01:34] Running as unit: run-p687503-i745559.scope; invocation ID: 95ae368633f643cd86c4d0a1ddf0c757
+[2026-12-10 12:01:35] ✔ [6275/7148] Built PrimeDirichletTM2.Model.InputOutputDiscipline (947ms)
+[2026-12-10 12:01:35] ✔ [7116/7558] Built PrimeDirichletTM2.Model.TimeAndWorkSpace (995ms)
+[2026-12-10 12:01:35] ✔ [7529/8356] Built PrimeDirichletTM2.Model.BTNModel (1.0s)
+[2026-12-10 12:01:35] ✔ [8328/8856] Built PrimeDirichletTM2.Model.Encodings (1.1s)
+[2026-12-10 12:01:36] ℹ [13575/13705] Replayed IntegerMultBounds.NLogN.PhaseCellDominance
+[2026-12-10 12:01:36] info: IntegerMultBounds/NLogN/PhaseCellDominance.lean:98:4: Try this:
+[2026-12-10 12:01:36]   [apply] ring_nf
+[2026-12-10 12:01:36]   
+[2026-12-10 12:01:36]   The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+[2026-12-10 12:01:36]     
+[2026-12-10 12:01:36]   Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+[2026-12-10 12:01:36] ✔ [13846/14489] Built PrimeDirichletTM2.Model.MultiplicationInterface (1.3s)
+[2026-12-10 12:01:37] ✔ [14295/14489] Built PrimeDirichletTM2.Model.TargetFunctions (2.0s)
+[2026-12-10 12:01:38] ✔ [14296/14489] Built PrimeDirichletTM2.StackMachine.StackProgram (2.5s)
+[2026-12-10 12:01:38] ✔ [14297/14489] Built PrimeDirichletTM2.IntegerMultiplication.SubNLogNMultiplication (1.1s)
+[2026-12-10 12:01:38] ✔ [14298/14489] Built PrimeDirichletTM2.IntegerMultiplication.NearSquareRootSpec (1.9s)
+[2026-12-10 12:01:39] ✔ [14299/14489] Built PrimeDirichletTM2.StackMachine.SubroutineCall (1.3s)
+[2026-12-10 12:01:39] ✔ [14300/14489] Built PrimeDirichletTM2.Model.Oracles (2.1s)
+[2026-12-10 12:01:40] ✔ [14301/14489] Built PrimeDirichletTM2.NumberTheory.BasicArith (2.3s)
+[2026-12-10 12:01:41] ✔ [14302/14489] Built PrimeDirichletTM2.StackMachine.StackPrimitivesAndTwoStackTape (1.7s)
+[2026-12-10 12:01:41] ✔ [14303/14489] Built PrimeDirichletTM2.BTNMath.CRTMatrixChainError (4.4s)
+[2026-12-10 12:01:41] ✔ [14304/14489] Built PrimeDirichletTM2.Model.MainStatements (1.9s)
+[2026-12-10 12:01:42] ✔ [14305/14489] Built PrimeDirichletTM2.PrimalityTesting.AKSCorrectness (7.6s)
+[2026-12-10 12:01:42] ✔ [14306/14489] Built PrimeDirichletTM2.QuadratureMath.F30Core (2.8s)
+[2026-12-10 12:01:43] ✔ [14307/14489] Built PrimeDirichletTM2.Model (1.0s)
+[2026-12-10 12:01:44] ✔ [14308/14489] Built PrimeDirichletTM2.NumberTheory.GRHArithmetic (3.0s)
+[2026-12-10 12:01:44] ✔ [14309/14489] Built PrimeDirichletTM2.QuadratureMath.RotatedQuadratureCore (4.7s)
+[2026-12-10 12:01:44] ✔ [14310/14489] Built PrimeDirichletTM2.StackMachine.MachineEmbedding (3.6s)
+[2026-12-10 12:01:45] ✔ [14311/14489] Built PrimeDirichletTM2.BTNMath.CircuitIR (5.1s)
+[2026-12-10 12:01:45] ✔ [14312/14489] Built PrimeDirichletTM2.QuadratureMath.Remark1AndCorollaries (2.4s)
+[2026-12-10 12:01:47] ✔ [14313/14489] Built PrimeDirichletTM2.StackMachine.MultiplierSubroutine (2.5s)
+[2026-12-10 12:01:47] ✔ [14314/14489] Built PrimeDirichletTM2.BTNMath.CircuitIRHelpers (2.3s)
+[2026-12-10 12:01:47] ✔ [14315/14489] Built PrimeDirichletTM2.QuadratureMath.F30AndMobius (2.6s)
+[2026-12-10 12:01:48] ✔ [14316/14489] Built PrimeDirichletTM2.QuadratureMath.PhaseFactor (4.1s)
+[2026-12-10 12:01:50] ✔ [14317/14489] Built PrimeDirichletTM2.BTNMath.CRTMatrixChain (5.4s)
+[2026-12-10 12:01:50] ✔ [14318/14489] Built PrimeDirichletTM2.BTNMath.BasicGadgets (5.5s)
+[2026-12-10 12:01:51] ✔ [14319/14489] Built PrimeDirichletTM2.StackMachine.MachineFamilyEmbedding (3.9s)
+[2026-12-10 12:01:52] ✔ [14320/14489] Built PrimeDirichletTM2.QuadratureMath.LogFactors (3.7s)
+[2026-12-10 12:01:53] ✔ [14321/14489] Built PrimeDirichletTM2.BTNMath.FFTPrime (2.0s)
+[2026-12-10 12:01:54] ✔ [14322/14489] Built PrimeDirichletTM2.StackMachine.Composition (3.5s)
+[2026-12-10 12:01:54] ✔ [14323/14489] Built PrimeDirichletTM2.QuadratureMath.RotatedQuadrature (2.6s)
+[2026-12-10 12:01:56] ✔ [14324/14489] Built PrimeDirichletTM2.QuadratureMath (1.5s)
+[2026-12-10 12:01:59] ✔ [14325/14489] Built PrimeDirichletTM2.NumberTheory.CRTRootCounting (15s)
+[2026-12-10 12:01:59] ✔ [14326/14489] Built PrimeDirichletTM2.StackMachine.LoopAndStreamOutput (5.3s)
+[2026-12-10 12:02:01] ✔ [14327/14489] Built PrimeDirichletTM2.NumberTheory (1.5s)
+[2026-12-10 12:02:02] ✔ [14328/14489] Built PrimeDirichletTM2.StackMachine.StrictInputOutput (2.1s)
+[2026-12-10 12:02:03] ✔ [14329/14489] Built PrimeDirichletTM2.StackMachine.SpacePreservingEmbed (1.0s)
+[2026-12-10 12:02:05] ✔ [14330/14489] Built PrimeDirichletTM2.IntegerMultiplication.TwoWayTMToFinTM2 (3.6s)
+[2026-12-10 12:02:06] ✔ [14331/14489] Built PrimeDirichletTM2.StackMachine.PairAndConditional (6.7s)
+[2026-12-10 12:02:07] ✔ [14332/14489] Built PrimeDirichletTM2.StackMachine (692ms)
+[2026-12-10 12:02:07] ✔ [14333/14489] Built PrimeDirichletTM2.IntegerMultiplication.NearSquareRootBridge (1.6s)
+[2026-12-10 12:02:11] ✔ [14334/14489] Built PrimeDirichletTM2.IntegerMultiplication (4.2s)
+[2026-12-10 12:02:13] ✔ [14335/14489] Built PrimeDirichletTM2.BTNMath.FFTMulLayers (19s)
+[2026-12-10 12:02:17] ✔ [14336/14489] Built PrimeDirichletTM2.BTNMath.FFTMulConstruction (3.8s)
+[2026-12-10 12:02:21] ✔ [14337/14489] Built PrimeDirichletTM2.BTNMath.FFTMulSpec (4.5s)
+[2026-12-10 12:02:27] ✔ [14338/14489] Built PrimeDirichletTM2.BTNMath.FFTMul (5.7s)
+[2026-12-10 12:02:34] ✔ [14339/14489] Built PrimeDirichletTM2.TapeSubroutines.BinaryArithmetic (28s)
+[2026-12-10 12:02:35] ✔ [14340/14489] Built PrimeDirichletTM2.TapeSubroutines (954ms)
+[2026-12-10 12:02:36] ✔ [14341/14489] Built PrimeDirichletTM2.BTNMath.ExactPowerGadget (9.1s)
+[2026-12-10 12:02:38] ✔ [14342/14489] Built PrimeDirichletTM2.BTNEngine.PolyTM2 (3.8s)
+[2026-12-10 12:02:39] ✔ [14343/14489] Built PrimeDirichletTM2.ArithSubroutines.CombinatorCosts (4.2s)
+[2026-12-10 12:02:42] ✔ [14344/14489] Built PrimeDirichletTM2.ArithSubroutines.LinearScanMark (8.1s)
+[2026-12-10 12:02:43] ✔ [14345/14489] Built PrimeDirichletTM2.BTNEngine.CircuitEncoding (4.9s)
+[2026-12-10 12:02:44] ✔ [14346/14489] Built PrimeDirichletTM2.BTNMath.ModPowerGadget (7.6s)
+[2026-12-10 12:02:46] ✔ [14347/14489] Built PrimeDirichletTM2.BTNMath.Gadgets (2.2s)
+[2026-12-10 12:02:47] ✔ [14348/14489] Built PrimeDirichletTM2.ArithSubroutines.GcdAndModInv (8.3s)
+[2026-12-10 12:02:48] ✔ [14349/14489] Built PrimeDirichletTM2.BTNMath (1.8s)
+[2026-12-10 12:02:49] ✔ [14350/14489] Built PrimeDirichletTM2.BTNEngine.CircuitNormalizeTM2 (5.6s)
+[2026-12-10 12:02:49] ✔ [14351/14489] Built PrimeDirichletTM2.ArithSubroutines.CappedPowAndRoot (10s)
+[2026-12-10 12:02:52] ✔ [14352/14489] Built PrimeDirichletTM2.ArithSubroutines.Alg2Horizon (9.6s)
+[2026-12-10 12:02:58] ✔ [14353/14489] Built PrimeDirichletTM2.ArithSubroutines.SignedIntArith (19s)
+[2026-12-10 12:03:01] ✔ [14354/14489] Built PrimeDirichletTM2.ArithSubroutines.IntRootAndLcm (11s)
+[2026-12-10 12:03:04] ✔ [14355/14489] Built PrimeDirichletTM2.ArithSubroutines.LinearScanSieve (12s)
+[2026-12-10 12:03:07] ✔ [14356/14489] Built PrimeDirichletTM2.AffineCounting.EncodingAdaptersTM2 (8.4s)
+[2026-12-10 12:03:09] ✔ [14357/14489] Built PrimeDirichletTM2.ArithSubroutines.PrimeListHelpers (7.0s)
+[2026-12-10 12:03:11] ⚠ [14358/14489] Built PrimeDirichletTM2.ArithSubroutines.BarrettAndModExp (36s)
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:1541:40: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat4Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length, ba_nat2Enc_length, L] at hzL ⊢
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:1541:59: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat2Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length, ba_nat4Enc_length, L] at hzL ⊢
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:1548:40: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat4Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length, ba_nat2Enc_length, L] at hzL ⊢
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:1548:59: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat2Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length, ba_nat4Enc_length, L] at hzL ⊢
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:1550:40: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat4Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length, ba_nat2Enc_length, L] at hzL ⊢
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:1550:59: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat2Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length, ba_nat4Enc_length, L] at hzL ⊢
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:1553:40: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat4Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length, ba_nat2Enc_length, L] at hzL ⊢
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:1553:59: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat2Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length, ba_nat4Enc_length, L] at hzL ⊢
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:1560:40: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat4Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length, ba_nat2Enc_length, L] at hzL ⊢
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:1560:59: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat2Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length, ba_nat4Enc_length, L] at hzL ⊢
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:1562:40: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat4Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length, ba_nat2Enc_length, L] at hzL ⊢
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:1562:59: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat2Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length, ba_nat4Enc_length, L] at hzL ⊢
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:1592:34: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat2Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length, M]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:1603:40: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat2Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length, M]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:1607:40: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat2Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length, M]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:1668:34: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat2Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length, M]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:1684:40: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat2Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length, M]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:1688:40: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat2Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length, M]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:1692:40: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat2Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length, M]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:1696:40: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat2Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length, M]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:1704:54: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat2Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length, M] at hyL hqnL ⊢
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:1708:54: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat2Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length, M] at hyL hqnL hr0L ⊢
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:1712:54: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat2Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:1717:54: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat2Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length, M] at hyL hqnL ⊢
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:1721:54: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat2Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length, M] at hyL hqnL hr0L ⊢
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:1725:54: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat2Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:1776:34: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat2Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length, y1]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:1778:34: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat2Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length, y2]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:1980:70: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat2Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:1982:54: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat4Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length, ba_nat2Enc_length]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:1982:73: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat2Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length, ba_nat4Enc_length]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:1991:71: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat2Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:1993:54: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat4Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length, ba_nat2Enc_length]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:1993:73: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat2Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length, ba_nat4Enc_length]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:1999:54: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat2Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:2001:54: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat2Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length, ba_nat3Enc_length]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:2001:73: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat3Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length, ba_nat2Enc_length]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:2003:83: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat5Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [sumBitEnc, List.length_cons, pairBitEnc_length, ba_nat3Enc_length, ba_nat2Enc_length]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:2003:102: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat3Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [sumBitEnc, List.length_cons, pairBitEnc_length, ba_nat5Enc_length, ba_nat2Enc_length]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:2003:121: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat2Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [sumBitEnc, List.length_cons, pairBitEnc_length, ba_nat5Enc_length, ba_nat3Enc_length]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:2028:70: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat2Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:2030:54: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat4Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length, ba_nat2Enc_length]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:2030:73: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat2Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length, ba_nat4Enc_length]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:2039:71: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat2Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:2041:54: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat4Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length, ba_nat2Enc_length]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:2041:73: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat2Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length, ba_nat4Enc_length]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:2047:54: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat2Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:2049:54: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat2Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length, ba_nat3Enc_length]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:2049:73: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat3Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length, ba_nat2Enc_length]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:2051:83: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat5Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [sumBitEnc, List.length_cons, pairBitEnc_length, ba_nat3Enc_length, ba_nat2Enc_length]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:2051:102: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat3Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [sumBitEnc, List.length_cons, pairBitEnc_length, ba_nat5Enc_length, ba_nat2Enc_length]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:2051:121: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat2Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [sumBitEnc, List.length_cons, pairBitEnc_length, ba_nat5Enc_length, ba_nat3Enc_length]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:2156:30: This simp argument is unused:
+[2026-12-10 12:03:11]   ↓reduceIte
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [hv', hyn, hyμ, hμeq]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:2156:52: This simp argument is unused:
+[2026-12-10 12:03:11]   hμeq
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [hv', ↓reduceIte, hyn, hyμ]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:2258:39: This simp argument is unused:
+[2026-12-10 12:03:11]   natEnc_length_one
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [tm2Spec_const_timeOf, x]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:2265:39: This simp argument is unused:
+[2026-12-10 12:03:11]   natEnc_length_zero
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [tm2Spec_const_timeOf, x]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:2288:44: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat2Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length, x]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:2290:44: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat2Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length, natEnc_length_one, x]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:2299:55: This simp argument is unused:
+[2026-12-10 12:03:11]   ↓reduceIte
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [hval]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:2360:44: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat2Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length, x]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:2362:44: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat2Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length, natEnc_length_one, x]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:2371:55: This simp argument is unused:
+[2026-12-10 12:03:11]   ↓reduceIte
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [hval]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:2481:83: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat2Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [sumBitEnc, List.length_cons, pairBitEnc_length]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:2484:54: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat2Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length] at hInL hOutL2 ⊢
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:2487:54: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat2Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length] at hInL hOutL ⊢
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:2511:83: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat2Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [sumBitEnc, List.length_cons, pairBitEnc_length]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:2514:54: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat2Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length] at hInL hOutL2 ⊢
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:2517:54: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat2Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length] at hInL hOutL ⊢
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:2558:86: This simp argument is unused:
+[2026-12-10 12:03:11]   hz
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [↓reduceIte]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:2800:54: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat2Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:2802:54: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat4Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:2808:54: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat2Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:2810:83: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat4Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [sumBitEnc, List.length_cons, pairBitEnc_length]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:2816:54: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat2Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:2818:54: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat4Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:2824:54: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat2Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [pairBitEnc_length]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:2826:83: This simp argument is unused:
+[2026-12-10 12:03:11]   ba_nat4Enc_length
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [sumBitEnc, List.length_cons, pairBitEnc_length]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:2871:39: This simp argument is unused:
+[2026-12-10 12:03:11]   boolBitEnc
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [tm2Spec_const_timeOf, List.length_singleton]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:2871:51: This simp argument is unused:
+[2026-12-10 12:03:11]   List.length_singleton
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [tm2Spec_const_timeOf, boolBitEnc]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:2954:39: This simp argument is unused:
+[2026-12-10 12:03:11]   boolBitEnc
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [tm2Spec_const_timeOf, List.length_singleton]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:2954:51: This simp argument is unused:
+[2026-12-10 12:03:11]   List.length_singleton
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [tm2Spec_const_timeOf, boolBitEnc]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:3035:30: This simp argument is unused:
+[2026-12-10 12:03:11]   ↓reduceIte
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [hv', hyn, hyμ, hμeq]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:3035:52: This simp argument is unused:
+[2026-12-10 12:03:11]   hμeq
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [hv', ↓reduceIte, hyn, hyμ]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:3063:77: This simp argument is unused:
+[2026-12-10 12:03:11]   hj
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:3066:42: This simp argument is unused:
+[2026-12-10 12:03:11]   hhit
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp [hj]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:3186:39: This simp argument is unused:
+[2026-12-10 12:03:11]   natEnc_length_one
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [tm2Spec_const_timeOf]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:3193:39: This simp argument is unused:
+[2026-12-10 12:03:11]   boolBitEnc
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [tm2Spec_const_timeOf, List.length_singleton]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:3193:51: This simp argument is unused:
+[2026-12-10 12:03:11]   List.length_singleton
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [tm2Spec_const_timeOf, boolBitEnc]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:3199:51: This simp argument is unused:
+[2026-12-10 12:03:11]   ↓reduceIte
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [hval]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:11] warning: PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean:3270:51: This simp argument is unused:
+[2026-12-10 12:03:11]   ↓reduceIte
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Hint: Omit it from the simp argument list.
+[2026-12-10 12:03:11]   [apply] simp only [hval]
+[2026-12-10 12:03:11] 
+[2026-12-10 12:03:11] Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[2026-12-10 12:03:19] ✔ [14359/14489] Built PrimeDirichletTM2.ArithSubroutines.CRTReconHelpers (9.4s)
+[2026-12-10 12:03:19] ✔ [14360/14489] Built PrimeDirichletTM2.GRHSearch.MillerBachCore (8.7s)
+[2026-12-10 12:03:22] ✔ [14361/14489] Built PrimeDirichletTM2.ArithSubroutines.FirstKPrimes (12s)
+[2026-12-10 12:03:23] ✔ [14362/14489] Built PrimeDirichletTM2.ArithSubroutines.Transcendentals.SeriesCore (4.6s)
+[2026-12-10 12:03:28] ✔ [14363/14489] Built PrimeDirichletTM2.PrimalityTesting.AKSMachine (54s)
+[2026-12-10 12:03:29] ✔ [14364/14489] Built PrimeDirichletTM2.ArithSubroutines.CRTPrimesAndRecon (7.2s)
+[2026-12-10 12:03:33] ✔ [14365/14489] Built PrimeDirichletTM2.PrimalityTesting.SchoolbookAKS (4.1s)
+[2026-12-10 12:03:33] ✔ [14366/14489] Built PrimeDirichletTM2.PrimalityTesting (947ms)
+[2026-12-10 12:03:34] ✔ [14367/14489] Built PrimeDirichletTM2.ArithSubroutines.Transcendentals.RatGeomMachine (11s)
+[2026-12-10 12:03:36] ✔ [14368/14489] Built PrimeDirichletTM2.GRHSearch.MillerBachMachine (16s)
+[2026-12-10 12:03:36] ✔ [14369/14489] Built PrimeDirichletTM2.BTNEngine.GateEvalPrimitives (3.8s)
+[2026-12-10 12:03:40] ✔ [14370/14489] Built PrimeDirichletTM2.BTNEngine.GateEvalTM2 (3.8s)
+[2026-12-10 12:03:41] ✔ [14371/14489] Built PrimeDirichletTM2.SubexpLeastPrime.GadgetBuildersCoreTM2 (4.1s)
+[2026-12-10 12:03:41] ℹ [14372/14489] Built PrimeDirichletTM2.ArithSubroutines.Transcendentals.PiAndLogSpec (6.9s)
+[2026-12-10 12:03:41] info: PrimeDirichletTM2/ArithSubroutines/Transcendentals/PiAndLogSpec.lean:270:67: Try this:
+[2026-12-10 12:03:41]   [apply] ring_nf
+[2026-12-10 12:03:41]   
+[2026-12-10 12:03:41]   The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+[2026-12-10 12:03:41]     
+[2026-12-10 12:03:41]   Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+[2026-12-10 12:03:41] ✔ [14373/14489] Built PrimeDirichletTM2.BTNEngine.FFTPrimeMachine (4.8s)
+[2026-12-10 12:03:42] ✔ [14374/14489] Built PrimeDirichletTM2.GRHSearch.ScanLoopCore (5.7s)
+[2026-12-10 12:03:43] ✔ [14375/14489] Built PrimeDirichletTM2.SubexpLeastPrime.CountedIterTM2 (2.3s)
+[2026-12-10 12:03:43] ✔ [14376/14489] Built PrimeDirichletTM2.BTNEngine.CRTMatrixCircuitTM2 (7.0s)
+[2026-12-10 12:03:44] ✔ [14377/14489] Built PrimeDirichletTM2.SubexpLeastPrime.GadgetBuildersFftGood (3.2s)
+[2026-12-10 12:03:46] ✔ [14378/14489] Built PrimeDirichletTM2.BTNEngine.CircuitEvalTM2 (5.8s)
+[2026-12-10 12:03:47] ✔ [14379/14489] Built PrimeDirichletTM2.SubexpLeastPrime.GadgetBuildersBasicTM2 (6.7s)
+[2026-12-10 12:03:50] ✔ [14380/14489] Built PrimeDirichletTM2.ArithSubroutines.Transcendentals.PiAndLogCore (9.2s)
+[2026-12-10 12:03:51] ✔ [14381/14489] Built PrimeDirichletTM2.SubexpLeastPrime.GadgetBuildersFftSpec (3.7s)
+[2026-12-10 12:03:55] ✔ [14382/14489] Built PrimeDirichletTM2.SubexpLeastPrime.GadgetBuildersFftPrimsTM2 (4.2s)
+[2026-12-10 12:03:56] ✔ [14383/14489] Built PrimeDirichletTM2.SubexpLeastPrime.GadgetBuildersModPowGood (5.4s)
+[2026-12-10 12:03:57] ✔ [14384/14489] Built PrimeDirichletTM2.GRHSearch.LeastPrimeScanMachine (15s)
+[2026-12-10 12:03:57] ✔ [14385/14489] Built PrimeDirichletTM2.BTNEngine.MatrixChainHelpers (10s)
+[2026-12-10 12:04:00] ✔ [14386/14489] Built PrimeDirichletTM2.AffineCounting.ExactPowGood (3.2s)
+[2026-12-10 12:04:00] ✔ [14387/14489] Built PrimeDirichletTM2.GRHSearch (3.2s)
+[2026-12-10 12:04:01] ✔ [14388/14489] Built PrimeDirichletTM2.SubexpLeastPrime.GadgetBuildersFftLoopsTM2 (6.1s)
+[2026-12-10 12:04:03] ✔ [14389/14489] Built PrimeDirichletTM2.BTNEngine.MatrixChainResidueLoop (6.1s)
+[2026-12-10 12:04:04] ✔ [14390/14489] Built PrimeDirichletTM2.ArithSubroutines.Transcendentals.PiAndLog (13s)
+[2026-12-10 12:04:06] ✔ [14391/14489] Built PrimeDirichletTM2.SubexpLeastPrime.GadgetBuildersFftLoops2TM2 (4.9s)
+[2026-12-10 12:04:10] ✔ [14392/14489] Built PrimeDirichletTM2.BTNEngine.MatrixChainDriver (7.4s)
+[2026-12-10 12:04:11] ✔ [14393/14489] Built PrimeDirichletTM2.AffineCounting.SubexpBoundsTM2 (7.4s)
+[2026-12-10 12:04:13] ✔ [14394/14489] Built PrimeDirichletTM2.AffineCounting.SmallRootCoreTM2 (2.2s)
+[2026-12-10 12:04:14] ✔ [14395/14489] Built PrimeDirichletTM2.ArithSubroutines.Transcendentals.ExpSinCosSpec (9.8s)
+[2026-12-10 12:04:14] ✔ [14396/14489] Built PrimeDirichletTM2.SubexpLeastPrime.GadgetBuildersFftTM2 (7.6s)
+[2026-12-10 12:04:17] ✔ [14397/14489] Built PrimeDirichletTM2.AffineCounting.CoupledEvalCoreTM2 (6.7s)
+[2026-12-10 12:04:18] ✔ [14398/14489] Built PrimeDirichletTM2.SubexpLeastPrime.GadgetBuildersModPowTM2 (3.8s)
+[2026-12-10 12:04:18] ✔ [14399/14489] Built PrimeDirichletTM2.ArithSubroutines.Transcendentals.ComplexLogSpec (4.8s)
+[2026-12-10 12:04:20] ✔ [14400/14489] Built PrimeDirichletTM2.ArithSubroutines.Transcendentals.TaylorStep (6.4s)
+[2026-12-10 12:04:22] ✔ [14401/14489] Built PrimeDirichletTM2.AffineCounting.Cor4PiAPTM2 (5.1s)
+[2026-12-10 12:04:24] ✔ [14402/14489] Built PrimeDirichletTM2.SubexpLeastPrime.SubexpHelpers (6.2s)
+[2026-12-10 12:04:27] ✔ [14403/14489] Built PrimeDirichletTM2.AffineCounting.MobInvStepTM2 (9.0s)
+[2026-12-10 12:04:27] ✔ [14404/14489] Built PrimeDirichletTM2.AffineCounting.Cor5FixedCountTM2 (5.1s)
+[2026-12-10 12:04:29] ✔ [14405/14489] Built PrimeDirichletTM2.ArithSubroutines.Transcendentals.ExpTaylorLoop (8.8s)
+[2026-12-10 12:04:31] ✔ [14406/14489] Built PrimeDirichletTM2.SubexpLeastPrime.SigmaBoxSpec (7.3s)
+[2026-12-10 12:04:33] ✔ [14407/14489] Built PrimeDirichletTM2.AffineCounting.FFTTableTM2 (9.1s)
+[2026-12-10 12:04:35] ✔ [14408/14489] Built PrimeDirichletTM2.AffineCounting.Cor5BinSearchLoopTM2 (7.7s)
+[2026-12-10 12:04:36] ✔ [14409/14489] Built PrimeDirichletTM2.MultSummatory.SharedBezoutStage (5.1s)
+[2026-12-10 12:04:38] ✔ [14410/14489] Built PrimeDirichletTM2.ArithSubroutines.Transcendentals.ExpParams (8.0s)
+[2026-12-10 12:04:38] ✔ [14411/14489] Built PrimeDirichletTM2.AffineCounting.MobiusInversionTM2 (11s)
+[2026-12-10 12:04:41] ✔ [14412/14489] Built PrimeDirichletTM2.MultSummatory.DivisorTotientCircuits (4.3s)
+[2026-12-10 12:04:41] ✔ [14413/14489] Built PrimeDirichletTM2.AffineCounting.GoldbachMobiusStepTM2 (13s)
+[2026-12-10 12:04:42] ✔ [14414/14489] Built PrimeDirichletTM2.SubexpLeastPrime.SigmaBoxBijection (10s)
+[2026-12-10 12:04:43] ✔ [14415/14489] Built PrimeDirichletTM2.ArithSubroutines.Transcendentals.ExpMachine (4.0s)
+[2026-12-10 12:04:44] ✔ [14416/14489] Built PrimeDirichletTM2.AffineCounting.ExactPowBuilderTM2 (10s)
+[2026-12-10 12:04:44] ✔ [14417/14489] Built PrimeDirichletTM2.AffineCounting.Corollaries45TM2 (8.9s)
+[2026-12-10 12:04:45] ✔ [14418/14489] Built PrimeDirichletTM2.SubexpLeastPrime.Alg3CoreTM2 (20s)
+[2026-12-10 12:04:46] ✔ [14419/14489] Built PrimeDirichletTM2.AffineCounting.SmallRootGoldbachTM2 (5.5s)
+[2026-12-10 12:04:47] ✔ [14420/14489] Built PrimeDirichletTM2.MultSummatory.SquarefreeBoxSpec (10s)
+[2026-12-10 12:04:48] ✔ [14421/14489] Built PrimeDirichletTM2.MultSummatory.DivisorTotientTM2 (7.7s)
+[2026-12-10 12:04:52] ✔ [14422/14489] Built PrimeDirichletTM2.ArithSubroutines.Transcendentals.SinCosAcc (9.5s)
+[2026-12-10 12:04:52] ✔ [14423/14489] Built PrimeDirichletTM2.AffineCounting.GoldbachMobiusTM2 (11s)
+[2026-12-10 12:04:53] ✔ [14424/14489] Built PrimeDirichletTM2.AffineCounting.SmallRootPeelTM2 (6.7s)
+[2026-12-10 12:04:54] ✔ [14425/14489] Built PrimeDirichletTM2.AffineCounting.CoupledStages (10s)
+[2026-12-10 12:04:56] ✔ [14426/14489] Built PrimeDirichletTM2.AffineCounting.GoldbachSearchLoopTM2 (3.8s)
+[2026-12-10 12:04:59] ✔ [14427/14489] Built PrimeDirichletTM2.ArithSubroutines.Transcendentals.SinCosTaylorLoop (6.3s)
+[2026-12-10 12:05:03] ✔ [14428/14489] Built PrimeDirichletTM2.SubexpLeastPrime.Alg3InnerLoopsTM2 (18s)
+[2026-12-10 12:05:04] ✔ [14429/14489] Built PrimeDirichletTM2.AffineCounting.CoupledBoxSpec (9.5s)
+[2026-12-10 12:05:04] ✔ [14430/14489] Built PrimeDirichletTM2.AffineCounting.GoldbachSearchTM2 (7.7s)
+[2026-12-10 12:05:07] ✔ [14431/14489] Built PrimeDirichletTM2.ArithSubroutines.Transcendentals.SinCosDoubleLoop (8.0s)
+[2026-12-10 12:05:09] ✔ [14432/14489] Built PrimeDirichletTM2.AffineCounting.CoupledBoxBijection (5.2s)
+[2026-12-10 12:05:09] ✔ [14433/14489] Built PrimeDirichletTM2.SubexpLeastPrime.S1CircuitTM2 (45s)
+[2026-12-10 12:05:10] ✔ [14434/14489] Built PrimeDirichletTM2.SubexpLeastPrime.Alg3OuterStepTM2 (7.1s)
+[2026-12-10 12:05:11] ✔ [14435/14489] Built PrimeDirichletTM2.AffineCounting.GoldbachBoxSpec (7.3s)
+[2026-12-10 12:05:13] ✔ [14436/14489] Built PrimeDirichletTM2.ArithSubroutines.Transcendentals.SinCosParams (6.2s)
+[2026-12-10 12:05:14] ✔ [14437/14489] Built PrimeDirichletTM2.AffineCounting.GoldbachBoxBijection (3.1s)
+[2026-12-10 12:05:17] ✔ [14438/14489] Built PrimeDirichletTM2.ArithSubroutines.Transcendentals.ExpSinCos (4.7s)
+[2026-12-10 12:05:20] ✔ [14439/14489] Built PrimeDirichletTM2.SubexpLeastPrime.Alg3SearchMachine (9.7s)
+[2026-12-10 12:05:24] ✔ [14440/14489] Built PrimeDirichletTM2.ArithSubroutines.Transcendentals.ComplexLogStep (6.8s)
+[2026-12-10 12:05:26] ✔ [14441/14489] Built PrimeDirichletTM2.SubexpLeastPrime.SigmaBoxCircuitTM2 (44s)
+[2026-12-10 12:05:28] ✔ [14442/14489] Built PrimeDirichletTM2.ArithSubroutines.Transcendentals.ComplexLogStep2 (4.1s)
+[2026-12-10 12:05:29] ✔ [14443/14489] Built PrimeDirichletTM2.AffineCounting.CoupledStageBuildersTM2 (3.4s)
+[2026-12-10 12:05:33] ✔ [14444/14489] Built PrimeDirichletTM2.MultSummatory.MertensBoxCircuitTM2 (7.3s)
+[2026-12-10 12:05:34] ✔ [14445/14489] Built PrimeDirichletTM2.ArithSubroutines.Transcendentals.ComplexLogLoop (5.4s)
+[2026-12-10 12:05:34] ✔ [14446/14489] Built PrimeDirichletTM2.MultSummatory.SquarefreeBoxCircuitTM2 (8.5s)
+[2026-12-10 12:05:38] ✔ [14447/14489] Built PrimeDirichletTM2.ArithSubroutines.Transcendentals.ComplexLogIn (4.3s)
+[2026-12-10 12:05:40] ✔ [14448/14489] Built PrimeDirichletTM2.ArithSubroutines.Transcendentals.ComplexLog (2.6s)
+[2026-12-10 12:05:41] ✔ [14449/14489] Built PrimeDirichletTM2.ArithSubroutines (949ms)
+[2026-12-10 12:05:47] ✔ [14450/14489] Built PrimeDirichletTM2.BTNEngine.QuadWeightsCore (6.4s)
+[2026-12-10 12:05:52] ✔ [14451/14489] Built PrimeDirichletTM2.BTNEngine.QuadComplexCore (5.2s)
+[2026-12-10 12:05:54] ✔ [14452/14489] Built PrimeDirichletTM2.AffineCounting.CoupledBoxCircuitTM2 (6.8s)
+[2026-12-10 12:05:58] ✔ [14453/14489] Built PrimeDirichletTM2.BTNEngine.QuadNodesCore (5.7s)
+[2026-12-10 12:06:00] ✔ [14454/14489] Built PrimeDirichletTM2.AffineCounting.GoldbachBoxCircuitTM2 (12s)
+[2026-12-10 12:06:02] ✔ [14455/14489] Built PrimeDirichletTM2.BTNEngine.QuadBitLoopCore (3.7s)
+[2026-12-10 12:06:08] ✔ [14456/14489] Built PrimeDirichletTM2.BTNEngine.QuadPhaseEvalTM2 (6.8s)
+[2026-12-10 12:06:12] ✔ [14457/14489] Built PrimeDirichletTM2.MultSummatory.PhaseSumMath (3.8s)
+[2026-12-10 12:06:16] ✔ [14458/14489] Built PrimeDirichletTM2.BTNEngine.QuadLogEvalTM2 (7.4s)
+[2026-12-10 12:06:18] ✔ [14459/14489] Built PrimeDirichletTM2.BTNEngine.QuadratureMachine (2.7s)
+[2026-12-10 12:06:20] ✔ [14460/14489] Built PrimeDirichletTM2.BTNEngine (1.2s)
+[2026-12-10 12:06:22] ✔ [14461/14489] Built PrimeDirichletTM2.MultSummatory.PhaseSumStepTM2 (3.6s)
+[2026-12-10 12:06:25] ✔ [14462/14489] Built PrimeDirichletTM2.AffineCounting.CoupledEvalMath (6.2s)
+[2026-12-10 12:06:26] ✔ [14463/14489] Built PrimeDirichletTM2.AffineCounting.GoldbachEvalCore (7.2s)
+[2026-12-10 12:06:29] ✔ [14464/14489] Built PrimeDirichletTM2.SubexpLeastPrime.SigmaBoxBridge (10s)
+[2026-12-10 12:06:29] ✔ [14465/14489] Built PrimeDirichletTM2.MultSummatory.PhaseSumLoopTM2 (7.3s)
+[2026-12-10 12:06:31] ✔ [14466/14489] Built PrimeDirichletTM2.AffineCounting.GoldbachEvalError (5.9s)
+[2026-12-10 12:06:33] ✔ [14467/14489] Built PrimeDirichletTM2.AffineCounting.CoupledEvalDecomp (4.4s)
+[2026-12-10 12:06:35] ✔ [14468/14489] Built PrimeDirichletTM2.MultSummatory.PhaseSumEvalTM2 (5.9s)
+[2026-12-10 12:06:39] ✔ [14469/14489] Built PrimeDirichletTM2.MultSummatory.MertensEvalTM2 (3.7s)
+[2026-12-10 12:06:40] ✔ [14470/14489] Built PrimeDirichletTM2.MultSummatory.SquarefreeEvalTM2 (4.7s)
+[2026-12-10 12:06:41] ✔ [14471/14489] Built PrimeDirichletTM2.MultSummatory.Remark1Main (1.3s)
+[2026-12-10 12:06:41] ✔ [14472/14489] Built PrimeDirichletTM2.AffineCounting.CoupledEvalError (8.2s)
+[2026-12-10 12:06:42] ✔ [14473/14489] Built PrimeDirichletTM2.SubexpLeastPrime.RatEncodeTM2 (12s)
+[2026-12-10 12:06:42] ✔ [14474/14489] Built PrimeDirichletTM2.AffineCounting.GoldbachTermEvalTM2 (10s)
+[2026-12-10 12:06:42] ✔ [14475/14489] Built PrimeDirichletTM2.MultSummatory (1.0s)
+[2026-12-10 12:06:46] ✔ [14476/14489] Built PrimeDirichletTM2.AffineCounting.CoupledTermEvalTM2 (4.8s)
+[2026-12-10 12:06:47] ✔ [14477/14489] Built PrimeDirichletTM2.SubexpLeastPrime.PiJTermEvalTM2 (17s)
+[2026-12-10 12:06:57] ✔ [14478/14489] Built PrimeDirichletTM2.SubexpLeastPrime.PiJSigmaEvalTM2 (10s)
+[2026-12-10 12:07:03] ✔ [14479/14489] Built PrimeDirichletTM2.AffineCounting.GoldbachSubsetLoopTM2 (6.1s)
+[2026-12-10 12:07:03] ✔ [14480/14489] Built PrimeDirichletTM2.AffineCounting.CoupledSubsetLoopTM2 (6.2s)
+[2026-12-10 12:07:11] ✔ [14481/14489] Built PrimeDirichletTM2.AffineCounting.CoupledEvalMachine (7.4s)
+[2026-12-10 12:07:11] ✔ [14482/14489] Built PrimeDirichletTM2.AffineCounting.GoldbachEvalMachine (7.0s)
+[2026-12-10 12:07:12] ✔ [14483/14489] Built PrimeDirichletTM2.AffineCounting (1.0s)
+[2026-12-10 12:07:18] ✔ [14484/14489] Built PrimeDirichletTM2.SubexpLeastPrime.PiJEvalMachine (20s)
+[2026-12-10 12:07:19] ✔ [14485/14489] Built PrimeDirichletTM2.SubexpLeastPrime (1.0s)
+[2026-12-10 12:07:26] ✔ [14486/14489] Built PrimeDirichletTM2.MainTheorems (8.0s)
+[2026-12-10 12:07:29] ℹ [14487/14489] Built PrimeDirichletTM2.AxiomAudit (3.4s)
+[2026-12-10 12:07:29] info: PrimeDirichletTM2/AxiomAudit.lean:22:0: main_theorem1_linearSpace : ∀ (κ : ℝ), Model.Theorem1_LinearSpace κ
+[2026-12-10 12:07:29] info: PrimeDirichletTM2/AxiomAudit.lean:23:0: main_theorem1_ofSubNLogNMul : Model.Theorem1_OfSubNLogNMul
+[2026-12-10 12:07:29] info: PrimeDirichletTM2/AxiomAudit.lean:24:0: main_theorem1_linearSpace_of_nearSquareRoot : NearSquareRoot.UniformWorstCaseSpec →
+[2026-12-10 12:07:29]   ∀ (κ : ℝ),
+[2026-12-10 12:07:29]     0 ≤ κ →
+[2026-12-10 12:07:29]       κ < 1 / 2 →
+[2026-12-10 12:07:29]         Model.RiemannZetaZerosOnLine →
+[2026-12-10 12:07:29]           Model.DirichletLZerosOnLine →
+[2026-12-10 12:07:29]             Model.GRHAnalyticBridge →
+[2026-12-10 12:07:29]               ∃ M,
+[2026-12-10 12:07:29]                 Model.TM2IODiscipline M.tm ∧
+[2026-12-10 12:07:29]                   ∃ C_t C_s,
+[2026-12-10 12:07:29]                     0 < C_t ∧
+[2026-12-10 12:07:29]                       0 < C_s ∧
+[2026-12-10 12:07:29]                         ∀ (x : Model.APInput),
+[2026-12-10 12:07:29]                           ↑(M.time (Model.encodeAPInput x).length) ≤ C_t * ↑x.N * ↑x.M ^ 6 / Real.log ↑x.M ^ κ ∧
+[2026-12-10 12:07:29]                             ↑(M.space (Model.encodeAPInput x).length) ≤ C_s * ↑x.M
+[2026-12-10 12:07:29] info: PrimeDirichletTM2/AxiomAudit.lean:35:0: main_theorem1_platypii_unconditional : Model.RiemannZetaZerosOnLine →
+[2026-12-10 12:07:29]   Model.DirichletLZerosOnLine →
+[2026-12-10 12:07:29]     Model.GRHAnalyticBridge →
+[2026-12-10 12:07:29]       ∃ κ,
+[2026-12-10 12:07:29]         0 < κ ∧
+[2026-12-10 12:07:29]           ∃ M,
+[2026-12-10 12:07:29]             Model.TM2IODiscipline M.tm ∧
+[2026-12-10 12:07:29]               ∃ C_t C_s,
+[2026-12-10 12:07:29]                 0 < C_t ∧
+[2026-12-10 12:07:29]                   0 < C_s ∧
+[2026-12-10 12:07:29]                     ∀ (x : Model.APInput),
+[2026-12-10 12:07:29]                       ↑(M.time (Model.encodeAPInput x).length) ≤ C_t * ↑x.N * ↑x.M ^ 6 / Real.log ↑x.M ^ κ ∧
+[2026-12-10 12:07:29]                         ↑(M.space (Model.encodeAPInput x).length) ≤ C_s * ↑x.M * Real.log ↑x.M ^ (1 - κ)
+[2026-12-10 12:07:29] info: PrimeDirichletTM2/AxiomAudit.lean:46:0: main_theorem2_btnLeastPrime : Model.Theorem2_BTNLeastPrime
+[2026-12-10 12:07:29] info: PrimeDirichletTM2/AxiomAudit.lean:47:0: main_theorem3_affineCounting : ∀ (r : ℕ) (hr : 1 ≤ r), Model.Theorem3_AffineCounting r hr
+[2026-12-10 12:07:29] info: PrimeDirichletTM2/AxiomAudit.lean:48:0: main_corollary4_piAP : Model.Corollary4_PiAP
+[2026-12-10 12:07:29] info: PrimeDirichletTM2/AxiomAudit.lean:49:0: main_corollary5_twinTuples : ∀ (r : ℕ) (hr : 1 ≤ r) (a : Fin r → ℕ) (ha : ∀ (i : Fin r), 0 < a i) (b : Fin r → ℤ),
+[2026-12-10 12:07:29]   Model.Corollary5_TwinTuples r hr a ha b
+[2026-12-10 12:07:29] info: PrimeDirichletTM2/AxiomAudit.lean:52:0: main_corollary6_goldbach : Model.Corollary6_Goldbach
+[2026-12-10 12:07:29] info: PrimeDirichletTM2/AxiomAudit.lean:53:0: main_remark1_multSummatory : Model.Remark1_MultSummatory
+[2026-12-10 12:07:29] info: PrimeDirichletTM2/AxiomAudit.lean:54:0: btnOracleTM2_of_uniformPaperBTNOracle2 : UniformPaperBTNOracle2 → Model.BTNOracleTM2
+[2026-12-10 12:07:29] info: PrimeDirichletTM2/AxiomAudit.lean:55:0: main_theorem2_of_uniformPaperOracle : WithUniformPaperOracle main_theorem2_btnLeastPrime
+[2026-12-10 12:07:29] info: PrimeDirichletTM2/AxiomAudit.lean:56:0: main_theorem3_of_uniformPaperOracle : ∀ (r : ℕ) (hr : 1 ≤ r), WithUniformPaperOracle ⋯
+[2026-12-10 12:07:29] info: PrimeDirichletTM2/AxiomAudit.lean:58:0: main_corollary4_of_uniformPaperOracle : WithUniformPaperOracle main_corollary4_piAP
+[2026-12-10 12:07:29] info: PrimeDirichletTM2/AxiomAudit.lean:59:0: main_corollary5_of_uniformPaperOracle : ∀ (r : ℕ) (hr : 1 ≤ r) (a : Fin r → ℕ) (ha : ∀ (i : Fin r), 0 < a i)
+[2026-12-10 12:07:29]   (b : Fin r → ℤ), WithUniformPaperOracle ⋯
+[2026-12-10 12:07:29] info: PrimeDirichletTM2/AxiomAudit.lean:62:0: main_corollary6_of_uniformPaperOracle : WithUniformPaperOracle main_corollary6_goldbach
+[2026-12-10 12:07:29] info: PrimeDirichletTM2/AxiomAudit.lean:63:0: main_remark1_of_uniformPaperOracle : WithUniformPaperOracle main_remark1_multSummatory
+[2026-12-10 12:07:29] info: PrimeDirichletTM2/AxiomAudit.lean:64:0: main_all_btn_results_of_uniformPaperOracle : WithUniformPaperOracle main_theorem2_btnLeastPrime ∧
+[2026-12-10 12:07:29]   (∀ (r : ℕ) (hr : 1 ≤ r), WithUniformPaperOracle ⋯) ∧
+[2026-12-10 12:07:29]     WithUniformPaperOracle main_corollary4_piAP ∧
+[2026-12-10 12:07:29]       (∀ (r : ℕ) (hr : 1 ≤ r) (a : Fin r → ℕ) (ha : ∀ (i : Fin r), 0 < a i) (b : Fin r → ℤ), WithUniformPaperOracle ⋯) ∧
+[2026-12-10 12:07:29]         WithUniformPaperOracle main_corollary6_goldbach ∧ WithUniformPaperOracle main_remark1_multSummatory
+[2026-12-10 12:07:29] info: PrimeDirichletTM2/AxiomAudit.lean:75:0: AxiomAudit PASSED: all 18 exported theorems depend strictly on [propext, Classical.choice, Quot.sound]
+[2026-12-10 12:07:29] info: PrimeDirichletTM2/AxiomAudit.lean:106:0: 'PrimeDirichletTM2.MainTheorems.main_theorem1_linearSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+[2026-12-10 12:07:29] info: PrimeDirichletTM2/AxiomAudit.lean:107:0: 'PrimeDirichletTM2.MainTheorems.main_theorem1_ofSubNLogNMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+[2026-12-10 12:07:29] info: PrimeDirichletTM2/AxiomAudit.lean:108:0: 'PrimeDirichletTM2.MainTheorems.main_theorem1_linearSpace_of_nearSquareRoot' depends on axioms: [propext,
+[2026-12-10 12:07:29]  Classical.choice,
+[2026-12-10 12:07:29]  Quot.sound]
+[2026-12-10 12:07:29] info: PrimeDirichletTM2/AxiomAudit.lean:109:0: 'PrimeDirichletTM2.MainTheorems.main_theorem1_platypii_unconditional' depends on axioms: [propext,
+[2026-12-10 12:07:29]  Classical.choice,
+[2026-12-10 12:07:29]  Quot.sound]
+[2026-12-10 12:07:29] info: PrimeDirichletTM2/AxiomAudit.lean:110:0: 'PrimeDirichletTM2.MainTheorems.main_theorem2_btnLeastPrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+[2026-12-10 12:07:29] info: PrimeDirichletTM2/AxiomAudit.lean:111:0: 'PrimeDirichletTM2.MainTheorems.main_theorem3_affineCounting' depends on axioms: [propext, Classical.choice, Quot.sound]
+[2026-12-10 12:07:29] info: PrimeDirichletTM2/AxiomAudit.lean:112:0: 'PrimeDirichletTM2.MainTheorems.main_corollary4_piAP' depends on axioms: [propext, Classical.choice, Quot.sound]
+[2026-12-10 12:07:29] info: PrimeDirichletTM2/AxiomAudit.lean:113:0: 'PrimeDirichletTM2.MainTheorems.main_corollary5_twinTuples' depends on axioms: [propext, Classical.choice, Quot.sound]
+[2026-12-10 12:07:29] info: PrimeDirichletTM2/AxiomAudit.lean:114:0: 'PrimeDirichletTM2.MainTheorems.main_corollary6_goldbach' depends on axioms: [propext, Classical.choice, Quot.sound]
+[2026-12-10 12:07:29] info: PrimeDirichletTM2/AxiomAudit.lean:115:0: 'PrimeDirichletTM2.MainTheorems.main_remark1_multSummatory' depends on axioms: [propext, Classical.choice, Quot.sound]
+[2026-12-10 12:07:29] info: PrimeDirichletTM2/AxiomAudit.lean:116:0: 'PrimeDirichletTM2.MainTheorems.btnOracleTM2_of_uniformPaperBTNOracle2' depends on axioms: [propext,
+[2026-12-10 12:07:29]  Classical.choice,
+[2026-12-10 12:07:29]  Quot.sound]
+[2026-12-10 12:07:29] info: PrimeDirichletTM2/AxiomAudit.lean:117:0: 'PrimeDirichletTM2.MainTheorems.main_theorem2_of_uniformPaperOracle' depends on axioms: [propext,
+[2026-12-10 12:07:29]  Classical.choice,
+[2026-12-10 12:07:29]  Quot.sound]
+[2026-12-10 12:07:29] info: PrimeDirichletTM2/AxiomAudit.lean:118:0: 'PrimeDirichletTM2.MainTheorems.main_theorem3_of_uniformPaperOracle' depends on axioms: [propext,
+[2026-12-10 12:07:29]  Classical.choice,
+[2026-12-10 12:07:29]  Quot.sound]
+[2026-12-10 12:07:29] info: PrimeDirichletTM2/AxiomAudit.lean:119:0: 'PrimeDirichletTM2.MainTheorems.main_corollary4_of_uniformPaperOracle' depends on axioms: [propext,
+[2026-12-10 12:07:29]  Classical.choice,
+[2026-12-10 12:07:29]  Quot.sound]
+[2026-12-10 12:07:29] info: PrimeDirichletTM2/AxiomAudit.lean:120:0: 'PrimeDirichletTM2.MainTheorems.main_corollary5_of_uniformPaperOracle' depends on axioms: [propext,
+[2026-12-10 12:07:29]  Classical.choice,
+[2026-12-10 12:07:29]  Quot.sound]
+[2026-12-10 12:07:29] info: PrimeDirichletTM2/AxiomAudit.lean:121:0: 'PrimeDirichletTM2.MainTheorems.main_corollary6_of_uniformPaperOracle' depends on axioms: [propext,
+[2026-12-10 12:07:29]  Classical.choice,
+[2026-12-10 12:07:29]  Quot.sound]
+[2026-12-10 12:07:29] info: PrimeDirichletTM2/AxiomAudit.lean:122:0: 'PrimeDirichletTM2.MainTheorems.main_remark1_of_uniformPaperOracle' depends on axioms: [propext,
+[2026-12-10 12:07:29]  Classical.choice,
+[2026-12-10 12:07:29]  Quot.sound]
+[2026-12-10 12:07:29] info: PrimeDirichletTM2/AxiomAudit.lean:123:0: 'PrimeDirichletTM2.MainTheorems.main_all_btn_results_of_uniformPaperOracle' depends on axioms: [propext,
+[2026-12-10 12:07:29]  Classical.choice,
+[2026-12-10 12:07:29]  Quot.sound]
+[2026-12-10 12:07:33] ✔ [14488/14489] Built PrimeDirichletTM2 (3.2s)
+[2026-12-10 12:07:33] Build completed successfully (14489 jobs).
+[2026-12-10 12:07:33] === Source SHA-256 checksums ===
+[2026-12-10 12:07:33] b36439f4c55c4e5d2a7683d45f36bc5b4346869465e1bbe807ade0188cf70aff  ./PrimeDirichletTM2.lean
+[2026-12-10 12:07:33] bf16e978396a53ab58e39735adb9efbe928b96329e9370902876dbf6e743481f  ./PrimeDirichletTM2/AffineCounting.lean
+[2026-12-10 12:07:33] 97f836425d3db678594eb8480e94ad24ddcad04631dc5b714b4b64d17f49779c  ./PrimeDirichletTM2/AffineCounting/Cor4PiAPTM2.lean
+[2026-12-10 12:07:33] 154275f82c75c1f19cb59a6cd84b2ff118f2065a65edcb16dbce869b70bf977c  ./PrimeDirichletTM2/AffineCounting/Cor5BinSearchLoopTM2.lean
+[2026-12-10 12:07:33] 6c600c952df3b383fa3d18fbb7e1ace015be02d634792ae98b838402e749d5b8  ./PrimeDirichletTM2/AffineCounting/Cor5FixedCountTM2.lean
+[2026-12-10 12:07:33] 64d1dfd0dc721f7916be50aba93db5d0c22cb64411af0012afcff1a89e053c8d  ./PrimeDirichletTM2/AffineCounting/Corollaries45TM2.lean
+[2026-12-10 12:07:33] 7e635f342e5ca0cc06e42cb7517c2c212930ed99f5481d03172db23626de6073  ./PrimeDirichletTM2/AffineCounting/CoupledBoxBijection.lean
+[2026-12-10 12:07:33] 56d322fc10faae40fb0988f38ef94010c4f2c9970ac6b545c792e6e764a1dead  ./PrimeDirichletTM2/AffineCounting/CoupledBoxCircuitTM2.lean
+[2026-12-10 12:07:33] aac339a422291e5036136d97d82320567240fbaa583e04d61fa65b1a62a68c00  ./PrimeDirichletTM2/AffineCounting/CoupledBoxSpec.lean
+[2026-12-10 12:07:33] d130bb27f819ca0b2733fb9a03458eb931330c4290b6aa9e349bb7a134defa8b  ./PrimeDirichletTM2/AffineCounting/CoupledEvalCoreTM2.lean
+[2026-12-10 12:07:33] 4af412a8b626c5d2fce1cf2f84c84d1e5bce4cee26eb786754eb93558947d9d3  ./PrimeDirichletTM2/AffineCounting/CoupledEvalDecomp.lean
+[2026-12-10 12:07:33] 7ef50544b2c9931ce4a69904fec7e7f2e496ed5959650c13c38d627775d77ad3  ./PrimeDirichletTM2/AffineCounting/CoupledEvalError.lean
+[2026-12-10 12:07:33] e55ace9a7287a961e6c7575ea2f864e80f689022ddcaaf7d946cfe735ed65cc3  ./PrimeDirichletTM2/AffineCounting/CoupledEvalMachine.lean
+[2026-12-10 12:07:33] 1685c7b566efddc169f4a9a6b2be450a2c045dffcac4c99308fe7327579e0135  ./PrimeDirichletTM2/AffineCounting/CoupledEvalMath.lean
+[2026-12-10 12:07:33] 80852e43573d634c41cf8dbb23f640cf5817fbde01e767c9de8183d360449150  ./PrimeDirichletTM2/AffineCounting/CoupledStageBuildersTM2.lean
+[2026-12-10 12:07:33] 8010b3f2930338ea223b1589cce23736ae0208ca5bdaa23842aa711f759087de  ./PrimeDirichletTM2/AffineCounting/CoupledStages.lean
+[2026-12-10 12:07:33] ce4ce38cc144c330458850b856967b3d768b9a04e37ebda3135a5cb1bb976e91  ./PrimeDirichletTM2/AffineCounting/CoupledSubsetLoopTM2.lean
+[2026-12-10 12:07:33] 462f74a0db2a905835c69313bce529ca6de27571db8bf2bec8bca141528aaff6  ./PrimeDirichletTM2/AffineCounting/CoupledTermEvalTM2.lean
+[2026-12-10 12:07:33] d324d4452842e73cc0e1648134177fb81f8724d509a8b58877b12a0271c7a20c  ./PrimeDirichletTM2/AffineCounting/EncodingAdaptersTM2.lean
+[2026-12-10 12:07:33] 49031dd9944758122f3f02d7d81665900959ea5424ccde57724379bc837cc4ed  ./PrimeDirichletTM2/AffineCounting/ExactPowBuilderTM2.lean
+[2026-12-10 12:07:33] 9ec5d1ea28569e023b926c5188da06d9b4bddad76bf0d127436b36a875f989e3  ./PrimeDirichletTM2/AffineCounting/ExactPowGood.lean
+[2026-12-10 12:07:33] 20ed56cde946882ca12b160d4aa26cfcbf56557d8c1841e103cdc6a6b78e9b39  ./PrimeDirichletTM2/AffineCounting/FFTTableTM2.lean
+[2026-12-10 12:07:33] 7bd1b5ab7504328bf52822648642d91e9506fd3c894ddef07cc0f9b38f9239ec  ./PrimeDirichletTM2/AffineCounting/GoldbachBoxBijection.lean
+[2026-12-10 12:07:33] d433f8cecf1e2437654797ba25df86da89ac7e82b824b1c67adac063d0ccbc77  ./PrimeDirichletTM2/AffineCounting/GoldbachBoxCircuitTM2.lean
+[2026-12-10 12:07:33] e580a26215858120198a6d815998f4116b82fa479654b6a52fa66185100a5118  ./PrimeDirichletTM2/AffineCounting/GoldbachBoxSpec.lean
+[2026-12-10 12:07:33] 996dfe627a47368f8a97acc40f72d4e2635d67783ac28312f2ba43e7689338f1  ./PrimeDirichletTM2/AffineCounting/GoldbachEvalCore.lean
+[2026-12-10 12:07:33] 1910990cbed4b2e9c14b6aac82cbcec67a6759a5d8a5baf6f7ff8675cbd2a4ec  ./PrimeDirichletTM2/AffineCounting/GoldbachEvalError.lean
+[2026-12-10 12:07:33] 47d9bb8b844c55d6cdcadafd27d5a018c9d3f03bf17b08a2b640844d5f50a1dc  ./PrimeDirichletTM2/AffineCounting/GoldbachEvalMachine.lean
+[2026-12-10 12:07:33] 3bd2c12e7669eeb7cf468ea0298ba62e6f4760579a82f95fd0d70497f20b2f56  ./PrimeDirichletTM2/AffineCounting/GoldbachMobiusStepTM2.lean
+[2026-12-10 12:07:33] cd6a7436b8726d8598dc40634f32ccd17db460a3ed36aa4c27f04fe6ce6f898b  ./PrimeDirichletTM2/AffineCounting/GoldbachMobiusTM2.lean
+[2026-12-10 12:07:33] 42a7e7a597e58a6d3eae094553d9a8211e73233aa2e0887f11e664934065fe48  ./PrimeDirichletTM2/AffineCounting/GoldbachSearchLoopTM2.lean
+[2026-12-10 12:07:33] 6f7c28aef3a221eb7456223207ab0b2ff6a07373330c88e80b2de2c6f63a08ef  ./PrimeDirichletTM2/AffineCounting/GoldbachSearchTM2.lean
+[2026-12-10 12:07:33] f36c9580f58462f5e987705a554217b1c80705c3a5c5bba236cac6a583d77017  ./PrimeDirichletTM2/AffineCounting/GoldbachSubsetLoopTM2.lean
+[2026-12-10 12:07:33] 65993fddc7ad649acf073a4f38c1487d25079074f91790f5a363c8d65701a8d1  ./PrimeDirichletTM2/AffineCounting/GoldbachTermEvalTM2.lean
+[2026-12-10 12:07:33] d7d1d9c553190520c0ffa4d7dceae1b395df0a47a94eeb2d351ac2717955d9fa  ./PrimeDirichletTM2/AffineCounting/MobInvStepTM2.lean
+[2026-12-10 12:07:33] 46ef73eba34390dab709e2ddded84c981c2b6c0becb35955dd1336e985375565  ./PrimeDirichletTM2/AffineCounting/MobiusInversionTM2.lean
+[2026-12-10 12:07:33] 214faaced8a117a17b153438405b8090b54bdf7a1bdc97a30fd4d326a52c4757  ./PrimeDirichletTM2/AffineCounting/SmallRootCoreTM2.lean
+[2026-12-10 12:07:33] f09c2fdcaa5f11624fb84705623784c6f4e27ce7f6c9dd8f1efc9e7847759a2f  ./PrimeDirichletTM2/AffineCounting/SmallRootGoldbachTM2.lean
+[2026-12-10 12:07:33] 2ddd470f0ed545ed7b32e961152faf3ec05313eb8d82b35659864cd0ce8b47aa  ./PrimeDirichletTM2/AffineCounting/SmallRootPeelTM2.lean
+[2026-12-10 12:07:33] c9338486b8df0590a813788be41d2c92921dc3df5ae2e56ab960650bd64c115f  ./PrimeDirichletTM2/AffineCounting/SubexpBoundsTM2.lean
+[2026-12-10 12:07:33] 7f0ceecabb07bbc1a88e5a3eecac498c212fb129763a7e459c5548e04df80b91  ./PrimeDirichletTM2/ArithSubroutines.lean
+[2026-12-10 12:07:33] f95b2cbddf25b54b1e1e05bba6a4f14966ebed8f4ea05c6c4267b08e4862fad7  ./PrimeDirichletTM2/ArithSubroutines/Alg2Horizon.lean
+[2026-12-10 12:07:33] 8c32603443ead875416bbe19ace230d3ecf097b6cfe2f4edda1db6021bb54962  ./PrimeDirichletTM2/ArithSubroutines/BarrettAndModExp.lean
+[2026-12-10 12:07:33] 558288b5bea4c13b5d15bec3c0de88a5edae253c6ddba2536e9fa0cc76756e6b  ./PrimeDirichletTM2/ArithSubroutines/CRTPrimesAndRecon.lean
+[2026-12-10 12:07:33] 7d53b27d0dc1a764b56fc47b7aa4a296c4b2c5bda92a646f8160aaa9af21f8a5  ./PrimeDirichletTM2/ArithSubroutines/CRTReconHelpers.lean
+[2026-12-10 12:07:33] 22463af9f6fc910e4f4d63b2ee1d12677dfbdcae26aeeee33f6abb6ca42d2e88  ./PrimeDirichletTM2/ArithSubroutines/CappedPowAndRoot.lean
+[2026-12-10 12:07:33] bc6196e00a104df1a58e02961bfae591c1f1dadcee43059fe11304d8e1770676  ./PrimeDirichletTM2/ArithSubroutines/CombinatorCosts.lean
+[2026-12-10 12:07:33] abda86bcb2e77fb2974ce7101423bc895e7b14deac707f5fa595a5e090447819  ./PrimeDirichletTM2/ArithSubroutines/FirstKPrimes.lean
+[2026-12-10 12:07:33] 284e25d563765ed315d651285507106701f1fcf714b184339814139272e9042d  ./PrimeDirichletTM2/ArithSubroutines/GcdAndModInv.lean
+[2026-12-10 12:07:33] 96ec5482d75581c948c97367c5d9466c0d6e1a708e2a5346b461a09cb0f01d84  ./PrimeDirichletTM2/ArithSubroutines/IntRootAndLcm.lean
+[2026-12-10 12:07:33] 34dca8a13ff929d88bab7359cf44a31d07092ebf18e319f783da9215907232e5  ./PrimeDirichletTM2/ArithSubroutines/LinearScanMark.lean
+[2026-12-10 12:07:33] 4a41597876ccc67b2bd52f89f88a65ad73e845cd1b91e355d15214582c5d28ae  ./PrimeDirichletTM2/ArithSubroutines/LinearScanSieve.lean
+[2026-12-10 12:07:33] a86a865bfed882755273ee10aab99adb0a1469b5f5b0bb1b5d68790826343459  ./PrimeDirichletTM2/ArithSubroutines/PrimeListHelpers.lean
+[2026-12-10 12:07:33] f28139294f64c64b6d1f7ddb0be710c63dd8f0862faf6954b127875c85947819  ./PrimeDirichletTM2/ArithSubroutines/SignedIntArith.lean
+[2026-12-10 12:07:33] 80c9445658af6898f84abd47a828491530dc723ae9cca79315820783f05db0e6  ./PrimeDirichletTM2/ArithSubroutines/Transcendentals/ComplexLog.lean
+[2026-12-10 12:07:33] f526f956ca8d22bdbdbdc838d9acb49682bef284f2e39d272305ae9d6f17bf0d  ./PrimeDirichletTM2/ArithSubroutines/Transcendentals/ComplexLogIn.lean
+[2026-12-10 12:07:33] 4dc12bc9e9200e0a09d46404c2a349aeb9b4e6b37830810d29476be2fa7a7d95  ./PrimeDirichletTM2/ArithSubroutines/Transcendentals/ComplexLogLoop.lean
+[2026-12-10 12:07:33] 5c64f13983e3a7a5f64504a83494a48d82f8fc3f5d6a83ca48bb79762fdc8b49  ./PrimeDirichletTM2/ArithSubroutines/Transcendentals/ComplexLogSpec.lean
+[2026-12-10 12:07:33] 8e5f4f204b5414f0a7375fc02f0fc66f3bc9997d694082cc96a0dd45be11e66d  ./PrimeDirichletTM2/ArithSubroutines/Transcendentals/ComplexLogStep.lean
+[2026-12-10 12:07:33] d321c91c849710906caf60b7f5f12f238814a338470dbfdaaa122367e192af8a  ./PrimeDirichletTM2/ArithSubroutines/Transcendentals/ComplexLogStep2.lean
+[2026-12-10 12:07:33] 7f0d4dfcb6be5b3db19b1a160eb932e626675889241da91f6fdb67c98eb34f94  ./PrimeDirichletTM2/ArithSubroutines/Transcendentals/ExpMachine.lean
+[2026-12-10 12:07:33] de42235cfe1c88939aa49005fa6bc5fc1d58ec58aad444b62cfb6d370fc2dad8  ./PrimeDirichletTM2/ArithSubroutines/Transcendentals/ExpParams.lean
+[2026-12-10 12:07:33] e4763f0805f559ca917d8057676efdee6dd020fa512b03c516f33c0ef904746f  ./PrimeDirichletTM2/ArithSubroutines/Transcendentals/ExpSinCos.lean
+[2026-12-10 12:07:33] 186ac2352b9fbeb069580414d0962d003cc87aaae6614fc2c3a090f718026462  ./PrimeDirichletTM2/ArithSubroutines/Transcendentals/ExpSinCosSpec.lean
+[2026-12-10 12:07:33] 05bb7830864405cc1cfbd18bece805e2500880cb347aa640ec254d449590b2d2  ./PrimeDirichletTM2/ArithSubroutines/Transcendentals/ExpTaylorLoop.lean
+[2026-12-10 12:07:33] 64da27fcc2573c3243add9cebc39027b3731cba472c6725ea62b3e65bd547cf2  ./PrimeDirichletTM2/ArithSubroutines/Transcendentals/PiAndLog.lean
+[2026-12-10 12:07:33] 53e32adc065b3ffde3b17b72f9d6a4dadd7b594bf3a107f69601426e61d0058a  ./PrimeDirichletTM2/ArithSubroutines/Transcendentals/PiAndLogCore.lean
+[2026-12-10 12:07:33] 5ad6f6e60da995a62ba7dcfa00b238739e3a42c56930e40edde77aa15764c3ce  ./PrimeDirichletTM2/ArithSubroutines/Transcendentals/PiAndLogSpec.lean
+[2026-12-10 12:07:33] 21557d68052286b24b610cd2a17dfbd892758f58ac138374e280383925b481ea  ./PrimeDirichletTM2/ArithSubroutines/Transcendentals/RatGeomMachine.lean
+[2026-12-10 12:07:33] c8a1a1287842e7375ca655509081ef86bab21f4447f8c006bb978a35401c60ad  ./PrimeDirichletTM2/ArithSubroutines/Transcendentals/SeriesCore.lean
+[2026-12-10 12:07:33] eb74e053fa6b392fe4266b3757479abf8ee36467d0e57a6b1db6e978e0140042  ./PrimeDirichletTM2/ArithSubroutines/Transcendentals/SinCosAcc.lean
+[2026-12-10 12:07:33] b57a13257d2083695f008685ccd552c8b9be578f768b8fc4193237abe4e1871e  ./PrimeDirichletTM2/ArithSubroutines/Transcendentals/SinCosDoubleLoop.lean
+[2026-12-10 12:07:33] 835c8de1a6d0e20dbe5f57b1bb39be7cdd4a6d5a4f30f93aa66f3759c1f43dbc  ./PrimeDirichletTM2/ArithSubroutines/Transcendentals/SinCosParams.lean
+[2026-12-10 12:07:33] 46e4b26b6059d94d0c697c7e0a99a753207e4bdd1ca204124e036ffd01a64f66  ./PrimeDirichletTM2/ArithSubroutines/Transcendentals/SinCosTaylorLoop.lean
+[2026-12-10 12:07:33] 5220e850b88e8a75c828d8cd4fb4c5ea47619b9875bb11c54c516a9894e09502  ./PrimeDirichletTM2/ArithSubroutines/Transcendentals/TaylorStep.lean
+[2026-12-10 12:07:33] 336869f479469f289daa032c6b21691a89c683244e68330cef31d008f9ede2d1  ./PrimeDirichletTM2/AxiomAudit.lean
+[2026-12-10 12:07:33] 3eb9eb9a9c93ff7f8cf9ba1197b6923a29e3a17aa7f6f0cf9455e41e4823df4e  ./PrimeDirichletTM2/BTNEngine.lean
+[2026-12-10 12:07:33] 612e417f4bca2e1b766d87926de718a0e9540f40ef815eda6b8b100e0ebcc2c8  ./PrimeDirichletTM2/BTNEngine/CRTMatrixCircuitTM2.lean
+[2026-12-10 12:07:33] 3a8ce59db350a30864f990b53a92ec047d3ff72b1fe1429e370a402125ea2058  ./PrimeDirichletTM2/BTNEngine/CircuitEncoding.lean
+[2026-12-10 12:07:33] 5a79a7935c8dcf48bcded3605186ff579208826adde785a196ffe79c5112a2e9  ./PrimeDirichletTM2/BTNEngine/CircuitEvalTM2.lean
+[2026-12-10 12:07:33] 5ded5468bd7c0ddfd2105ef9ccd7786a43d6c3efca965d178d972f9974ff1900  ./PrimeDirichletTM2/BTNEngine/CircuitNormalizeTM2.lean
+[2026-12-10 12:07:33] 66edc3732f4c3950956675908b2f694c243f1ff7674096c3d6150fbc5100a2bf  ./PrimeDirichletTM2/BTNEngine/FFTPrimeMachine.lean
+[2026-12-10 12:07:33] 5f96cd10a97d7053f798c57e3018e5c6eecc62e55b9f3873e97f75e7af167077  ./PrimeDirichletTM2/BTNEngine/GateEvalPrimitives.lean
+[2026-12-10 12:07:33] 57c49f3160e5b846d3ca5677bb147e0facf4f5790c5fb6de4eb801be47f93eca  ./PrimeDirichletTM2/BTNEngine/GateEvalTM2.lean
+[2026-12-10 12:07:33] be90a7f916c7d0f872b458100bc8f18e29a54b38f42d6e7e5048b4a3266a2c50  ./PrimeDirichletTM2/BTNEngine/MatrixChainDriver.lean
+[2026-12-10 12:07:33] 9a0889ff40d2e63f9653824a0482a70533a465fd282708ad4987ebe69ffd0506  ./PrimeDirichletTM2/BTNEngine/MatrixChainHelpers.lean
+[2026-12-10 12:07:33] c04c1f13e13e221776b4b43616d05ad7b6ee1a911241f7c55589ee9e860efaec  ./PrimeDirichletTM2/BTNEngine/MatrixChainResidueLoop.lean
+[2026-12-10 12:07:33] 944e206c3ccbf3dfaf7699d07647dd5eb33540f7143e791be3e0581be59a1665  ./PrimeDirichletTM2/BTNEngine/PolyTM2.lean
+[2026-12-10 12:07:33] 3cc0d2bdb8e3b2433e5964497c1a50fe8c0caf3d95181e1a9e72d46e967d0d7c  ./PrimeDirichletTM2/BTNEngine/QuadBitLoopCore.lean
+[2026-12-10 12:07:33] e2c8a4fc93de3184215196ca86c1cb2bd76556d9805870150dd9e105b976a92d  ./PrimeDirichletTM2/BTNEngine/QuadComplexCore.lean
+[2026-12-10 12:07:33] de02a4ceae10ff5122279ddf54dbe8dc53c44d814c24e047d92b4c39743019ea  ./PrimeDirichletTM2/BTNEngine/QuadLogEvalTM2.lean
+[2026-12-10 12:07:33] 2b125b56530c571bd760efed3e11f9d0036f9a8df9256aa1e3d9b022114e7a78  ./PrimeDirichletTM2/BTNEngine/QuadNodesCore.lean
+[2026-12-10 12:07:33] 700f0276a91e6a6ee10618568cd25d5705493c06127b13382add04fe2d0a686c  ./PrimeDirichletTM2/BTNEngine/QuadPhaseEvalTM2.lean
+[2026-12-10 12:07:33] dfbcf5a781facc6634d80e9a1a84babc0ce8518e0e2f9819366542fd96349cd1  ./PrimeDirichletTM2/BTNEngine/QuadWeightsCore.lean
+[2026-12-10 12:07:33] 82b28df9cbea318c3bd8decd65b7eaf802504c53e21b58e59efe92e3490409a1  ./PrimeDirichletTM2/BTNEngine/QuadratureMachine.lean
+[2026-12-10 12:07:33] fa848870a73705135c5b09b4b21d443babfdb239a4146bb57a9ed989c0c897ff  ./PrimeDirichletTM2/BTNMath.lean
+[2026-12-10 12:07:33] 8ff440531ed4c7ed34941ab17a807ac5647f3a16c14985a71304e9a15bbfe5c2  ./PrimeDirichletTM2/BTNMath/BasicGadgets.lean
+[2026-12-10 12:07:33] 0074c743e78c7954e233798bd9f90be79b86aa74aac50ad3fd555bfaff3539d5  ./PrimeDirichletTM2/BTNMath/CRTMatrixChain.lean
+[2026-12-10 12:07:33] 53dd39d413b1f939824a99e8be94b98a967201c87ddc57e94421d07655e4a79f  ./PrimeDirichletTM2/BTNMath/CRTMatrixChainError.lean
+[2026-12-10 12:07:33] f205fe1398d3fe3e0fe37347d840c398b1ddccc6a9b2f5be35b407cd56730199  ./PrimeDirichletTM2/BTNMath/CircuitIR.lean
+[2026-12-10 12:07:33] 8ec625053502ff5b24e8e6e0e4d27e4dc20320aa3ce579d617a2bb41e69f2ebb  ./PrimeDirichletTM2/BTNMath/CircuitIRHelpers.lean
+[2026-12-10 12:07:33] 3e6281ea1580931a9fa60c7c69552bc3c9f4a4ed48c65e04f780099022a090ae  ./PrimeDirichletTM2/BTNMath/ExactPowerGadget.lean
+[2026-12-10 12:07:33] e54f5dea3b22b3c4d2bca8553468c0b4d3a60b9cc214ac7b4d10e7f6bbd9f1ab  ./PrimeDirichletTM2/BTNMath/FFTMul.lean
+[2026-12-10 12:07:33] a1cef293aa29aa88de26b79ffde0efc0d0b8adb8ec486305666fb21b00bd6a63  ./PrimeDirichletTM2/BTNMath/FFTMulConstruction.lean
+[2026-12-10 12:07:33] f51dd978d8cc089edae06ca1c04fc679dbe221fab757644fddf9583aa615317f  ./PrimeDirichletTM2/BTNMath/FFTMulLayers.lean
+[2026-12-10 12:07:33] b07cdf540c1b0b762d48ecce3bfe869d2fcef3f1f9cf2a38b36149ba80d690b2  ./PrimeDirichletTM2/BTNMath/FFTMulSpec.lean
+[2026-12-10 12:07:33] 0ecf92d81e49589428003decc66eec1d8ef862cf7a8812d8f4995edfeb9e1510  ./PrimeDirichletTM2/BTNMath/FFTPrime.lean
+[2026-12-10 12:07:33] 0163d6c14c015e742c41ea324593321f010e634d649265fa62d246caba17c565  ./PrimeDirichletTM2/BTNMath/Gadgets.lean
+[2026-12-10 12:07:33] 755e88d4aca539965abf3ccb7a60388e0596153d53435f1ace70d732a45c37f5  ./PrimeDirichletTM2/BTNMath/ModPowerGadget.lean
+[2026-12-10 12:07:33] 933ee2b19327c21d6758268e6d8c16d60ec843fc2352415b51c52f9e8e2b8a32  ./PrimeDirichletTM2/GRHSearch.lean
+[2026-12-10 12:07:33] 60ec9e1a3f7ed238bcfb93297f6b37196cc656b0e4eb3ccdace3e867362f7b3e  ./PrimeDirichletTM2/GRHSearch/LeastPrimeScanMachine.lean
+[2026-12-10 12:07:33] e514660ea9c1a4c70f8621379008912733b6040df8598288e721b8e14abcc8e8  ./PrimeDirichletTM2/GRHSearch/MillerBachCore.lean
+[2026-12-10 12:07:33] ba2addfdd2913251e92b23fc1a9bc6799d7da6571e8d2940fbcceb7e38cd1295  ./PrimeDirichletTM2/GRHSearch/MillerBachMachine.lean
+[2026-12-10 12:07:33] b9abb248aa13179e35fc114ff1f0375b40a00d9e3a418c1811ff3ecf60e4e6fa  ./PrimeDirichletTM2/GRHSearch/ScanLoopCore.lean
+[2026-12-10 12:07:33] fe411ba315cfb592a87e32442e7c133c61a51a9a174401dec3b6338ebf18917b  ./PrimeDirichletTM2/IntegerMultiplication.lean
+[2026-12-10 12:07:33] 85c2d2ec67866b667bbf585e823a44f552c40d3f935715dd7cc91f74302f4f0f  ./PrimeDirichletTM2/IntegerMultiplication/NearSquareRootBridge.lean
+[2026-12-10 12:07:33] 2171a5202fb7d5adbc683b84f0e2f0fee6c6805647c5ed4fcaedc0a08cc5d859  ./PrimeDirichletTM2/IntegerMultiplication/NearSquareRootSpec.lean
+[2026-12-10 12:07:33] 05279e5c56accc4f752b20f3a0268dacc1d347c72ca4b225df7d68b19aed818e  ./PrimeDirichletTM2/IntegerMultiplication/SubNLogNMultiplication.lean
+[2026-12-10 12:07:33] 24e7c38fda2c00493ddab5690162804ef8555ead0cd90151e8f53a1380ce5e19  ./PrimeDirichletTM2/IntegerMultiplication/TwoWayTMToFinTM2.lean
+[2026-12-10 12:07:33] d5065c3d6d2d0e0927e676a65855b495012157d2244a6ee4deb2ea4edf8daac2  ./PrimeDirichletTM2/MainTheorems.lean
+[2026-12-10 12:07:33] cbcf2129e9a9833a7d963a28cb638f8fd18910dab53f084bb0fa558be4802c6b  ./PrimeDirichletTM2/Model.lean
+[2026-12-10 12:07:33] 3f613c0201dcdc95e1552a59570576ca490e97e068684b2deacce740098f0eea  ./PrimeDirichletTM2/Model/BTNModel.lean
+[2026-12-10 12:07:33] 82f109de5958afd99d85f01afaa9bf1e7f498c3b2d6dfd4089d5944bf7ea526c  ./PrimeDirichletTM2/Model/Encodings.lean
+[2026-12-10 12:07:33] 031a1c9f219118f1ade06841f5c2c267a6bcef803443c33b011492f069300459  ./PrimeDirichletTM2/Model/InputOutputDiscipline.lean
+[2026-12-10 12:07:33] b712b471f00ac5ab109bf3dc319833e2ebb0194db90ce88ded0734bd01c1dc37  ./PrimeDirichletTM2/Model/MainStatements.lean
+[2026-12-10 12:07:33] 223ed1a6403f309a74e2b96af9fa607ea7d87f57f7e19315e9e89f1130706c5c  ./PrimeDirichletTM2/Model/MultiplicationInterface.lean
+[2026-12-10 12:07:33] f151201b9dd1402adaddd00fa1beed1b442618b8ea3583d6f8a02eda5d37e8a4  ./PrimeDirichletTM2/Model/Oracles.lean
+[2026-12-10 12:07:33] 3dcd84c8643d805b2277b4cf9b4f8d9d0dcf5b8c7481722338467ad3dd47c37c  ./PrimeDirichletTM2/Model/TargetFunctions.lean
+[2026-12-10 12:07:33] 2e969ef3d2f40cee4a51fefd4b0737c1251371515ed71c2669d95165f76aa01b  ./PrimeDirichletTM2/Model/TimeAndWorkSpace.lean
+[2026-12-10 12:07:33] 7a6d4bfe2cc6384be1ed5069b823ad3ab6e6ca20fda4172da1e5dc01c240c8ef  ./PrimeDirichletTM2/MultSummatory.lean
+[2026-12-10 12:07:33] d174f3110fee803e7165aee73b579bf3dd7886293ed17d62dd600599f9e79542  ./PrimeDirichletTM2/MultSummatory/DivisorTotientCircuits.lean
+[2026-12-10 12:07:33] 1de2881948afed3d2d5674270067156de72a676c3141fb41f6d44f4a1aa7f046  ./PrimeDirichletTM2/MultSummatory/DivisorTotientTM2.lean
+[2026-12-10 12:07:33] c9622609fdffb4657d649f2978d3175963bbf41774a797e5997a8ccabdd3b15c  ./PrimeDirichletTM2/MultSummatory/MertensBoxCircuitTM2.lean
+[2026-12-10 12:07:33] 256c7ddae1b8feb01bbd57e5ada510036bedc6d50bc112703e79b630b42ac5f5  ./PrimeDirichletTM2/MultSummatory/MertensEvalTM2.lean
+[2026-12-10 12:07:33] 6d1d3e6ea976cecdb4d94518d1d69b76b7937bdd454e89a99e699ab13713bdee  ./PrimeDirichletTM2/MultSummatory/PhaseSumEvalTM2.lean
+[2026-12-10 12:07:33] 7486c08b9b10b91d2e554ba28b8cf7fab07666d7852506c73bfb8ff86e1d78dd  ./PrimeDirichletTM2/MultSummatory/PhaseSumLoopTM2.lean
+[2026-12-10 12:07:33] 31582a9ce4ff916e6c691cf748179fb38eb94cd3e4ff49e3a7abbc7eef6decdf  ./PrimeDirichletTM2/MultSummatory/PhaseSumMath.lean
+[2026-12-10 12:07:33] 69f0de4b49b0e21267eb35f97f581200f228d3a09fdcdf1c2bb29b634e37cea7  ./PrimeDirichletTM2/MultSummatory/PhaseSumStepTM2.lean
+[2026-12-10 12:07:33] c5f403995d067d37ea508bc7bdc6457202d5d1f8d9183a33fdd98dcb9123a53f  ./PrimeDirichletTM2/MultSummatory/Remark1Main.lean
+[2026-12-10 12:07:33] f64167314a15b8bdded61a48de7f3ebbdaa5bcd19378e6cbb07d085864ce1d55  ./PrimeDirichletTM2/MultSummatory/SharedBezoutStage.lean
+[2026-12-10 12:07:33] 3773bd6efad84a47a1a5fc210c6837cc5bd3249070e610f53d64ad623a91af5b  ./PrimeDirichletTM2/MultSummatory/SquarefreeBoxCircuitTM2.lean
+[2026-12-10 12:07:33] 4c33e3a571159d4f2f40860d5abf949c7a6ac90cac2fb697af1b635f6484c4cd  ./PrimeDirichletTM2/MultSummatory/SquarefreeBoxSpec.lean
+[2026-12-10 12:07:33] f55bdfa667b5218068eeacac99761cdf50e5cc302f7e8e056a2dd903a135051b  ./PrimeDirichletTM2/MultSummatory/SquarefreeEvalTM2.lean
+[2026-12-10 12:07:33] 94bf1a137c81983f9a5e135ac64420e555ea0174ff41eef75dd7cef0d32d54f8  ./PrimeDirichletTM2/NumberTheory.lean
+[2026-12-10 12:07:33] 44a535ca016efcf5fa42bbe92684e982222e2f1cf75029097c20dd61032de27c  ./PrimeDirichletTM2/NumberTheory/BasicArith.lean
+[2026-12-10 12:07:33] b9771cddc1b0e62a52c515e15089286e238364b4d813497bcc3681dcc02826c0  ./PrimeDirichletTM2/NumberTheory/CRTRootCounting.lean
+[2026-12-10 12:07:33] a445e073622051c1e98528c04f35783349371634b755692e56643b0e16017aac  ./PrimeDirichletTM2/NumberTheory/GRHArithmetic.lean
+[2026-12-10 12:07:33] 6634b8b5f359f0c78d468f0cf3970118205e19b57222b6dcf0c204d14bfb6096  ./PrimeDirichletTM2/PrimalityTesting.lean
+[2026-12-10 12:07:33] 5d1ba98d4e25cf4c95d31b9ad57752f75e176ff64242c578c15d90e1479b87e5  ./PrimeDirichletTM2/PrimalityTesting/AKSCorrectness.lean
+[2026-12-10 12:07:33] 20c3ec98caf5884bff05e2d68405b6ee6a85b502051dda0561003130b48f2a46  ./PrimeDirichletTM2/PrimalityTesting/AKSMachine.lean
+[2026-12-10 12:07:33] 5be3f5445919afa88e425e42078d9fd83ee6f9b30d969d0ba4716d38564bdcf0  ./PrimeDirichletTM2/PrimalityTesting/SchoolbookAKS.lean
+[2026-12-10 12:07:33] 4626333f4ebdd24f37826b777092ded1d6682995bdada24b2e2647d10979143f  ./PrimeDirichletTM2/QuadratureMath.lean
+[2026-12-10 12:07:33] e5b0844b7bf7cc66cf09b3f239bd9286b584bc3e3eb99bfe064f3b203fd64b08  ./PrimeDirichletTM2/QuadratureMath/F30AndMobius.lean
+[2026-12-10 12:07:33] 2d8b326b0bc1864e557e77d1b5d66f267ee7c781d7cfebc493147eadba4e138d  ./PrimeDirichletTM2/QuadratureMath/F30Core.lean
+[2026-12-10 12:07:33] 96fa25e057c1739e06c7167e9e73f00d8b4937301f9eaca2368df1ca8d93c791  ./PrimeDirichletTM2/QuadratureMath/LogFactors.lean
+[2026-12-10 12:07:33] 2fd8a2753b4386b7b5b338c1edb4c56e74304cada3697a9ab20ec3fd57a2a28e  ./PrimeDirichletTM2/QuadratureMath/PhaseFactor.lean
+[2026-12-10 12:07:33] 10ae1886291c4459eca53f63925d2465acbf08b912c9b08f7aabf4b3066d8136  ./PrimeDirichletTM2/QuadratureMath/Remark1AndCorollaries.lean
+[2026-12-10 12:07:33] 6d5045b84dc098e1207bb7322476948a44e64fc5c814b200cff27ac350d5b8ba  ./PrimeDirichletTM2/QuadratureMath/RotatedQuadrature.lean
+[2026-12-10 12:07:33] d4351a1838c863f776fc5e44d9b3a6dc0ce13b570abf9f687be2a0034f07e8b4  ./PrimeDirichletTM2/QuadratureMath/RotatedQuadratureCore.lean
+[2026-12-10 12:07:33] 843c57a3c6389bef6776a14397893377687bb4db1076d36d97af5512c6401ac4  ./PrimeDirichletTM2/StackMachine.lean
+[2026-12-10 12:07:33] f5ae24655e07837966c4518417b49097b021e0024d56687fd07009218b231546  ./PrimeDirichletTM2/StackMachine/Composition.lean
+[2026-12-10 12:07:33] f4a403d0726cc954a1c08421ac2f32217a4f363930c117183d0f65da283ef23a  ./PrimeDirichletTM2/StackMachine/LoopAndStreamOutput.lean
+[2026-12-10 12:07:33] e9f2745b70c24e808680388359b20f440cadcd886d4dead99910f06b2e9c8e7f  ./PrimeDirichletTM2/StackMachine/MachineEmbedding.lean
+[2026-12-10 12:07:33] 719b389e9f7e56866ed4a99a700f5f8ce936ac8807cbb7f7f834f9e5bd954f07  ./PrimeDirichletTM2/StackMachine/MachineFamilyEmbedding.lean
+[2026-12-10 12:07:33] 52c2d7f2f64ec01f4183f23e8eb41af1b575d0f68122a529e9e04a43adae68c5  ./PrimeDirichletTM2/StackMachine/MultiplierSubroutine.lean
+[2026-12-10 12:07:33] 0a71c3bdd78cf7f1a766dae26ada0464b56d09c5ff57996da5b499f4de3c7987  ./PrimeDirichletTM2/StackMachine/PairAndConditional.lean
+[2026-12-10 12:07:33] 5086a576a18227623f2c07140973d7a4c9d31d753096a5d536801126d31ca283  ./PrimeDirichletTM2/StackMachine/SpacePreservingEmbed.lean
+[2026-12-10 12:07:33] 3d6e4be0f97ab2e9a65ad22aab98694bc9b4100f979bef2c8b1afa4bc332bae3  ./PrimeDirichletTM2/StackMachine/StackPrimitivesAndTwoStackTape.lean
+[2026-12-10 12:07:33] 068e7f28953299ded9dd0d32a5c3a0afbf416279f47ca09684b679f71ba3ef8e  ./PrimeDirichletTM2/StackMachine/StackProgram.lean
+[2026-12-10 12:07:33] 3628bfae350495edf2b12892612afdbe633adb4bffe00cc225a114b7235b68be  ./PrimeDirichletTM2/StackMachine/StrictInputOutput.lean
+[2026-12-10 12:07:33] e64cc2b7cbf131e11d7f5bf5655464204ffacd30cc5d177d39885a30b1f5b9d3  ./PrimeDirichletTM2/StackMachine/SubroutineCall.lean
+[2026-12-10 12:07:33] 6222c6ee3b99839f79cde43345bf844b17513ca363e9b8709951b09badb4555f  ./PrimeDirichletTM2/SubexpLeastPrime.lean
+[2026-12-10 12:07:33] 283834cfcb9b5d6d0bc1b8a4a2c0b1724ec08e9c41a389a44ef03c9bf9ff0981  ./PrimeDirichletTM2/SubexpLeastPrime/Alg3CoreTM2.lean
+[2026-12-10 12:07:33] ccf0ccaa490e107dd8bb84ac861521196f59fbb170581285ac615ee553a17dcc  ./PrimeDirichletTM2/SubexpLeastPrime/Alg3InnerLoopsTM2.lean
+[2026-12-10 12:07:33] 7982b4dd84701eb24888e8a3d1d11a3107bc387d8dd23ccf1e7ae82e5a23174f  ./PrimeDirichletTM2/SubexpLeastPrime/Alg3OuterStepTM2.lean
+[2026-12-10 12:07:33] 531f81a8ea7f970b677106c2a208857d6708b4719fe47beaa2c2c5331d63a1f4  ./PrimeDirichletTM2/SubexpLeastPrime/Alg3SearchMachine.lean
+[2026-12-10 12:07:33] 6ec950aa19ef53b901507f7f6b78dc71608a988adb8e8ce8478db11dc76b200e  ./PrimeDirichletTM2/SubexpLeastPrime/CountedIterTM2.lean
+[2026-12-10 12:07:33] 862d4367f6e2a3bdad23d6455972efb4206f658be0eab94c76953f2404576d22  ./PrimeDirichletTM2/SubexpLeastPrime/GadgetBuildersBasicTM2.lean
+[2026-12-10 12:07:33] 5fb398b2324849b9a9368ed0ab7cf271c43893d08a3571c06c936369ded8fbd0  ./PrimeDirichletTM2/SubexpLeastPrime/GadgetBuildersCoreTM2.lean
+[2026-12-10 12:07:33] e6516aab9236ae38af50b470584ecbd65239d7cabd5cd58c11d0888b24810907  ./PrimeDirichletTM2/SubexpLeastPrime/GadgetBuildersFftGood.lean
+[2026-12-10 12:07:33] 356a1a123a32e1bb63dfd60b9d7332210acd185a16cb63ccc096c93d48ba0e14  ./PrimeDirichletTM2/SubexpLeastPrime/GadgetBuildersFftLoops2TM2.lean
+[2026-12-10 12:07:33] 51a828ab5baf1aedbda8ed153115eebb620e8890f55953b5e87f32ceea9b585f  ./PrimeDirichletTM2/SubexpLeastPrime/GadgetBuildersFftLoopsTM2.lean
+[2026-12-10 12:07:33] 964438391ebb32021694ba2b65195b9a6c9082d681f217e3c7b016cfacbb528d  ./PrimeDirichletTM2/SubexpLeastPrime/GadgetBuildersFftPrimsTM2.lean
+[2026-12-10 12:07:33] e6fc97f71ec0527299bd2a31e5f6149724cb4687b2c5e85fb5b126deadd22f80  ./PrimeDirichletTM2/SubexpLeastPrime/GadgetBuildersFftSpec.lean
+[2026-12-10 12:07:33] 4e328c657eb8dc85bf23439c584c3642db6fa1c0e02ed4b839c265a93ffabf02  ./PrimeDirichletTM2/SubexpLeastPrime/GadgetBuildersFftTM2.lean
+[2026-12-10 12:07:33] f84051755fda5960b76f4bb02cf51da4169f619de2ee5fc3bad854bc080fbe14  ./PrimeDirichletTM2/SubexpLeastPrime/GadgetBuildersModPowGood.lean
+[2026-12-10 12:07:33] 7d8048b9081842fa80549e9d83eaa879bf04596f6f612baca351cfb7c84de2c5  ./PrimeDirichletTM2/SubexpLeastPrime/GadgetBuildersModPowTM2.lean
+[2026-12-10 12:07:33] 54266dfb9df8873594bf4c636bf6eeb3bbb3cb810b7392371c3d25bcb52fcc4b  ./PrimeDirichletTM2/SubexpLeastPrime/PiJEvalMachine.lean
+[2026-12-10 12:07:33] 7ff7d6885a901da5ee936748e320c33e636fe4d56b836340bde8810b35094c1a  ./PrimeDirichletTM2/SubexpLeastPrime/PiJSigmaEvalTM2.lean
+[2026-12-10 12:07:33] 400baeb411bcb32607b7876ea6deec16b5def5b3b74bcb11d64c67597ca3a202  ./PrimeDirichletTM2/SubexpLeastPrime/PiJTermEvalTM2.lean
+[2026-12-10 12:07:33] 6b6822adc185ea67f170a88c3b50d4d75dedabab60086968127b544b02d85557  ./PrimeDirichletTM2/SubexpLeastPrime/RatEncodeTM2.lean
+[2026-12-10 12:07:33] 51c25bea1ea7e5de2e8c219448fc11ebedeac753424fd3c62d3c0fe926dda84f  ./PrimeDirichletTM2/SubexpLeastPrime/S1CircuitTM2.lean
+[2026-12-10 12:07:33] de35b146b6240fb69aee1114c4ea18a5f06b77a6dc5401f23f91136046024061  ./PrimeDirichletTM2/SubexpLeastPrime/SigmaBoxBijection.lean
+[2026-12-10 12:07:33] d49e367f0a205bc27b742b050c5a0b25b20171eff4c56b7f738f02de98d78ab5  ./PrimeDirichletTM2/SubexpLeastPrime/SigmaBoxBridge.lean
+[2026-12-10 12:07:33] 017db05b12739c0b1626a1a5ec13aff5a2952aecc81c77dcf508f44bb9303422  ./PrimeDirichletTM2/SubexpLeastPrime/SigmaBoxCircuitTM2.lean
+[2026-12-10 12:07:33] 6fc0a973c15f65a3f16cf9cd8719a79637ebe7cdf13a698cf0544c639fd9ceb2  ./PrimeDirichletTM2/SubexpLeastPrime/SigmaBoxSpec.lean
+[2026-12-10 12:07:33] 1b1c1f61a0420153d219aa68a16b75da24f0e61a0b6cdbb344329cf882ddadbe  ./PrimeDirichletTM2/SubexpLeastPrime/SubexpHelpers.lean
+[2026-12-10 12:07:33] cc6bb26e2a8ce20eddc71b8fcec2e43cca70e07aa8237cfc3610ce2c05e244a7  ./PrimeDirichletTM2/TapeSubroutines.lean
+[2026-12-10 12:07:33] f665de6e8b84a3c3be773c1798c7345c59d8d36b1628fffb295d528da5ecf9b7  ./PrimeDirichletTM2/TapeSubroutines/BinaryArithmetic.lean
+[2026-12-10 12:07:33] === Summary ===
+[2026-12-10 12:07:33] started:   2026-12-10 12:01:34
+[2026-12-10 12:07:33] finished:  2026-12-10 12:07:33
+[2026-12-10 12:07:33] exit code: 0
+[2026-12-10 12:07:33] duration:  359 s
+[2026-12-10 12:07:33] peak rss:  46667 MiB (limit 49152 MiB)
+[2026-12-10 12:07:33] compiled:  199 / 199 files (145485 lines)
+[2026-12-10 12:07:33] axiom gate passed: True
+[2026-12-10 12:07:33] RESULT: BUILD SUCCESS (PrimeDirichletTM2)
