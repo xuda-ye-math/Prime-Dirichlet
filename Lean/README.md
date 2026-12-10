@@ -187,7 +187,7 @@ The underlying file-level import graph across all 199 files (592 project import 
 
 Each module is a directory `PrimeDirichletTM2/<Module>/` with an aggregator `PrimeDirichletTM2/<Module>.lean`, except `MainTheorems.lean`, `AxiomAudit.lean`, and package root `PrimeDirichletTM2.lean`. Every `lake build PrimeDirichletTM2.<Module>` builds that module and its dependencies.
 
-[`PrimeDirichletTM2/AxiomAudit.lean`](PrimeDirichletTM2/AxiomAudit.lean) runs during `lake build PrimeDirichletTM2` after all proof modules: it type-checks all 18 exported declarations in `MainTheorems.lean`, runs an executable `Lean.collectAxioms` allowlist gate that fails the build if any declaration depends on an axiom outside `{propext, Classical.choice, Quot.sound}`, and prints `#print axioms` for each export.
+[`PrimeDirichletTM2/AxiomAudit.lean`](PrimeDirichletTM2/AxiomAudit.lean) runs during `lake build PrimeDirichletTM2` after all proof modules: it type-checks the 18 named theorem exports of `MainTheorems.lean`, runs an executable `Lean.collectAxioms` allowlist gate that fails the build if any audited theorem depends on an axiom outside `{propext, Classical.choice, Quot.sound}`, and prints `#print axioms` for each export.
 
 | Module | Content | Paper | Files | Lines |
 | :--- | :--- | :--- | ---: | ---: |

@@ -72,7 +72,7 @@ For each $\sigma \in \mathcal{Q}(\ell)$ there exist an explicit scalar $\lambda_
      <a id="quadrature_engine::eq::cauchy_log"></a>`eq::cauchy_log`
      $$\log m = \frac{1}{L_1} \sum_{n_2 = 0}^{L_1 - 1} \frac{\bigl(\ell_m \log 2 + \log z_2(\phi_{n_2})\bigr) e^{i \phi_{n_2}}}{z_2(\phi_{n_2}) - \widetilde{m}} + O(M \cdot 2^{-2 P_1}).$$
 
-   - *Reciprocal logarithm $1 / \log y$.* Take the circle $z_3(\psi) = 3/2 + e^{i \psi}$. Because $\ell_y \ge 2$, the nearest pole of $1 / (\ell_y \log 2 + \log z_3)$ occurs at $\ell_y = 2$ and $z_3 = 1/4$, at distance $5/4$ from $3/2$. On $|\mathrm{Im} \psi| \le \log(1.15) < \log(5/4)$, we have $|e^{i \psi}| \in [1/1.15, 1.15]$, so
+   - *Reciprocal logarithm $1 / \log y$.* Take the circle $z_3(\psi) = 3/2 + e^{i \psi}$. Because $\ell_y \ge 2$, the pole of $1 / (\ell_y \log 2 + \log z_3)$ lies at $z_3 = 2^{-\ell_y} \in (0, 1/4]$, at distance at least $5/4$ from the contour center $3/2$. On $|\mathrm{Im} \psi| \le \log(1.15) < \log(5/4)$, we have $|e^{i \psi}| \in [1/1.15, 1.15]$, so
 
      $$|z_3(\psi) - \widetilde{y}| \ge \frac{3}{10}, \qquad \mathrm{Re}\bigl(z_3(\psi)\bigr) \ge 0.35, \qquad \bigl|2^{\ell_y} z_3(\psi)\bigr| \ge 1.4.$$
 
@@ -93,9 +93,9 @@ For each $\sigma \in \mathcal{Q}(\ell)$ there exist an explicit scalar $\lambda_
 
      $$v_1^{-1} = e^{-i \theta_{n_1}} \int_0^\infty \exp\bigl(-t e^{-i \theta_{n_1}} v_1\bigr) \mathrm{d} t = e^{-i \theta_{n_1}} \int_{-\infty}^{\infty} f(\tau) \mathrm{d} \tau.$$
 
-     On the strip $|\mathrm{Im} \tau| \le \pi / 4$, the phase obeys $|\arg(e^\tau e^{-i \theta_{n_1}} v_1)| \le 5 \pi / 12 < \pi / 2$, so $f(\tau)$ is analytic with uniform $L^1$ boundary norm
+     On the strip $|\mathrm{Im} \tau| \le \pi / 4$, the phase obeys $|\arg(e^\tau e^{-i \theta_{n_1}} v_1)| \le 5 \pi / 12 < \pi / 2$, so $f(\tau)$ is analytic with uniform horizontal-line $L^1$ norm, for every $|b| \le \pi / 4$,
 
-     $$\int_{-\infty}^{\infty} |f(u \pm i \pi / 4)| \mathrm{d} u \le \int_{-\infty}^{\infty} e^u \exp\Bigl(-\frac{1}{2} \cos\frac{5 \pi}{12} \cdot e^u\Bigr) \mathrm{d} u = \frac{2}{\cos(5 \pi / 12)} = O(1)$$
+     $$\int_{-\infty}^{\infty} |f(u + i b)| \mathrm{d} u \le \int_{-\infty}^{\infty} e^u \exp\Bigl(-\frac{1}{2} \cos\frac{5 \pi}{12} \cdot e^u\Bigr) \mathrm{d} u = \frac{2}{\cos(5 \pi / 12)} = O(1)$$
 
      and obeys $|f(\tau)| \le e^\tau \exp(-e^\tau / 2)$ on $\mathbb{R}$. Truncating to the half-open interval $\tau \in [-3 P_1, \log(6 P_1))$ on the mesh $\tau_\nu := -3 P_1 + \nu \eta$ with integer node count $L_0 := c_0 P_1^2$ (for a sufficiently large fixed integer $c_0 \ge 1$) and step $\eta := (3 P_1 + \log(6 P_1)) / L_0 = \Theta(1 / P_1)$ leaves continuous and discrete tails bounded by
 
@@ -120,9 +120,9 @@ For each $\sigma \in \mathcal{Q}(\ell)$ there exist an explicit scalar $\lambda_
 
    setting both to $1$ for $j > \ell_d$ and negating $\alpha_{\sigma, k}^{(d)}$ on the $k$-th sub-term ($0 \le k \le \ell_d$) of [d_tilde_expand](#quadrature_engine::eq::d_tilde_expand). For $m$ and $y$, set
 
-   $$\alpha_{\sigma, j}^{(m)} := \exp\bigl(t_{\nu_2} e^{-i \phi_{n_2}} 2^{j - \ell_m}\bigr) \quad (0 \le j < \ell_m), \qquad \alpha_{\sigma, j}^{(y)} := \exp\bigl(t_{\nu_3} e^{-i \psi_{n_3}} 2^{j - \ell_y}\bigr) \quad (0 \le j < \ell_y),$$
+   $$\alpha_{\sigma, j}^{(m)} := \exp\bigl(t_{\nu_2} e^{-i \phi_{n_2}} 2^{j - \ell_m}\bigr) \quad (0 \le j < \ell_m), \qquad \alpha_{\sigma, j}^{(y)} := \exp\bigl(t_{\nu_3} e^{-i \psi_{n_3}} 2^{j - \ell_y}\bigr) \quad (0 \le j < \ell_y).$$
 
-   and $1$ at all higher indices. Because $|z_1(\theta_{n_1})| \le 3/2$, $\sum_{j = 0}^{\ell_d} 2^{j - \ell_d} < 2$, $\sum_{j = 0}^{\ell_m - 1} 2^{j - \ell_m} < 1$, $\sum_{j = 0}^{\ell_y - 1} 2^{j - \ell_y} < 1$, and $t_{\nu_a} < 6 P_1$ ($a \in \{1, 2, 3\}$), we obtain
+   Set $\alpha_{\sigma, j}^{(m)} := 1$ for $j \ge \ell_m$ and $\alpha_{\sigma, j}^{(y)} := 1$ for $j \ge \ell_y$. Because $|z_1(\theta_{n_1})| \le 3/2$, $\sum_{j = 0}^{\ell_d} 2^{j - \ell_d} < 2$, $\sum_{j = 0}^{\ell_m - 1} 2^{j - \ell_m} < 1$, $\sum_{j = 0}^{\ell_y - 1} 2^{j - \ell_y} < 1$, and $t_{\nu_a} < 6 P_1$ ($a \in \{1, 2, 3\}$), we obtain
 
    $$\prod_{j = 0}^{M - 1} \max\bigl(1, |\alpha_{\sigma, j}^{(d)}|\bigr) \max\bigl(1, |\alpha_{\sigma, j}^{(h)}|\bigr) \le \exp\bigl(6 P_1 \cdot (3/2 + 1) \cdot 2\bigr) = \exp(30 P_1),$$
 
@@ -136,7 +136,7 @@ For each $\sigma \in \mathcal{Q}(\ell)$ there exist an explicit scalar $\lambda_
 <a id="quadrature_engine::lem::matrix_chain"></a>`lem::matrix_chain` << [mtm_btn::def::mtm](mtm_btn.md#mtm_btn::def::mtm), [mtm_btn::def::btn](mtm_btn.md#mtm_btn::def::btn), [mtm_btn::as::btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle)
 
 **Lemma (Linear-Precision CRT Block-Grouped Matrix-Chain Contraction).**
-Fix integers $r \ge 1$, $M \ge 16$, $C_1, C_2, C_3 \ge 1$, and $s \ge r M$. Suppose a uniformly polynomial-time evaluable bipartite indicator BTN<sup>[btn](mtm_btn.md#mtm_btn::def::btn)</sup> $\mathcal{N}_0 = (G_0, \{T_v\})$ with $\{0, 1\}$-valued local tensors has support $\mathcal{D} := \mathcal{D}(\mathcal{N}_0)$ obeying $|\mathcal{D}| \le 2^{C_1 r M}$, $|E(G_0)| = O(s)$, and $\Delta(G_0) \le \lceil s^{9/10} \rceil$.
+Fix integers $r \ge 1$ and $C_1, C_2, C_3 \ge 1$, and let $M \ge 16$ and $s \ge r M$ be integers. Suppose a uniformly polynomial-time evaluable bipartite indicator BTN<sup>[btn](mtm_btn.md#mtm_btn::def::btn)</sup> $\mathcal{N}_0 = (G_0, \{T_v\})$ with $\{0, 1\}$-valued local tensors has support $\mathcal{D} := \mathcal{D}(\mathcal{N}_0)$ obeying $|\mathcal{D}| \le 2^{C_1 r M}$, $|E(G_0)| = O(s)$, and $\Delta(G_0) \le \lceil s^{9/10} \rceil$.
 
 Let $(e_1, \dots, e_K)$ be $1 \le K \le 8 r M$ distinct designated edges of $G_0$ (with assigned bits $x_t := x(e_t) \in \{0, 1\}$) whose ordered edge list is computable from the instance description in $\mathrm{poly}(s)$ bit time and space, and let $w_1, \dots, w_K \in \mathbb{C}$ satisfy $\prod_{t = 1}^K \max(1, |w_t|) \le 2^{C_2 r^2 M}$. For any integer accuracy parameter $1 \le P_1 \le C_3 r M$, set the per-factor rounding precision
 $$P_0 := P_1 + (C_1 + 2 C_2 + 10) r^2 M + \lceil \log_2(2 K) \rceil.$$

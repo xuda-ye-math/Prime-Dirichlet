@@ -132,7 +132,7 @@ Every prime power $p^\nu \le T \le A N^5$ has exponent $\nu \le \lfloor \log_2 T
 
    $$p \le T^{1 / \nu} \le \bigl(A N^5\bigr)^{1 / (\log M)^2} = 2^{O_A(M / (\log M)^2)}.$$
 
-   Summing over all $O_A(M)$ exponents in this range yields at most $O_A(M) \cdot 2^{O_A(M / (\log M)^2)}$ prime powers, which is absorbed into $2^{O_A(M \log\log M / \log M)}$ since $1 / (\log M)^2 = o(\log\log M / \log M)$. Combining both ranges establishes the lemma. $\blacksquare$
+   Summing over all $O_A(M)$ exponents in this range yields $O_A(M) \cdot 2^{O_A(M / (\log M)^2)}$ prime powers, which is absorbed into $2^{O_A(M \log\log M / \log M)}$ since $1 / (\log M)^2 = o(\log\log M / \log M)$. Combining both ranges establishes the lemma. $\blacksquare$
 
 ---
 
