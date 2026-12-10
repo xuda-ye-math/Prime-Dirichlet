@@ -16,19 +16,21 @@ It also constructs four elementary linear-edge arithmetic gadgets and the bounde
 **Definition (Deterministic MTM and Arithmetic Notation).**
 A *deterministic multitape Turing machine (MTM)* has a fixed finite alphabet and a fixed number of two-way infinite one-dimensional tapes, consisting of a read-only input tape, read-write work tapes, and a write-only output tape.
 
-1. *(Time and space.)* The *bit time* (or number of bit operations) of a computation is the worst-case number of transitions until halting. The *working space* is the worst-case number of tape cells visited across all work tapes, measured in bits.
-2. *(Arithmetic and multiplication notation.)* Unless stated otherwise, $N \ge 2$ is the primary integer input with binary bit-length $M := \lfloor \log_2 N \rfloor + 1$, and all logarithms are natural unless a base is written explicitly. For coprime integers $1 \le k < N$, let $p(N, k)$ denote the least prime satisfying $p(N, k) \equiv k \pmod N$. We use standard arithmetic functions $\varphi(m)$, $\mu(m)$, $\Lambda(m)$, $\pi(x)$, and $\omega(m)$ for Euler's totient, the Möbius function, the von Mangoldt function, prime counting, and distinct prime divisors, respectively.
+1. *(Time and space.)* The *bit time* (or number of bit operations) of a computation is the worst-case number of transitions until halting on canonical binary inputs placed on the read-only input tape. The *working space* is the worst-case number of tape cells visited across all work tapes, measured in bits (up to a constant factor depending only on the tape alphabet).
+2. *(Arithmetic and multiplication notation.)* Unless stated otherwise, $N \ge 2$ is the primary integer input with binary bit-length $M := \lfloor \log_2 N \rfloor + 1$, and all logarithms are natural unless a base is written explicitly. We write $\mathbf{1}_E \in \{0, 1\}$ for the indicator of a condition $E$, and for coprime integers $1 \le k < N$, let $p(N, k)$ denote the least prime satisfying $p(N, k) \equiv k \pmod N$.
 
-   We denote by $M_{\mathbb{Z}}(L)$ the worst-case deterministic MTM bit time to multiply two $L$-bit integers in linear working space $O(L)$ bits (obeying $M_{\mathbb{Z}}(L) = O(L^2)$ unconditionally via schoolbook multiplication), and write $\mathrm{poly}(M)$ for a quantity bounded by a fixed polynomial in $M$, and $O_r(\cdot)$, $O_\kappa(\cdot)$, or $O_A(\cdot)$ when implied constants depend only on the subscripted parameter.
+   We use standard arithmetic functions $\varphi(m)$, $\mu(m)$, $\Lambda(m)$, $\pi(x)$, and $\omega(m)$ for Euler's totient, the Möbius function, the von Mangoldt function, prime counting, and distinct prime divisors, respectively.
+
+   For integers $L \ge 2$, we denote by $M_{\mathbb{Z}}(L)$ a regular upper bound on the deterministic MTM bit time to multiply two $L$-bit integers in linear working space $O(L)$ bits (obeying $M_{\mathbb{Z}}(L) = O(L^2)$ unconditionally via schoolbook multiplication), and write $\mathrm{poly}(M)$ for a quantity bounded by a fixed polynomial in $M$, and $O_r(\cdot)$, $O_\kappa(\cdot)$, or $O_A(\cdot)$ when implied constants depend only on the subscripted parameter.
 
 ---
 
 <a id="mtm_btn::as::tape_mul"></a>`as::tape_mul` << [def::mtm](#mtm_btn::def::mtm)
 
 **Assumption (Linear-Space MTM Integer Multiplication).**
-Let $M_{\mathbb{Z}}(L)$ denote the worst-case deterministic MTM<sup>[mtm](#mtm_btn::def::mtm)</sup> bit time to multiply two $L$-bit integers in linear working space $O(L)$ bits. We assume that $M_{\mathbb{Z}}(L) / L$ is non-decreasing and satisfies
+For integers $L \ge 2$, let $M_{\mathbb{Z}}(L)$ be a regular upper bound on the worst-case deterministic MTM<sup>[mtm](#mtm_btn::def::mtm)</sup> bit time to multiply two $L$-bit integers in linear working space $O(L)$ bits. We assume that $M_{\mathbb{Z}}(L) / L$ is non-decreasing and satisfies
 $$M_{\mathbb{Z}}(L) = O_\kappa\bigl(L (\log L)^{1 - \kappa}\bigr), \qquad 0 \le \kappa < \frac{1}{2}.$$
-Here every fixed $\kappa < 1/2$ (with implied constant depending on $\kappa$, via worst-case time $L (1 + \log L)^{1/2 + o(1)}$ and visited-cell space $O(L)$) is Lean 4 verified in [OpenAI_Tapes_2026](references.md#references::ref::OpenAI_Tapes_2026), while the endpoint $\kappa = 1/2$ is not established there; for time bounds alone on Mathlib's finite multi-stack machine model, [Platypii_2026](references.md#references::ref::Platypii_2026) independently verifies $\kappa = 4223103985 / 2^{46}$ in Lean 4. For any fixed integer $c \ge 1$, splitting $c L$-bit operands into $c$ blocks of $L$ bits reduces $c L$-bit multiplication to $c^2$ calls to $L$-bit multiplication in $O(c L)$ space, yielding the constant-factor scaling bound
+Here every fixed $\kappa < 1/2$ (with implied constant depending on $\kappa$, via worst-case time $L (1 + \log L)^{1/2 + o(1)}$ and visited-cell space $O(L)$) is Lean 4 verified in [OpenAI_Tapes_2026](references.md#references::ref::OpenAI_Tapes_2026), while the endpoint $\kappa = 1/2$ is not established there; for time bounds alone on Mathlib's finite multi-stack machine model, [Platypii_2026](references.md#references::ref::Platypii_2026) independently verifies $\kappa = 4223103985 / 2^{46}$ in Lean 4. For any fixed integer $c \ge 1$, splitting $c L$-bit operands into $c$ blocks of $L$ bits reduces $c L$-bit multiplication to $c^2$ calls to $L$-bit multiplication in $O(c L)$ space, yielding the non-circular constant-factor scaling bound
 $$M_{\mathbb{Z}}(c L) \le c^2 M_{\mathbb{Z}}(L) + O(c^3 L) = O\bigl(M_{\mathbb{Z}}(L)\bigr).$$
 
 By standard MTM reductions<sup>[Schonhage_1994](references.md#references::ref::Schonhage_1994)</sup>, $L$-bit division with remainder and Barrett reduction run in $O(M_{\mathbb{Z}}(L))$ bit operations and $O(L)$ bits of space, Euclidean greatest common divisors and modular inverses run in $O(M_{\mathbb{Z}}(L) \log L)$ bit operations and $O(L)$ bits of space, and modular exponentiation $a^e \bmod n$ for $0 \le a, e < n < 2^L$ runs in $O(L \cdot M_{\mathbb{Z}}(L))$ bit operations and $O(L)$ bits of space.
@@ -38,17 +40,18 @@ By standard MTM reductions<sup>[Schonhage_1994](references.md#references::ref::S
 <a id="mtm_btn::def::btn"></a>`def::btn` << [def::mtm](#mtm_btn::def::mtm)
 
 **Definition (Bipartite Boolean Tensor Network and Open-Port Gadgets).**
-Let $R := \mathbb{Z} / 2^P \mathbb{Z}$ for an integer $P \in \mathbb{Z}_{\ge 1}$. A *bipartite Boolean tensor network (BTN)* $\mathcal{N} = (G, \{T_v\}_{v \in V})$ over $R$ consists of a nonempty finite bipartite multigraph $G = (V_L \sqcup V_R, E)$ without self-loops, with vertex set $V := V_L \sqcup V_R$ and maximum degree $\Delta(G) := \max_{v \in V} \deg(v)$, together with a local tensor $T_v : \{0, 1\}^{\deg(v)} \to R$ at each vertex $v \in V$.
+Let $R := \mathbb{Z} / 2^P \mathbb{Z}$ for an integer $P \in \mathbb{Z}_{\ge 1}$. A *bipartite Boolean tensor network (BTN)* $\mathcal{N} = (G, \{T_v\}_{v \in V})$ over $R$ consists of a nonempty finite bipartite multigraph $G = (V_L \sqcup V_R, E)$ without self-loops, equipped with a fixed ordering $\delta(v)$ of the edges incident to each vertex $v \in V := V_L \sqcup V_R$, with edge set $E(\mathcal{N}) := E(G)$ and maximum degree $\Delta(\mathcal{N}) := \Delta(G) := \max_{v \in V} \deg(v)$, together with a local tensor $T_v : \{0, 1\}^{\deg(v)} \to R$ at each vertex $v \in V$.
 
 1. *(Contraction value.)* The contraction value of $\mathcal{N}$ is
 
-   $$Z(\mathcal{N}) := \sum_{x \in \{0, 1\}^E} \prod_{v \in V} T_v\bigl(x|_{\delta(v)}\bigr) \in R,$$
+   $$Z(\mathcal{N}) := \sum_{x \in \{0, 1\}^E} \prod_{v \in V} T_v\bigl(x|_{\delta(v)}\bigr) \in R.$$
 
-   where $\delta(v)$ is the ordered tuple of edges incident to $v$.
 2. *(Support of an indicator BTN.)* When every $T_v$ takes values in $\{0, 1\} \subseteq R$, the *support* of $\mathcal{N}$ is
 
    $$\mathcal{D}(\mathcal{N}) := \Bigl\{x \in \{0, 1\}^E : \prod_{v \in V} T_v\bigl(x|_{\delta(v)}\bigr) = 1\Bigr\}.$$
-3. *(Open-port gadgets and gluing.)* A *BTN gadget* with open boundary wires $E_{\mathrm{bd}} \subseteq E$ has each boundary wire modeled as a dangling half-edge (equivalently, terminated by a placeholder degree-$1$ all-ones vertex) and represents the function of $x|_{E_{\mathrm{bd}}}$ obtained by summing the tensor product over all internal assignments $x|_{E \setminus E_{\mathrm{bd}}}$, with boundary wires counted in $|E|$. Gluing two gadgets along matching boundary wires identifies each matched pair into one internal edge, inserting a degree-$2$ equality vertex when both endpoints lie in the same bipartition part.
+3. *(Open-port gadgets and gluing.)* A *BTN gadget* with open boundary wires $E_{\mathrm{bd}} \subseteq E$ has each boundary wire modeled as a dangling half-edge (equivalently, terminated by a placeholder degree-$1$ all-ones vertex) and represents the function of a fixed boundary assignment $x|_{E_{\mathrm{bd}}}$ obtained by summing the tensor product over all internal assignments $x|_{E \setminus E_{\mathrm{bd}}}$, with boundary wires counted in $|E|$.
+
+   For an indicator gadget enforcing a relation on $x|_{E_{\mathrm{bd}}}$, *unit multiplicity* means every admissible boundary assignment has a unique satisfying internal extension and every inadmissible boundary assignment has zero satisfying internal extensions. Gluing two gadgets along matching boundary wires identifies each matched pair into one internal edge, inserting a degree-$2$ equality vertex when both endpoints lie in the same bipartition part.
 4. *(Uniform polynomial-time evaluability.)* A family of BTNs parametrized by an integer $s \ge 1$ and an instance description of bit-length $\mathrm{poly}(s)$ is *uniformly polynomial-time evaluable* if a single deterministic MTM<sup>[mtm](#mtm_btn::def::mtm)</sup> computes the adjacency list of $G$ and every local tensor entry $T_v(y)$, given the instance description, $v \in V$, and $y \in \{0, 1\}^{\deg(v)}$, in $\mathrm{poly}(s)$ bit time and space.
 
 ---
@@ -58,7 +61,7 @@ Let $R := \mathbb{Z} / 2^P \mathbb{Z}$ for an integer $P \in \mathbb{Z}_{\ge 1}$
 **Assumption (Linear-Precision BTN Contraction Oracle).**
 For any fixed constant $C > 0$ and any uniformly polynomial-time evaluable family of bipartite BTNs<sup>[btn](#mtm_btn::def::btn)</sup> $\mathcal{N} = (G, \{T_v\})$ over $R = \mathbb{Z} / 2^P \mathbb{Z}$ ($P \in \mathbb{Z}_{\ge 1}$) parametrized by an integer $s \ge 2$ and satisfying
 $$|E(G)| \le C s, \qquad \Delta(G) \le \lceil s^{9/10} \rceil, \qquad 1 \le P \le C s,$$
-a deterministic MTM<sup>[mtm](#mtm_btn::def::mtm)</sup> computes the contraction value $Z(\mathcal{N}) \in R$ in bit time $2^{O(s / \sqrt{\log s})}$ and working space $\mathrm{poly}(s)$ bits, with implied constants depending only on $C$ and the family's polynomial evaluation bounds. *(Quantitative linear-precision contraction theorem of [OpenAI_ETH_2026](references.md#references::ref::OpenAI_ETH_2026), whose accompanying Lean 4 development verifies exact #k-SAT counting at a weaker quantitative exponent.)*
+a deterministic MTM<sup>[mtm](#mtm_btn::def::mtm)</sup> computes the contraction value $Z(\mathcal{N}) \in R$ in bit time $2^{O(s / \sqrt{\log s})}$ and working space $\mathrm{poly}(s)$ bits, with implied constants depending only on $C$ and the family's polynomial evaluation bounds. *(Scalar $\ell = 1$ specialization of Appendix D, Theorem D.1 of [OpenAI_ETH_2026](references.md#references::ref::OpenAI_ETH_2026), whose accompanying Lean 4 development verifies exact bounded-width CNF counting at a weaker quantitative exponent.)*
 
 ---
 
@@ -133,6 +136,6 @@ For every integer $d \ge 2$ and every integer $1 \le h < d$:
 
    $$\sum_{\substack{1 \le h < d \\ \gcd(h, d) = 1}} e^{2 \pi i h / d} = \sum_{e \mid d} \mu(e) \sum_{\substack{1 \le h \le d \\ e \mid h}} e^{2 \pi i h / d} = \sum_{e \mid d} \mu(e) \sum_{t = 1}^{d / e} e^{2 \pi i t / (d / e)}.$$
 
-   For each divisor $e \mid d$ with $q := d / e \ge 2$, setting $\zeta := e^{2 \pi i / q} \neq 1$ gives $\sum_{t = 1}^q \zeta^t = \zeta (\zeta^q - 1) / (\zeta - 1) = 0$; for $e = d$, the single term $t = 1$ equals $1$. Thus only $e = d$ survives, yielding the Ramanujan sum evaluation $c_d(1) = \mu(d)$.
+   For each divisor $e \mid d$ with $q := d / e \ge 2$, setting $\zeta := e^{2 \pi i / q} \neq 1$ gives $\sum_{t = 1}^q \zeta^t = \zeta (\zeta^q - 1) / (\zeta - 1) = 0$; for $e = d$, the single term $t = 1$ equals $1$. Thus only $e = d$ survives, yielding the standard Ramanujan sum evaluation modulo $d$, which equals $\mu(d)$.
 
    By part 1, the map $h \mapsto (h, u, v)$ is a bijection between coprime residues $1 \le h < d$ and integer triples $(h, u, v)$ obeying $1 \le h < d$, $1 \le u < d$, $0 \le v < h$, and $u h = v d + 1$, establishing the second equality. $\blacksquare$

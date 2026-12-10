@@ -29,9 +29,9 @@ Fix $M \ge 16$ and an integer triple $\ell = (\ell_d, \ell_m, \ell_y) \in \mathb
 <a id="quadrature_engine::lem::quad_decomp"></a>`lem::quad_decomp` << [mtm_btn::def::mtm](mtm_btn.md#mtm_btn::def::mtm), [def::quad_weight](#quadrature_engine::def::quad_weight)
 
 **Lemma (Dyadic-Boxed Rotated Laplace–Cauchy Decomposition).**
-Fix $r \ge 1$, $M \ge 16$, an integer accuracy parameter $P_1 \ge 20 r M$, and a dyadic triple $\ell = (\ell_d, \ell_m, \ell_y)$ as in [quad_weight](#quadrature_engine::def::quad_weight). There exists a deterministic index set $\mathcal{Q}(\ell)$ of size $|\mathcal{Q}(\ell)| = O(M P_1^9)$ with an absolute implied constant, computable on an MTM<sup>[mtm](mtm_btn.md#mtm_btn::def::mtm)</sup> in $\mathrm{poly}(M, P_1)$ bit time and space.
+Fix integers $r \ge 1$, $M \ge 16$, $P_1 \ge 20 r M$, and a dyadic triple $\ell = (\ell_d, \ell_m, \ell_y)$ as in [quad_weight](#quadrature_engine::def::quad_weight). For fixed $(M, P_1, \ell)$, there exists a deterministic index set $\mathcal{Q}(\ell)$ of size $|\mathcal{Q}(\ell)| = O(M P_1^9)$ with an absolute implied constant, computable on an MTM<sup>[mtm](mtm_btn.md#mtm_btn::def::mtm)</sup> in $\mathrm{poly}(M, P_1)$ bit time and space.
 
-For each $\sigma \in \mathcal{Q}(\ell)$ there exist an explicit scalar $\lambda_\sigma \in \mathbb{C}$ with $|\lambda_\sigma| = O(M)$ (absolute implied constant) and bitwise factors $\alpha_{\sigma, j}^{(d)}, \alpha_{\sigma, j}^{(h)}, \alpha_{\sigma, j}^{(m)}, \alpha_{\sigma, j}^{(y)} \in \mathbb{C}$ for $0 \le j < M$ satisfying:
+For each $\sigma \in \mathcal{Q}(\ell)$ there exist an explicit scalar $\lambda_\sigma \in \mathbb{C}$ with $|\lambda_\sigma| = O(M)$ (absolute implied constant) and bitwise factors $\alpha_{\sigma, j}^{(d)}, \alpha_{\sigma, j}^{(h)}, \alpha_{\sigma, j}^{(m)}, \alpha_{\sigma, j}^{(y)} \in \mathbb{C}$ for $0 \le j < M$ satisfying (with convention $z^0 := 1$):
 
 1. *(Uniform approximation.)* For every tuple $(d, h, m, y)$ in the dyadic box<sup>[quad_weight](#quadrature_engine::def::quad_weight)</sup> with binary digits $d_j, h_j, m_j, y_j \in \{0, 1\}$,
 
@@ -49,7 +49,7 @@ For each $\sigma \in \mathcal{Q}(\ell)$ there exist an explicit scalar $\lambda_
 
    $$\widetilde{d} := \frac{d}{2^{\ell_d}} \in [1, 2), \qquad \widetilde{h} := \frac{h}{2^{\ell_d}} \in (0, 2), \qquad \widetilde{m} := \frac{m}{2^{\ell_m}} \in [1, 2), \qquad \widetilde{y} := \frac{y}{2^{\ell_y}} \in [1, 2),$$
 
-   observing that $\widetilde{h} / \widetilde{d} = h / d \in (0, 1)$. Extending the Cauchy-kernel method of [Ni_2026](references.md#references::ref::Ni_2026), we discretize the three analytic factors of $W(d, h, m, y)$ using Cauchy's integral formula and the periodic trapezoidal rule<sup>[Trefethen_Weideman_2014](references.md#references::ref::Trefethen_Weideman_2014)</sup> with a common node count $L_1 = \Theta(P_1)$. Here $\log z$ denotes the principal logarithm on the right half-plane $\mathrm{Re}(z) > 0$.
+   observing that $\widetilde{h} / \widetilde{d} = h / d \in (0, 1)$. Extending the Cauchy-kernel method of [Ni_2026](references.md#references::ref::Ni_2026), we discretize the three analytic factors of $W(d, h, m, y)$ using Cauchy's integral formula and the periodic trapezoidal rule<sup>[Trefethen_Weideman_2014](references.md#references::ref::Trefethen_Weideman_2014)</sup> with a common integer node count $L_1 := c_1 P_1$ for a sufficiently large fixed integer $c_1 \ge 1$. Here $\log z$ denotes the principal logarithm on the right half-plane $\mathrm{Re}(z) > 0$.
 
    - *Exponential factor $e^{2 \pi i h / d}$.* Take the circle $z_1(\theta) = 1/2 + e^{i \theta}$ of radius $1$ centered at $1/2$. On the strip $|\mathrm{Im} \theta| \le \log(3/2)$, we have $|e^{i \theta}| \in [2/3, 3/2]$, whence
 
@@ -97,32 +97,32 @@ For each $\sigma \in \mathcal{Q}(\ell)$ there exist an explicit scalar $\lambda_
 
      $$\int_{-\infty}^{\infty} |f(u \pm i \pi / 4)| \mathrm{d} u \le \int_{-\infty}^{\infty} e^u \exp\Bigl(-\frac{1}{2} \cos\frac{5 \pi}{12} \cdot e^u\Bigr) \mathrm{d} u = \frac{2}{\cos(5 \pi / 12)} = O(1)$$
 
-     and obeys $|f(\tau)| \le e^\tau \exp(-e^\tau / 2)$ on $\mathbb{R}$. Truncating to the half-open interval $\tau \in [-3 P_1, \log(6 P_1))$ on the mesh $\tau_\nu := -3 P_1 + \nu \eta$ ($L_0 = \Theta(P_1^2)$) with step $\eta := (3 P_1 + \log(6 P_1)) / L_0 = \Theta(1 / P_1)$ leaves continuous and discrete tails bounded by
+     and obeys $|f(\tau)| \le e^\tau \exp(-e^\tau / 2)$ on $\mathbb{R}$. Truncating to the half-open interval $\tau \in [-3 P_1, \log(6 P_1))$ on the mesh $\tau_\nu := -3 P_1 + \nu \eta$ with integer node count $L_0 := c_0 P_1^2$ (for a sufficiently large fixed integer $c_0 \ge 1$) and step $\eta := (3 P_1 + \log(6 P_1)) / L_0 = \Theta(1 / P_1)$ leaves continuous and discrete tails bounded by
 
      $$\int_{-\infty}^{-3 P_1} e^\tau \mathrm{d} \tau = e^{-3 P_1}, \qquad \int_{6 P_1}^{\infty} e^{-t / 2} \mathrm{d} t = 2 e^{-3 P_1}, \qquad \eta \sum_{\nu < 0 \text{ or } \nu \ge L_0} |f(\tau_\nu)| = O(e^{-3 P_1}),$$
 
      where the omitted endpoint $\tau_{L_0} = \log(6 P_1)$ contributes $\eta |f(\log(6 P_1))| \le 6 P_1 \eta e^{-3 P_1} = O(e^{-3 P_1})$. Combining the imported infinite-mesh real-line strip error $O(e^{-\pi^2 / (2 \eta)})$<sup>[Trefethen_Weideman_2014](references.md#references::ref::Trefethen_Weideman_2014)</sup> with these truncated tails, retaining the $L_0$ nodes $t_{\nu_1} := e^{\tau_{\nu_1}} \in (0, 6 P_1)$ ($0 \le \nu_1 < L_0$) incurs total finite-mesh error $O(e^{-\pi^2 / (2 \eta)} + e^{-3 P_1}) = O(2^{-2 P_1})$.
 
-   - *Rotated Laplace integrals for $v_2 := z_2(\phi_{n_2}) - \widetilde{m}$ and $v_3 := z_3(\psi_{n_3}) - \widetilde{y}$.* On the dyadic box, the top bits $m_{\ell_m} = 1$ and $y_{\ell_y} = 1$ are fixed, so write $\widetilde{m} = 1 + \delta_m$ with $\delta_m := \sum_{j = 0}^{\ell_m - 1} m_j 2^{j - \ell_m} \in [0, 1)$, giving $v_2 = (e^{i \phi_{n_2}} + 1/2) - \delta_m$, and expand $v_3$ identically. Rotating by $e^{-i \phi_{n_2}}$ yields
+   - *Rotated Laplace integrals for $v_2 := z_2(\phi_{n_2}) - \widetilde{m}$ and $v_3 := z_3(\psi_{n_3}) - \widetilde{y}$.* On the dyadic box, the top bits $m_{\ell_m} = 1$ and $y_{\ell_y} = 1$ are fixed, so write $\widetilde{m} = 1 + \delta_m$ with $\delta_m := \sum_{j = 0}^{\ell_m - 1} m_j 2^{j - \ell_m} \in [0, 1)$, giving $v_2 = (e^{i \phi_{n_2}} + 1/2) - \delta_m$, and analogously $\widetilde{y} = 1 + \delta_y$ with $\delta_y := \sum_{j = 0}^{\ell_y - 1} y_j 2^{j - \ell_y} \in [0, 1)$, giving $v_3 = (e^{i \psi_{n_3}} + 1/2) - \delta_y$. Rotating by $e^{-i \phi_{n_2}}$ yields
 
      $$\mathrm{Re}\bigl(e^{-i \phi_{n_2}} v_2\bigr) \ge \frac{1}{2}, \qquad \bigl|e^{-i \phi_{n_2}} v_2\bigr| \le \frac{3}{2}, \qquad \bigl|\arg\bigl(e^{-i \phi_{n_2}} v_2\bigr)\bigr| \le \frac{\pi}{6},$$
 
-     together with $\mathrm{Re}(e^{-i \phi_{n_2}} (z_2(\phi_{n_2}) - 1)) = 1 + (1/2) \cos \phi_{n_2} \ge 1/2 > 0$. Therefore the exact same half-open truncation $[-3 P_1, \log(6 P_1))$ and $L_0 = \Theta(P_1^2)$ nodes apply to $v_2^{-1}$ and $v_3^{-1}$ with error $O(2^{-2 P_1})$, and each outer shift factor $\exp(-t_{\nu_2} e^{-i \phi_{n_2}} (z_2(\phi_{n_2}) - 1))$ has modulus at most $e^{-t_{\nu_2} / 2} \le 1$, with the identical bound for $v_3$ at $t_{\nu_3}$.
+     together with $\mathrm{Re}(e^{-i \phi_{n_2}} (z_2(\phi_{n_2}) - 1)) = 1 + (1/2) \cos \phi_{n_2} \ge 1/2 > 0$. Therefore the exact same half-open truncation $[-3 P_1, \log(6 P_1))$ and $L_0 = c_0 P_1^2$ nodes apply to $v_2^{-1}$ and $v_3^{-1}$ with error $O(2^{-2 P_1})$, and each outer shift factor $\exp(-t_{\nu_2} e^{-i \phi_{n_2}} (z_2(\phi_{n_2}) - 1))$ has modulus at most $e^{-t_{\nu_2} / 2} \le 1$, with the identical bound for $v_3$ at $t_{\nu_3}$.
 
-   - *Assembly and error budget.* Let $\mathcal{Q}(\ell)$ be the Cartesian product of the $L_1^3 = O(P_1^3)$ Cauchy triples, the $\ell_d + 2 = O(M)$ sub-terms of [d_tilde_expand](#quadrature_engine::eq::d_tilde_expand), and the $L_0^3 = O(P_1^6)$ Laplace triples, giving $|\mathcal{Q}(\ell)| = O(M P_1^9)$.
+   - *Assembly and error budget.* Let $\mathcal{Q}(\ell)$ consist of all tuples $\sigma = (n_1, n_2, n_3, \nu_1, \nu_2, \nu_3, k)$ with $0 \le n_a < L_1$ and $0 \le \nu_a < L_0$ ($a \in \{1, 2, 3\}$) together with $k \in \{-1, 0, \dots, \ell_d\}$, where $k = -1$ indexes the constant term $1 - 2^{-\ell_d - 1}$ in [d_tilde_expand](#quadrature_engine::eq::d_tilde_expand) and $0 \le k \le \ell_d$ indexes the signed bitwise terms, giving $|\mathcal{Q}(\ell)| = L_1^3 L_0^3 (\ell_d + 2) = O(M P_1^9)$.
 
-     Since each Laplace weight satisfies $t_{\nu_i} \eta = O(1)$, the Cauchy weights in [cauchy_exp](#quadrature_engine::eq::cauchy_exp) and [cauchy_invlog](#quadrature_engine::eq::cauchy_invlog) are $O(1)$, and the Cauchy weight in [cauchy_log](#quadrature_engine::eq::cauchy_log) is $O(M)$, every combined outer scalar obeys $|\lambda_\sigma| = O(M)$. Choosing the absolute constants in $L_1 = \Theta(P_1)$ and $L_0 = \Theta(P_1^2)$ sufficiently large ensures that multiplying the three approximations yields total error $O(M \cdot 2^{-2 P_1}) \le 2^{-P_1}$ for all $M \ge 16$ and $P_1 \ge 20 r M$.
+     Since each Laplace weight satisfies $t_{\nu_a} \eta = O(1)$ ($a \in \{1, 2, 3\}$), the Cauchy weights in [cauchy_exp](#quadrature_engine::eq::cauchy_exp) and [cauchy_invlog](#quadrature_engine::eq::cauchy_invlog) are $O(1)$, and the Cauchy weight in [cauchy_log](#quadrature_engine::eq::cauchy_log) is $O(M)$, every combined outer scalar obeys $|\lambda_\sigma| = O(M)$. Choosing the fixed integers $c_1, c_0 \ge 1$ in $L_1 = c_1 P_1$ and $L_0 = c_0 P_1^2$ sufficiently large ensures that multiplying the three approximations yields total error $O(M \cdot 2^{-2 P_1}) \le 2^{-P_1}$ for all $M \ge 16$ and $P_1 \ge 20 r M$.
 
 2. **Partial-product growth bound.**
    Expanding the Laplace exponentials in binary gives, for $0 \le j \le \ell_d$,
 
    $$\alpha_{\sigma, j}^{(d)} = \exp\bigl(-t_{\nu_1} e^{-i \theta_{n_1}} z_1(\theta_{n_1}) 2^{j - \ell_d}\bigr), \qquad \alpha_{\sigma, j}^{(h)} = \exp\bigl(t_{\nu_1} e^{-i \theta_{n_1}} 2^{j - \ell_d}\bigr),$$
 
-   setting both to $1$ for $j > \ell_d$ and negating $\alpha_{\sigma, k}^{(d)}$ on the $k$-th sub-term of [d_tilde_expand](#quadrature_engine::eq::d_tilde_expand). For $m$ and $y$, set
+   setting both to $1$ for $j > \ell_d$ and negating $\alpha_{\sigma, k}^{(d)}$ on the $k$-th sub-term ($0 \le k \le \ell_d$) of [d_tilde_expand](#quadrature_engine::eq::d_tilde_expand). For $m$ and $y$, set
 
    $$\alpha_{\sigma, j}^{(m)} := \exp\bigl(t_{\nu_2} e^{-i \phi_{n_2}} 2^{j - \ell_m}\bigr) \quad (0 \le j < \ell_m), \qquad \alpha_{\sigma, j}^{(y)} := \exp\bigl(t_{\nu_3} e^{-i \psi_{n_3}} 2^{j - \ell_y}\bigr) \quad (0 \le j < \ell_y),$$
 
-   and $1$ at all higher indices. Because $|z_1(\theta_{n_1})| \le 3/2$, $\sum_{j = 0}^{\ell_d} 2^{j - \ell_d} < 2$, $\sum_{j = 0}^{\ell_m - 1} 2^{j - \ell_m} < 1$, $\sum_{j = 0}^{\ell_y - 1} 2^{j - \ell_y} < 1$, and $t_{\nu_i} < 6 P_1$, we obtain
+   and $1$ at all higher indices. Because $|z_1(\theta_{n_1})| \le 3/2$, $\sum_{j = 0}^{\ell_d} 2^{j - \ell_d} < 2$, $\sum_{j = 0}^{\ell_m - 1} 2^{j - \ell_m} < 1$, $\sum_{j = 0}^{\ell_y - 1} 2^{j - \ell_y} < 1$, and $t_{\nu_a} < 6 P_1$ ($a \in \{1, 2, 3\}$), we obtain
 
    $$\prod_{j = 0}^{M - 1} \max\bigl(1, |\alpha_{\sigma, j}^{(d)}|\bigr) \max\bigl(1, |\alpha_{\sigma, j}^{(h)}|\bigr) \le \exp\bigl(6 P_1 \cdot (3/2 + 1) \cdot 2\bigr) = \exp(30 P_1),$$
 
@@ -136,11 +136,11 @@ For each $\sigma \in \mathcal{Q}(\ell)$ there exist an explicit scalar $\lambda_
 <a id="quadrature_engine::lem::matrix_chain"></a>`lem::matrix_chain` << [mtm_btn::def::mtm](mtm_btn.md#mtm_btn::def::mtm), [mtm_btn::def::btn](mtm_btn.md#mtm_btn::def::btn), [mtm_btn::as::btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle)
 
 **Lemma (Linear-Precision CRT Block-Grouped Matrix-Chain Contraction).**
-Fix integers $r \ge 1$, $M \ge 16$, $C_1, C_2, C_3 \ge 1$, and $s \ge \max(r M, s_0(r))$ (for a sufficiently large threshold $s_0(r)$). Suppose a uniformly polynomial-time evaluable bipartite indicator BTN<sup>[btn](mtm_btn.md#mtm_btn::def::btn)</sup> $\mathcal{N}_0 = (G_0, \{T_v\})$ with $\{0, 1\}$-valued local tensors has support $\mathcal{D} := \mathcal{D}(\mathcal{N}_0)$ obeying $|\mathcal{D}| \le 2^{C_1 r M}$, $|E(G_0)| = O(s)$, and $\Delta(G_0) \le \lceil s^{9/10} \rceil$.
+Fix integers $r \ge 1$, $M \ge 16$, $C_1, C_2, C_3 \ge 1$, and $s \ge \max(r M, s_0(r))$ (for a sufficiently large threshold $s_0(r) \ge 2$). Suppose a uniformly polynomial-time evaluable bipartite indicator BTN<sup>[btn](mtm_btn.md#mtm_btn::def::btn)</sup> $\mathcal{N}_0 = (G_0, \{T_v\})$ with $\{0, 1\}$-valued local tensors has support $\mathcal{D} := \mathcal{D}(\mathcal{N}_0)$ obeying $|\mathcal{D}| \le 2^{C_1 r M}$, $|E(G_0)| = O(s)$, and $\Delta(G_0) \le \lceil s^{9/10} \rceil$.
 
-Let $(x_1, \dots, x_K)$ be $1 \le K \le 8 r M$ distinct designated bit edges of $G_0$ whose ordered edge list is computable from the instance description in $\mathrm{poly}(s)$ bit time and space, and let $w_1, \dots, w_K \in \mathbb{C}$ satisfy $\prod_{t = 1}^K \max(1, |w_t|) \le 2^{C_2 r^2 M}$. For any integer accuracy parameter $1 \le P_1 \le C_3 r M$, set
-$$P_0 := P_1 + (C_1 + 2 C_2 + 10) r^2 M + \lceil \log_2(2 K) \rceil, \qquad P := K P_0 + (C_1 + 2 C_2 + 10) r^2 M = O(r^3 M^2).$$
-If a single deterministic MTM<sup>[mtm](mtm_btn.md#mtm_btn::def::mtm)</sup>, given the instance description and $1 \le t \le K$, approximates $w_t$ to additive error $2^{-P_0 - 3}$ in $\mathrm{poly}(s)$ bit time and space, then under [btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle) (invoked solely at linear modulus precision $P_{\mathrm{lin}} = O(s)$), a deterministic MTM computes $\widehat{S} \in \mathbb{C}$ satisfying
+Let $(e_1, \dots, e_K)$ be $1 \le K \le 8 r M$ distinct designated edges of $G_0$ (with assigned bits $x_t := x(e_t) \in \{0, 1\}$) whose ordered edge list is computable from the instance description in $\mathrm{poly}(s)$ bit time and space, and let $w_1, \dots, w_K \in \mathbb{C}$ satisfy $\prod_{t = 1}^K \max(1, |w_t|) \le 2^{C_2 r^2 M}$. For any integer accuracy parameter $1 \le P_1 \le C_3 r M$, set
+$$P_0 := P_1 + (C_1 + 2 C_2 + 10) r^2 M + \lceil \log_2(2 K) \rceil, \qquad P_{\mathrm{rec}} := K P_0 + (C_1 + 2 C_2 + 10) r^2 M = O(r^3 M^2).$$
+If a single deterministic MTM<sup>[mtm](mtm_btn.md#mtm_btn::def::mtm)</sup>, given the instance description and $1 \le t \le K$, approximates $w_t$ to additive error $2^{-P_0 - 3}$ in $\mathrm{poly}(s)$ bit time and space, then under [btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle) (invoked solely at linear modulus precision $P_{\mathrm{lin}} = O(s)$), a deterministic MTM computes a dyadic approximation $\widehat{S} \in 2^{-K P_0} (\mathbb{Z} + i \mathbb{Z})$ satisfying
 $$\Biggl| \widehat{S} - \sum_{x \in \mathcal{D}} \prod_{t = 1}^K w_t^{x_t} \Biggr| \le 2^{-P_1}$$
 in bit time $2^{O(s / \sqrt{\log s})}$ and working space $\mathrm{poly}(s)$ bits, with implied constants depending only on $r$, $C_1$, $C_2$, $C_3$, the graph-size constant of $\mathcal{N}_0$, and the polynomial time and space bounds of the uniform base-network, edge-list, and weight evaluators.
 
@@ -161,7 +161,9 @@ in bit time $2^{O(s / \sqrt{\log s})}$ and working space $\mathrm{poly}(s)$ bits
    <a id="quadrature_engine::eq::matrix_contractions"></a>`eq::matrix_contractions`
    $$Z_\beta := \sum_{x \in \mathcal{D}} \bigl(A_K(x_K) \cdots A_1(x_1)\bigr)_{\beta, 0} \in \mathbb{Z} \qquad (\beta \in \{0, 1\})$$
 
-   equal $2^{K P_0} \sum_{x \in \mathcal{D}} \mathrm{Re}(\prod_{t = 1}^K \widehat{w}_t^{x_t})$ for $\beta = 0$ and $2^{K P_0} \sum_{x \in \mathcal{D}} \mathrm{Im}(\prod_{t = 1}^K \widehat{w}_t^{x_t})$ for $\beta = 1$.
+   satisfy
+
+   $$Z_0 + i Z_1 = 2^{K P_0} \sum_{x \in \mathcal{D}} \prod_{t = 1}^K \widehat{w}_t^{x_t}.$$
 
    By [w_round](#quadrature_engine::ineq::w_round), $|\widehat{w}_t| \le \max(1, |w_t|) (1 + 2^{-P_0})$. Since $K 2^{-P_0} < 1/2$, we obtain
 
@@ -171,22 +173,24 @@ in bit time $2^{O(s / \sqrt{\log s})}$ and working space $\mathrm{poly}(s)$ bits
    Hence the signed integers in [matrix_contractions](#quadrature_engine::eq::matrix_contractions) satisfy
 
    <a id="quadrature_engine::ineq::Z_bound"></a>`ineq::Z_bound`
-   $$|Z_\beta| \le 2^{K P_0} |\mathcal{D}| \cdot 2^{C_2 r^2 M + 1} \le 2^{K P_0 + (C_1 + C_2) r^2 M + 1} < 2^{P - 2}.$$
+   $$|Z_\beta| \le 2^{K P_0} |\mathcal{D}| \cdot 2^{C_2 r^2 M + 1} \le 2^{K P_0 + (C_1 + C_2) r^2 M + 1} < 2^{P_{\mathrm{rec}} - 2}.$$
 
 2. **CRT block-grouped reduction to linear modulus precision.**
-   To compute $Z_0$ and $Z_1$ using only linear modulus precision $P_{\mathrm{lin}} = O(s)$ in [btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle), scan integers sequentially by trial division in $\mathrm{poly}(P) = \mathrm{poly}(s)$ bit time and space to generate the first $L_q := P + 1$ primes $q_1 < q_2 < \dots < q_{L_q}$. Since every prime is at least $2$, their product obeys $Q_{\mathrm{CRT}} := \prod_{i = 1}^{L_q} q_i \ge 2^{P + 1} > 2^P$; by Chebyshev's prime counting bound<sup>[Montgomery_Vaughan_2007](references.md#references::ref::Montgomery_Vaughan_2007)</sup>, the largest prime satisfies $q_{L_q} = O(P \log(P + 2)) = \mathrm{poly}(s)$, so every prime $q$ in the list obeys $\log_2 q = O(\log s)$.
+   To compute $Z_0$ and $Z_1$ using only linear modulus precision $P_{\mathrm{lin}} = O(s)$ in [btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle), scan integers sequentially by trial division in $\mathrm{poly}(P_{\mathrm{rec}}) = \mathrm{poly}(s)$ bit time and space to generate the first $N_{\mathrm{CRT}} := P_{\mathrm{rec}} + 1$ primes $q_1 < q_2 < \dots < q_{N_{\mathrm{CRT}}}$.
 
-   Fix $\beta \in \{0, 1\}$ and a prime $q$ from this list. Partition the $K \le 8 r M = O(s)$ matrix sites into $B := \lceil K / b \rceil = O(s / \log s)$ contiguous blocks $I_1, \dots, I_B$ of size at most $b := \lceil \log_2 s \rceil$.
+   Since every prime is at least $2$, their product obeys $Q_{\mathrm{CRT}} := \prod_{m = 1}^{N_{\mathrm{CRT}}} q_m \ge 2^{P_{\mathrm{rec}} + 1} > 2^{P_{\mathrm{rec}}}$; by Chebyshev's prime counting bound<sup>[Montgomery_Vaughan_2007](references.md#references::ref::Montgomery_Vaughan_2007)</sup>, the largest prime satisfies $q_{N_{\mathrm{CRT}}} = O(P_{\mathrm{rec}} \log(P_{\mathrm{rec}} + 2)) = \mathrm{poly}(s)$, so every prime $q$ in the list obeys $\log_2 q = O(\log s)$.
 
-   Tap each distinct edge $x_t$ of $\mathcal{N}_0$ via a degree-$3$ fanout vertex and at most two degree-$2$ equality subdivisions from part 1 of [basic_gadgets](mtm_btn.md#mtm_btn::lem::basic_gadgets) so all tapped copies lie on the side opposite to the block vertices, and introduce $B - 1$ Boolean state edges $\xi_1, \dots, \xi_{B - 1} \in \{0, 1\}$, subdivided once if needed for bipartiteness (with fixed boundary states $\xi_0 = 0$ and $\xi_B = \beta$).
+   Fix $\beta \in \{0, 1\}$ and a prime $q$ from this list. Partition the $K \le 8 r M = O(s)$ matrix sites into $B := \lceil K / b_{\mathrm{blk}} \rceil = O(s / \log s)$ contiguous blocks $I_1, \dots, I_B$ of size at most $b_{\mathrm{blk}} := \lceil \log_2 s \rceil$.
 
-   For each block $j \in \{1, \dots, B\}$, place a vertex incident to the at most $b$ tapped bit edges $\{x_t : t \in I_j\}$ and boundary states $(\xi_{j - 1}, \xi_j)$, with local tensor
+   Tap each distinct edge $e_t$ of $\mathcal{N}_0$ via a degree-$3$ fanout vertex and at most two degree-$2$ equality subdivisions from part 1 of [basic_gadgets](mtm_btn.md#mtm_btn::lem::basic_gadgets) so all tapped copies lie on the side opposite to the block vertices, and introduce $B - 1$ Boolean state edges $\xi_1, \dots, \xi_{B - 1} \in \{0, 1\}$, subdivided once if needed for bipartiteness (with fixed boundary states $\xi_0 = 0$ and $\xi_B = \beta$).
+
+   For each block $j \in \{1, \dots, B\}$, place a vertex incident to the at most $b_{\mathrm{blk}}$ tapped bit edges $\{e_t : t \in I_j\}$ and boundary states $(\xi_{j - 1}, \xi_j)$, with local tensor
 
    $$T_j^{(q)}\bigl(x|_{I_j}, \xi_{j - 1}, \xi_j\bigr) := \Biggl(\Biggl(\prod_{t \in I_j}^{\leftarrow} A_t(x_t)\Biggr)_{\xi_j, \xi_{j - 1}} \bmod q\Biggr) \in \{0, 1, \dots, q - 1\},$$
 
    where the ordered product multiplies $A_t(x_t)$ from largest to smallest $t \in I_j$ modulo $q$ and returns its unique nonnegative residue in $[0, q - 1]$, while all base vertices of $\mathcal{N}_0$ keep entries in $\{0, 1\}$.
 
-   The resulting bipartite network $\mathcal{N}_{q, \beta}$ has edge count $|E(\mathcal{N}_{q, \beta})| = |E(G_0)| + O(K + B) = O(s)$ and maximum degree $\Delta(\mathcal{N}_{q, \beta}) \le \max(\Delta(G_0), b + 2, 3) \le \lceil s^{9/10} \rceil$ for $s \ge s_0(r)$. Evaluating any block tensor multiplies at most $b$ explicit $2 \times 2$ integer matrices modulo $q$ (with entries reduced modulo $q$ from $(u_t, v_t)$ in $\mathrm{poly}(s)$ time), so the family $\{\mathcal{N}_{q, \beta}\}$ is uniformly polynomial-time evaluable.
+   The resulting bipartite network $\mathcal{N}_{q, \beta}$ has edge count $|E(\mathcal{N}_{q, \beta})| = |E(G_0)| + O(K + B) = O(s)$ and maximum degree $\Delta(\mathcal{N}_{q, \beta}) \le \max(\Delta(G_0), b_{\mathrm{blk}} + 2, 3) \le \lceil s^{9/10} \rceil$ for $s \ge s_0(r)$. Evaluating any block tensor multiplies at most $b_{\mathrm{blk}}$ explicit $2 \times 2$ integer matrices modulo $q$ (with entries reduced modulo $q$ from $(u_t, v_t)$ in $\mathrm{poly}(s)$ time), so the family $\{\mathcal{N}_{q, \beta}\}$ is uniformly polynomial-time evaluable.
 
    Because every base entry lies in $\{0, 1\}$ and every block entry lies in $[0, q - 1]$, the exact unreduced nonnegative integer contraction $Z_{\mathrm{unred}}^{(q, \beta)} \in \mathbb{Z}_{\ge 0}$ satisfies
 
@@ -199,9 +203,9 @@ in bit time $2^{O(s / \sqrt{\log s})}$ and working space $\mathrm{poly}(s)$ bits
    obeys the linear-precision hypothesis $1 \le P_{\mathrm{lin}} \le C' s$ of [btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle). Invoking [btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle) over $\mathbb{Z} / 2^{P_{\mathrm{lin}}} \mathbb{Z}$ therefore recovers $Z_{\mathrm{unred}}^{(q, \beta)}$ without wrap-around, and reducing modulo $q$ gives $Z_{\mathrm{unred}}^{(q, \beta)} \equiv Z_\beta \pmod q$ because expanding the $B - 1$ state sums over $\xi_1, \dots, \xi_{B - 1}$ reproduces [matrix_contractions](#quadrature_engine::eq::matrix_contractions) modulo $q$.
 
 3. **CRT reconstruction and telescoping error bound.**
-   Iterating over all $L_q = P + 1 = \mathrm{poly}(s)$ primes $q$ and reconstructing $Z_\beta \bmod Q_{\mathrm{CRT}}$ via the Chinese Remainder Theorem in $\mathrm{poly}(s)$ bit time and space determines the unique signed integer $Z_\beta \in (-2^{P - 1}, 2^{P - 1})$ by [Z_bound](#quadrature_engine::ineq::Z_bound) and $Q_{\mathrm{CRT}} > 2^P$. Total bit time across all $2 L_q$ oracle calls is $2 L_q \cdot 2^{O(s / \sqrt{\log s})} = 2^{O(s / \sqrt{\log s})}$ in $\mathrm{poly}(s)$ working space.
+   Iterating over all $N_{\mathrm{CRT}} = P_{\mathrm{rec}} + 1 = \mathrm{poly}(s)$ primes $q$ and reconstructing $Z_\beta \bmod Q_{\mathrm{CRT}}$ via the Chinese Remainder Theorem in $\mathrm{poly}(s)$ bit time and space determines the unique signed integer $Z_\beta \in (-2^{P_{\mathrm{rec}} - 1}, 2^{P_{\mathrm{rec}} - 1})$ by [Z_bound](#quadrature_engine::ineq::Z_bound) and $Q_{\mathrm{CRT}} > 2^{P_{\mathrm{rec}}}$. Total bit time across all $2 N_{\mathrm{CRT}}$ oracle calls is $2 N_{\mathrm{CRT}} \cdot 2^{O(s / \sqrt{\log s})} = 2^{O(s / \sqrt{\log s})}$ in $\mathrm{poly}(s)$ working space.
 
-   Setting $\widehat{S} := 2^{-K P_0} (Z_0 + i Z_1)$ recovers $\sum_{x \in \mathcal{D}} \prod_{t = 1}^K \widehat{w}_t^{x_t}$ exactly. Finally, for each $x \in \mathcal{D}$, telescoping across $1 \le j \le K$ and using [w_round](#quadrature_engine::ineq::w_round) and [hat_prod](#quadrature_engine::ineq::hat_prod) (since the index sets $t < j$ and $t > j$ are disjoint) gives
+   Setting $\widehat{S} := 2^{-K P_0} (Z_0 + i Z_1) \in 2^{-K P_0} (\mathbb{Z} + i \mathbb{Z})$ recovers $\sum_{x \in \mathcal{D}} \prod_{t = 1}^K \widehat{w}_t^{x_t}$ exactly. Finally, for each $x \in \mathcal{D}$, telescoping across $1 \le j \le K$ and using [w_round](#quadrature_engine::ineq::w_round) and [hat_prod](#quadrature_engine::ineq::hat_prod) (since the index sets $t < j$ and $t > j$ are disjoint) gives
 
    $$\Biggl| \prod_{t = 1}^K \widehat{w}_t^{x_t} - \prod_{t = 1}^K w_t^{x_t} \Biggr| \le \sum_{j = 1}^K \Biggl(\prod_{t < j} |\widehat{w}_t|^{x_t}\Biggr) |\widehat{w}_j - w_j| \Biggl(\prod_{t > j} |w_t|^{x_t}\Biggr) \le 2 K \cdot 2^{C_2 r^2 M - P_0}.$$
 
@@ -219,14 +223,18 @@ in bit time $2^{O(s / \sqrt{\log s})}$ and working space $\mathrm{poly}(s)$ bits
 Let $r \ge 1$, $M \ge 1$ be integers, and write $L_t := \mathrm{lcm}(1, 2, \dots, t)$ (applied at $t = M'$ in search and at $t = M$ in affine counting).
 
 1. *(Size and computability.)* One has $L_M \le 2^{2 M}$, and a deterministic MTM<sup>[mtm](mtm_btn.md#mtm_btn::def::mtm)</sup> computes $L_M$ in $\mathrm{poly}(M)$ bit time and space.
-2. *(Unique recovery.)* If $S \in \mathbb{Q}$ and $\widehat{S} \in \mathbb{C}$ satisfy $L_M^r S \in \mathbb{Z}$ and $|\widehat{S} - S| \le 1 / (4 L_M^r)$, then
+2. *(Unique recovery.)* If $S \in \mathbb{Q}$ and $\widehat{S} \in \mathbb{C}$ satisfy $L_M^r S \in \mathbb{Z}$ and $|\widehat{S} - S| \le 1 / (4 L_M^r)$, then (with $\mathrm{round}(\cdot)$ denoting nearest-integer rounding)
 
    $$S = L_M^{-r} \mathrm{round}\bigl(L_M^r \mathrm{Re}(\widehat{S})\bigr).$$
 
 **Proof.**
 
 1. **Size and computability.**
-   By Chebyshev's elementary estimate $\psi(M) = \log L_M \le (2 \log 2) M$<sup>[Montgomery_Vaughan_2007](references.md#references::ref::Montgomery_Vaughan_2007)</sup>, we have $L_M \le 2^{2 M}$. Computing $L_M$ iteratively via $\ell_1 := 1$ and $\ell_m := \ell_{m - 1} \cdot m / \gcd(\ell_{m - 1}, m)$ for $2 \le m \le M$ performs $M - 1$ Euclidean GCD and multiplication steps on $O(M)$-bit integers, taking $\mathrm{poly}(M)$ bit time and space.
+   By Chebyshev's elementary estimate for the second Chebyshev function,
+
+   $$\psi(M) := \sum_{n \le M} \Lambda(n) = \log L_M \le (2 \log 2) M$$
+
+   (see [Montgomery_Vaughan_2007](references.md#references::ref::Montgomery_Vaughan_2007)), we have $L_M \le 2^{2 M}$. Computing $L_M$ iteratively via $\ell_1 := 1$ and $\ell_m := \ell_{m - 1} \cdot m / \gcd(\ell_{m - 1}, m)$ for $2 \le m \le M$ performs $M - 1$ Euclidean GCD and multiplication steps on $O(M)$-bit integers, taking $\mathrm{poly}(M)$ bit time and space.
 
 2. **Unique recovery.**
    Because $S \in \mathbb{R}$, we have $|\mathrm{Re}(\widehat{S}) - S| \le |\widehat{S} - S| \le 1 / (4 L_M^r)$, so

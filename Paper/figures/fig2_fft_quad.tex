@@ -71,7 +71,7 @@
 
 \layerbox{\xFour}{\yA}{\wFour}{\hA}{navy}{5.\ 2-stage IDFT}
 \node[align=center, font=\footnotesize] at ({\xFour + \wFour/2}, {\yA + 0.90})
-  {Root $\rho^{-1}$, $D^{-1}$\\exact $c_j < p$\\$c_j = 0$ ($j \Ge 2 K_0$)};
+  {Root $\rho^{-1}$,\\scale $D^{-1}$, $c_j < p$\\$c_j = 0$ ($j \Ge 2 K_0$)};
 
 \layerbox{\xFive}{\yA}{\wFive}{\hA}{teal}{6.\ Carry chain}
 \node[align=center, font=\footnotesize] at ({\xFive + \wFive/2}, {\yA + 0.90})
@@ -105,8 +105,7 @@
    (error $\Le 2^{-P_1}$)};
 
 \draw[bigarr, amber, very thick] (4.60, \yB + 2.05) -- (6.30, \yB + 2.05)
-  node[midway, above=3pt, font=\footnotesize, black] {fix $\sigma, q$}
-  node[midway, below=3pt, font=\footnotesize, black] {$b = \lceil\log_2 s\rceil$};
+  node[midway, above=3pt, font=\footnotesize, black] {fix $\sigma, q, \beta$};
 
 % Right: CRT Block-Grouped Matrix Chain over linear modulus Z / 2^{P_lin} Z
 \fill[slatefill, rounded corners=4pt] (6.40, \yB) rectangle (17.00, \yB + \hB);
@@ -116,7 +115,7 @@
   {CRT block-grouped BTN $\mathcal{N}_{q,\beta}$ over $\Z / 2^{P_{\mathrm{lin}}} \Z$ ($P_{\mathrm{lin}} = O(s)$)};
 
 \node[anchor=north, align=center, font=\footnotesize] at (11.70, \yB + \hB - 0.56)
-  {$B = O(s / \log s)$ blocks (size $\Le b$, block-vertex degree $\Le b + 2$)\\
+  {$B = O(s / \log s)$ blocks (width $b_{\mathrm{blk}} = \lceil \log_2 s \rceil$, block degree $\Le b_{\mathrm{blk}} + 2$)\\
    nonnegative local entries in $[0, q - 1]$};
 
 % State chain row with generous spacing around \xi_{B-1}
@@ -153,7 +152,7 @@
 \draw[thick, navy] (13.78, \yB + 1.04) -- node[right=2pt, font=\footnotesize] {$x|_{I_B}$} (TB.south);
 
 \node[font=\footnotesize] at (8.50, 0.72)
-  {Oracle~2 ($P_{\mathrm{lin}} = O(s)$) over $L_q = P + 1$ primes $q$ $\to$ CRT lift $Z_0, Z_1 \in (-2^{P-1}, 2^{P-1})$ $\to$ $\widehat{S} = 2^{-K P_0}(Z_0 + i Z_1)$};
+  {Oracle~2 ($P_{\mathrm{lin}} = O(s)$) over $N_{\mathrm{CRT}} = P_{\mathrm{rec}} + 1$ primes $q$ $\to$ CRT lift $Z_0, Z_1 \in (-2^{P_{\mathrm{rec}}-1}, 2^{P_{\mathrm{rec}}-1})$ $\to$ $\widehat{S} = 2^{-K P_0}(Z_0 + i Z_1)$};
 
 \node[font=\small\bfseries] at (8.50, 0.16)
   {(b) Rotated Laplace--Cauchy quadrature and linear-precision CRT matrix chain (Lemmas~5 and~6)};

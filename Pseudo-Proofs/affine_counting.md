@@ -17,9 +17,9 @@ Using the $O(M)$-edge exact powering gadget of [power_gadget](fft_mul_gadget.md#
 <a id="affine_counting::def::affine_counts"></a>`def::affine_counts` << [mtm_btn::def::mtm](mtm_btn.md#mtm_btn::def::mtm)
 
 **Definition (Affine Prime-Pattern Count and Correlation Sums).**
-Fix an integer arity $r \ge 1$, a range $N \ge 1$, positive slopes $a = (a_1, \dots, a_r) \in \mathbb{Z}_{> 0}^r$, shifts $b = (b_1, \dots, b_r) \in \mathbb{Z}^r$, and a bit-length bound $M \ge 3$ (ensuring $\log M > 1$ and $\log\log M > 0$) satisfying
+Fix integers $r \ge 1$, $N \ge 1$, positive slopes $a = (a_1, \dots, a_r) \in \mathbb{Z}_{> 0}^r$, shifts $b = (b_1, \dots, b_r) \in \mathbb{Z}^r$, and an integer bit-length bound $M \ge 3$ (ensuring $\log M > 1$ and $\log\log M > 0$) satisfying
 $$\max_{1 \le i \le r} \bigl(a_i N + |b_i|\bigr) \le 2^M.$$
-Define the *affine prime-pattern count* and, for any exponent tuple $(j_1, \dots, j_r) \in \mathbb{Z}_{\ge 1}^r$, the *weighted prime-power correlation sum* by
+With integer summation variables $n, y_1, \dots, y_r$, define the *affine prime-pattern count* and, for any exponent tuple $(j_1, \dots, j_r) \in \mathbb{Z}_{\ge 1}^r$, the *weighted prime-power correlation sum* by
 $$\pi_{a, b}(N) := \#\bigl\{1 \le n \le N : a_1 n + b_1, \dots, a_r n + b_r \text{ are all prime}\bigr\},$$
 $$\Pi_{a, b}^{(j_1, \dots, j_r)}(N) := \sum_{\substack{1 \le n \le N, \; y_1, \dots, y_r \ge 2 \\ a_i n + b_i = y_i^{j_i} \; (1 \le i \le r)}} \prod_{i = 1}^r \frac{\Lambda(y_i)}{\log y_i}.$$
 
@@ -39,7 +39,11 @@ and working space $\mathrm{poly}(M)$ bits, where implied constants depend only o
 
    Assume now $M \ge M_0(r)$. Any index $n \in [1, N]$ for which some coordinate $i$ satisfies $a_i n + b_i = y_i^{j_i}$ with $y_i \in \{2, 3\}$ is uniquely fixed by $n = (y_i^{j_i} - b_i) / a_i$. Across all $1 \le i \le r$ and $y_i \in \{2, 3\}$, there are at most $2 r$ such integer candidates in $[1, N]$.
 
-   Enumerate and deduplicate these candidates, form $x_i := a_i n + b_i$ for each $1 \le i \le r$, and test each coordinate via deterministic perfect-power detection<sup>[Bernstein_1998](references.md#references::ref::Bernstein_1998)</sup> and AKS primality testing<sup>[AKS_2004](references.md#references::ref::AKS_2004)</sup> in $\mathrm{poly}(M)$ bit time. Reject $n$ if any $x_i < 2$, if any $x_i$ is not a prime power $p_i^{\nu_i}$, or if $j_i \nmid \nu_i$; otherwise add $\prod_{i = 1}^r (j_i / \nu_i)$ to form their exact rational contribution $S_0$.
+   Enumerate and deduplicate these candidates, form $x_i := a_i n + b_i$ for each $1 \le i \le r$, and first reject $n$ if any $x_i < 2$.
+
+   On each surviving candidate ($x_i \ge 2$ for all $1 \le i \le r$), apply deterministic perfect-power extraction<sup>[Bernstein_1998](references.md#references::ref::Bernstein_1998)</sup> to write $x_i = p_i^{\nu_i}$ with primitive base $p_i \ge 2$ and maximal exponent $\nu_i \ge 1$ ($\nu_i = 1$ when $x_i$ is not a proper power), and test primality of $p_i$ via AKS<sup>[AKS_2004](references.md#references::ref::AKS_2004)</sup> in $\mathrm{poly}(M)$ bit time.
+
+   Reject $n$ if any $p_i$ is composite or $j_i \nmid \nu_i$; otherwise add $\prod_{i = 1}^r (j_i / \nu_i)$ to form their exact rational contribution $S_0$ (which satisfies $L_M^r S_0 \in \mathbb{Z}$).
 
    For all remaining indices $n \in [1, N]$ with every $y_i \ge 4$, expand each von Mangoldt factor via $\Lambda(y_i) = \sum_{d_i m_i = y_i} \mu(d_i) \log m_i$<sup>[Montgomery_Vaughan_2007](references.md#references::ref::Montgomery_Vaughan_2007)</sup> into
 
@@ -61,24 +65,32 @@ and working space $\mathrm{poly}(M)$ bits, where implied constants depend only o
    - *Affine shift and $O(M')$-edge exact power.* For each $1 \le i \le r$, introduce an $M'$-bit intermediate wire $w_i$, enforce $w_i = z_i + b_i$ via part 4 of [basic_gadgets](mtm_btn.md#mtm_btn::lem::basic_gadgets) (overflow-free since $|b_i| \le 2^M < 2^{M'}$ and $a_i n + b_i \le 2^M < 2^{M'}$, and rejecting $a_i n + b_i < 0$), and couple $w_i$ to the $O(M')$-edge exact powering gadget $y_i^{j_i} = w_i$ from part 1 of [power_gadget](fft_mul_gadget.md#fft_mul_gadget::lem::power_gadget) together with $4 \le y_i \le 2^M$ from part 3 of [basic_gadgets](mtm_btn.md#mtm_btn::lem::basic_gadgets).
    - *Bézout witness blocks.* For each $i \in I$, attach three copies of [fft_mul](fft_mul_gadget.md#fft_mul_gadget::prop::fft_mul), a $2 M'$-bit $+1$ shift, and range and strict-comparison gadgets from part 3 of [basic_gadgets](mtm_btn.md#mtm_btn::lem::basic_gadgets) to enforce $d_i m_i = y_i$ (upper $M'$ bits clamped to $0$), $d_i, m_i \ge 2$, $h_i < d_i$ explicitly (with $0 \le v_i < h_i$ enforcing $h_i \ge 1$), and $u_i h_i = v_i d_i + 1$.
 
-   Because every internal gadget has unit multiplicity, projection of the BTN support $\mathcal{D}(\mathcal{N}_I)$ onto the witness wires is a bijection with $\mathcal{D}_I$. Each $n \in [1, N]$ uniquely fixes every $y_i$, and each pair $(d_i, h_i) \in [0, 2^{M'} - 1]^2$ determines at most one $(m_i, u_i, v_i)$ by $d_i m_i = y_i$ and part 1 of [bezout_witness](mtm_btn.md#mtm_btn::lem::bezout_witness) (none when $d_i \nmid y_i$ or $\gcd(d_i, h_i) > 1$), so
+   Because every internal gadget has unit multiplicity, projection of the BTN support $\mathcal{D}(\mathcal{N}_I)$ onto the witness wires is a bijection with $\mathcal{D}_I$. Each admissible $n \in [1, N]$ uniquely fixes $y_1, \dots, y_r$, and each pair $(d_i, h_i) \in [0, 2^{M'} - 1]^2$ determines at most one $(m_i, u_i, v_i)$ by $d_i m_i = y_i$ and part 1 of [bezout_witness](mtm_btn.md#mtm_btn::lem::bezout_witness) (none when $d_i \nmid y_i$ or $\gcd(d_i, h_i) > 1$), so
 
    $$|\mathcal{D}_I| \le 2^{(2 |I| + 1) M'} \le 2^{3 r M'}, \qquad |E(\mathcal{N}_I)| = O(s) = O(r M'), \qquad \Delta(\mathcal{N}_I) = O(\sqrt{M \log M}).$$
 
    For $I = \varnothing$, since $0 \le \Sigma_\varnothing \le N < 2^{2 M'}$, contracting $\mathcal{N}_\varnothing$ once over $\mathbb{Z} / 2^{2 M'} \mathbb{Z}$ via [btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle) (which obeys $2 M' \le 2 s$) returns the exact integer $\Sigma_\varnothing$.
 
-   For each non-empty $I$, partition $\mathcal{D}_I$ over the $O((M')^{3 |I|})$ dyadic box tuples<sup>[quad_weight](quadrature_engine.md#quadrature_engine::def::quad_weight)</sup> (each $y_i \ge 4$ ensures $\ell_{y_i} \ge 2$) by clamping the leading-one bit and all higher zero bits on $d_i, m_i, y_i$ for each $i \in I$ while retaining $1 \le h_i < d_i$, and apply [quad_decomp](quadrature_engine.md#quadrature_engine::lem::quad_decomp) at bit-width $M'$ with $P_1 = 20 r M'$ to each $i \in I$, yielding $O_r(M^{13 |I|})$ outer sub-calls with $|\prod_{i \in I} \lambda_{\sigma_i}| = O_r(M^{|I|})$.
+   For each non-empty $I$, partition $\mathcal{D}_I$ over the $O((M')^{3 |I|})$ dyadic box tuples $\{\ell^{(i)}\}_{i \in I}$<sup>[quad_weight](quadrature_engine.md#quadrature_engine::def::quad_weight)</sup> (each $y_i \ge 4$ ensures $\ell_{y_i} \ge 2$) by clamping the leading-one bit and all higher zero bits on $d_i, m_i, y_i$ for each $i \in I$ while retaining $1 \le h_i < d_i$.
+
+   Apply [quad_decomp](quadrature_engine.md#quadrature_engine::lem::quad_decomp) at bit-width $M'$ with $P_1 = 20 r M'$ to each $i \in I$, yielding $O_r(M^{13 |I|})$ outer sub-calls indexed by tuples $\{(\ell^{(i)}, \sigma_i)\}_{i \in I}$ with $\sigma_i \in \mathcal{Q}(\ell^{(i)})$ and $|\prod_{i \in I} \lambda_{\ell^{(i)}, \sigma_i}| = O_r(M^{|I|})$.
 
 3. **Linear-precision CRT matrix chain, telescoping error, and rounding.**
-   Combining the per-coordinate bound $\exp(42 P_1) = \exp(840 r M')$ from part 2 of [quad_decomp](quadrature_engine.md#quadrature_engine::lem::quad_decomp) across the $|I| \le r$ coordinates gives a joint partial-product bound $\exp(840 r^2 M') < 2^{1212 r^2 M'}$. Part 3 of [quad_decomp](quadrature_engine.md#quadrature_engine::lem::quad_decomp) with $P_2 = P_0 + 3 = \mathrm{poly}(s)$ supplies the $2^{-P_0 - 3}$ approximability required by [matrix_chain](quadrature_engine.md#quadrature_engine::lem::matrix_chain) at bit-width $M'$ and size parameter $s = r M'$ with fixed integer constants $C_1 = 3$, $C_2 = 1212$, and $C_3 = 20$, and parameters $P_1 = 20 r M'$, $K = 4 |I| M' \le 4 r M'$, and $P = O(r^3 M^2)$.
+   With $P_{0, I}$ and $P_{\mathrm{rec}, I}$ defined by [matrix_chain](quadrature_engine.md#quadrature_engine::lem::matrix_chain) at $K_I := 4 |I| M' \le 4 r M'$, part 3 of [quad_decomp](quadrature_engine.md#quadrature_engine::lem::quad_decomp) at $P_2 = P_{0, I} + 3 = \mathrm{poly}(s)$ supplies the $2^{-P_{0, I} - 3}$ approximability required by [matrix_chain](quadrature_engine.md#quadrature_engine::lem::matrix_chain), while combining the per-coordinate bound $\exp(42 P_1) = \exp(840 r M')$ from part 2 of [quad_decomp](quadrature_engine.md#quadrature_engine::lem::quad_decomp) across the $|I| \le r$ coordinates gives the joint partial-product bound $\exp(840 r^2 M') < 2^{1212 r^2 M'}$.
 
-   Evaluate each sub-call via the linear-precision CRT block-grouped matrix chain of [matrix_chain](quadrature_engine.md#quadrature_engine::lem::matrix_chain) (invoking [btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle) at precision $P_{\mathrm{lin}} = O(s)$) in bit time $2^{O_r(M / \sqrt{\log M})}$ and $\mathrm{poly}(M)$ space.
+   Thus each sub-call satisfies [matrix_chain](quadrature_engine.md#quadrature_engine::lem::matrix_chain) at bit-width $M'$ and size parameter $s = r M'$ with fixed integer constants $C_1 = 3$, $C_2 = 1212$, and $C_3 = 20$, and parameters $P_1 = 20 r M'$, $K_I = 4 |I| M'$, and $P_{\mathrm{rec}, I} = O(r^3 M^2)$.
 
-   Compute the outer factor $\prod_{i \in I} \lambda_{\sigma_i}$ to $P_0$ fractional bits in $\mathrm{poly}(M)$ bit time and space by evaluating each factor via part 3 of [quad_decomp](quadrature_engine.md#quadrature_engine::lem::quad_decomp) to additive error $O_r(M^{-r} 2^{-P_0})$. Take the exact real part of each dyadic product and sum over aligned binary denominators in a single $O(r^3 M^2)$-bit signed integer accumulator, avoiding rounding drift and keeping each sub-call's scaling error below
+   Evaluate each sub-call via the linear-precision CRT block-grouped matrix chain of [matrix_chain](quadrature_engine.md#quadrature_engine::lem::matrix_chain) (invoking [btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle) at precision $P_{\mathrm{lin}} = O(s)$) in bit time $2^{O_r(M / \sqrt{\log M})}$ and $\mathrm{poly}(M)$ space, returning a dyadic output in $2^{-K_I P_{0, I}} (\mathbb{Z} + i \mathbb{Z})$.
 
-   $$2^{-P_0} \cdot 2^{C_1 r M' + C_2 r^2 M' + 1} < 2^{-20 r M'}.$$
+   To form the outer factor $\prod_{a \in I} \lambda_{\ell^{(a)}, \sigma_a}$, evaluate each coordinate factor via part 3 of [quad_decomp](quadrature_engine.md#quadrature_engine::lem::quad_decomp) to additive error $O_r(M^{-r} 2^{-P_{0, I}})$ in $\mathrm{poly}(M)$ bit time and space, multiply these approximations, and round the product's real and imaginary parts onto $2^{-P_{0, I} - 2} \mathbb{Z}$, achieving absolute error at most $2^{-P_{0, I}}$.
 
-   On $\mathcal{D}_I$, writing $W_i := W(d_i, h_i, m_i, y_i)$, each factor obeys $|W_i| = (\log m_i) / (\log y_i) < 1$ and its quadrature sum $\widehat{W}_i$ obeys $|\widehat{W}_i - W_i| \le 2^{-20 r M'}$ by part 1 of [quad_decomp](quadrature_engine.md#quadrature_engine::lem::quad_decomp). Telescoping across $i \in I$ gives
+   For each non-empty subset $I$, every dyadic product has common denominator $2^{E_I}$ with $E_I := (K_I + 1) P_{0, I} + 2$; setting $E_* := \max_{I \neq \varnothing} E_I = O(r^3 M^2)$ and left-shifting each subset-$I$ numerator by $E_* - E_I$ bits aligns all non-empty subsets over $2^{E_*}$ in a single $O(r^3 M^2)$-bit signed integer accumulator. Taking exact real parts avoids rounding drift and keeps each sub-call's scalar-approximation error below
+
+   $$2^{-P_{0, I}} \cdot 2^{C_1 r M' + C_2 r^2 M' + 1} < 2^{-20 r M'}.$$
+
+   The exact terms $S_0$ (with $L_M^r S_0 \in \mathbb{Z}$) and $\Sigma_\varnothing$ are kept exact; their scaled integer contributions $L_M^r S_0$ and $L_M^r \Sigma_\varnothing$ are added after scaling the dyadic quadrature accumulator by $L_M^r$ before rounding.
+
+   On $\mathcal{D}_I$, set $W_i := W(d_i, h_i, m_i, y_i)$ for $i \in I$; each coordinate obeys $|W_i| = (\log m_i) / (\log y_i) < 1$ and its quadrature sum $\widehat{W}_i$ obeys $|\widehat{W}_i - W_i| \le 2^{-20 r M'}$ by part 1 of [quad_decomp](quadrature_engine.md#quadrature_engine::lem::quad_decomp). Telescoping across $i \in I$ gives
 
    $$\Biggl|\prod_{i \in I} \widehat{W}_i - \prod_{i \in I} W_i\Biggr| \le |I| \bigl(1 + 2^{-20 r M'}\bigr)^{|I| - 1} 2^{-20 r M'} = O_r\bigl(2^{-20 r M'}\bigr).$$
 
@@ -86,7 +98,7 @@ and working space $\mathrm{poly}(M)$ bits, where implied constants depend only o
 
    $$O_r\bigl(2^{(2 r + 1) M' - 20 r M'}\bigr) < \frac{1}{8 L_M^r}, \qquad O_r\bigl(M^{14 r} 2^{-20 r M'}\bigr) < \frac{1}{8 L_M^r}.$$
 
-   Thus the total error across [subset_exp](#affine_counting::eq::subset_exp) is strictly below $1 / (4 L_M^r)$. Because every prime power $y_i = p_i^{\nu_i} \le a_i N + |b_i| \le 2^M$ has $1 \le \nu_i \le M$, each $\nu_i$ divides $L_M$ and hence $L_M^r \Pi_{a, b}^{(j_1, \dots, j_r)}(N) \in \mathbb{Z}$. Part 2 of [rounding](quadrature_engine.md#quadrature_engine::lem::rounding) therefore recovers $\Pi_{a, b}^{(j_1, \dots, j_r)}(N)$ exactly in bit time
+   Thus the total error across [subset_exp](#affine_counting::eq::subset_exp) is strictly below $1 / (4 L_M^r)$. Because every prime power $y_i = p_i^{e_i} \le a_i N + |b_i| \le 2^M$ has $1 \le e_i \le M$, each $e_i$ divides $L_M$ and hence $L_M^r \Pi_{a, b}^{(j_1, \dots, j_r)}(N) \in \mathbb{Z}$. Part 2 of [rounding](quadrature_engine.md#quadrature_engine::lem::rounding) therefore recovers $\Pi_{a, b}^{(j_1, \dots, j_r)}(N)$ exactly in bit time
 
    $$O_r\bigl(M^{13 r}\bigr) \cdot 2^{O_r(M / \sqrt{\log M})} = 2^{O_r(M / \sqrt{\log M})},$$
 
@@ -162,7 +174,7 @@ Because $T \mapsto \pi(T; N, k)$ is non-decreasing and first becomes positive at
 <a id="affine_counting::cor::twin_tuples"></a>`cor::twin_tuples` << [mtm_btn::def::mtm](mtm_btn.md#mtm_btn::def::mtm), [mtm_btn::as::btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle), [def::affine_counts](#affine_counting::def::affine_counts)
 
 **Corollary (Twin Primes and Prime $r$-Tuples).**
-Fix $r \ge 1$, $a \in \mathbb{Z}_{> 0}^r$, and $b \in \mathbb{Z}^r$ (for example, twin primes $\{n, n + 2\}$ or Sophie Germain primes $\{n, 2 n + 1\}$). Under [btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle), given $N \ge 2$ with $M := \max(3, \lfloor \log_2 N \rfloor + 1)$, a deterministic MTM<sup>[mtm](mtm_btn.md#mtm_btn::def::mtm)</sup> performs the following in bit time $2^{O(M / \sqrt{\log M})} = N^{o(1)}$ and working space $\mathrm{poly}(M)$ bits (with implied constants depending only on $r, a, b$):
+Fix $r \ge 1$, $a \in \mathbb{Z}_{> 0}^r$, and $b \in \mathbb{Z}^r$ (for example, twin primes $\{n, n + 2\}$, whose count $\pi_2(N)$ enumerates prime pairs $(n, n + 2)$ with $1 \le n \le N$, or Sophie Germain primes $\{n, 2 n + 1\}$). Under [btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle), given $N \ge 2$ with $M := \max(3, \lfloor \log_2 N \rfloor + 1)$, a deterministic MTM<sup>[mtm](mtm_btn.md#mtm_btn::def::mtm)</sup> performs the following in bit time $2^{O(M / \sqrt{\log M})} = N^{o(1)}$ and working space $\mathrm{poly}(M)$ bits (with implied constants depending only on $r, a, b$):
 
 1. *(Exact count.)* Computes $\pi_{a, b}(N)$.
 2. *(Dyadic search.)* Whenever $\pi_{a, b}(2 N) > \pi_{a, b}(N - 1)$, outputs the least $n \in [N, 2 N]$ such that $a_1 n + b_1, \dots, a_r n + b_r$ are all prime.
@@ -180,16 +192,16 @@ Fix $r \ge 1$, $a \in \mathbb{Z}_{> 0}^r$, and $b \in \mathbb{Z}^r$ (for example
 <a id="affine_counting::cor::goldbach"></a>`cor::goldbach` << [mtm_btn::def::mtm](mtm_btn.md#mtm_btn::def::mtm), [mtm_btn::as::btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle)
 
 **Corollary (Goldbach Partition Counts and Minimal Pair Search).**
-Let $N \ge 4$ be even with $M := \lfloor \log_2 N \rfloor + 1 \ge 3$, let $2 \le N_0 \le \lfloor N / 2 \rfloor$, and define
+Let $N \ge 4$ be even with $M := \lfloor \log_2 N \rfloor + 1 \ge 3$, let $N_0$ be an integer with $2 \le N_0 \le \lfloor N / 2 \rfloor$, and define
 $$G(N; N_0) := \#\bigl\{2 \le n_1 \le N_0 : n_1 \text{ and } N - n_1 \text{ are prime}\bigr\}, \qquad G(N) := G\bigl(N; \lfloor N / 2 \rfloor\bigr).$$
 Under [btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle), a deterministic MTM<sup>[mtm](mtm_btn.md#mtm_btn::def::mtm)</sup> computes $G(N; N_0)$, $G(N)$, and, whenever $G(N) > 0$, the lexicographically least prime pair $(p, q)$ with $p \le q$ and $p + q = N$, in bit time $2^{O(M / \sqrt{\log M})} = N^{o(1)}$ and working space $\mathrm{poly}(M)$ bits.
 
 **Proof.**
 Let $M_0 \ge 16$ be a sufficiently large absolute constant, handling $M < M_0$ directly in $O(1)$ bit time. For $M \ge M_0$, repeat the constructions of [coupled_eval](#affine_counting::lem::coupled_eval) and [mobius_inv](#affine_counting::lem::mobius_inv) for $r = 2$ at wire bit-width $M' = M + 1$, replacing the affine relations $a_i n + b_i$ by the overflow-free additive coupling $n_1 + n_2 = N$ and range $2 \le n_1 \le N_0$ from parts 2 and 3 of [basic_gadgets](mtm_btn.md#mtm_btn::lem::basic_gadgets), together with the $O(M')$-edge exact powering gadgets $y_1^{j_1} = n_1$ and $y_2^{j_2} = n_2$ from part 1 of [power_gadget](fft_mul_gadget.md#fft_mul_gadget::lem::power_gadget) for $1 \le j_1, j_2 \le M$.
 
-Because $n_1$ fixes $n_2 = N - n_1 \in [2, N - 2]$ and $N < 2^M < 2^{M'}$, the support satisfies $|\mathcal{D}_I| \le 2^{(2 |I| + 1) M'} \le 2^{6 M'}$ and every prime-power exponent divides $L_M$.
+Because $n_1$ fixes $n_2 = N - n_1 \in [2, N - 2]$ and $N < 2^M < 2^{M'}$, the support satisfies $|\mathcal{D}_I| \le 2^{(2 |I| + 1) M'} \le 2^{5 M'}$ and every prime-power exponent divides $L_M$.
 
-For each fixed pair $(j_1, j_2) \in \{1, \dots, M\}^2$, at most $4$ pairs satisfy $y_1 \in \{2, 3\}$ or $y_2 \in \{2, 3\}$. Deduplicate these candidates, verify $n_1 \in [2, N_0]$, $n_2 \ge 2$, and that each $n_i = p_i^{\nu_i}$ is a prime power with $j_i \mid \nu_i$ via Bernstein's perfect-power test<sup>[Bernstein_1998](references.md#references::ref::Bernstein_1998)</sup> and AKS<sup>[AKS_2004](references.md#references::ref::AKS_2004)</sup>, and sum their exact contributions.
+For each fixed pair $(j_1, j_2) \in \{1, \dots, M\}^2$, at most $4$ pairs satisfy $y_1 \in \{2, 3\}$ or $y_2 \in \{2, 3\}$. Deduplicate these candidates, first check $n_1 \in [2, N_0]$ and $n_2 \ge 2$ before calling Bernstein's perfect-power extraction<sup>[Bernstein_1998](references.md#references::ref::Bernstein_1998)</sup>, test primality of each primitive base via AKS<sup>[AKS_2004](references.md#references::ref::AKS_2004)</sup>, retain a pair only when each $n_i = p_i^{\nu_i}$ is a prime power with $j_i \mid \nu_i$ for both $i \in \{1, 2\}$, and accumulate their exact rational contributions $(j_1 / \nu_1) (j_2 / \nu_2)$ (adding their $L_M^2$-scaled integer sum immediately before rounding).
 
 On the remaining pairs with $y_1, y_2 \ge 4$, the identical four-subset quadrature, linear-precision CRT matrix-chain, and $L_M^2$-rounding analysis evaluates each weighted sum in bit time $2^{O(M / \sqrt{\log M})}$ and $\mathrm{poly}(M)$ space.
 
@@ -199,24 +211,24 @@ Full coordinatewise Möbius inversion over the $M^2$ pairs $(j_1, j_2) \in \{1, 
 
 <a id="affine_counting::rem::mult_summatory"></a>`rem::mult_summatory` << [mtm_btn::def::mtm](mtm_btn.md#mtm_btn::def::mtm), [mtm_btn::as::btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle)
 
-**Remark (Multiplicative Summatory Functions via Strict Sub-Networks).**
-For any integer $N \ge 2$ with bit-length $M := \lfloor \log_2 N \rfloor + 1$, strict sub-networks of the linear-edge framework (requiring neither logarithmic weights nor Möbius inversion) compute the four classical multiplicative summatory functions
+**Remark (Multiplicative Summatory Functions via the Same Linear-Edge Gadgets).**
+For any integer $N \ge 2$ with bit-length $M := \lfloor \log_2 N \rfloor + 1$, the same linear-edge gadgets (requiring neither logarithmic weights nor Möbius inversion) compute the four classical multiplicative summatory functions
 $$\sum_{d \le N} \mu(d), \qquad \sum_{d^2 m \le N} \mu(d), \qquad \sum_{d m \le N} 1, \qquad \sum_{d \le N} \varphi(d)$$
-on a deterministic MTM<sup>[mtm](mtm_btn.md#mtm_btn::def::mtm)</sup> under [btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle) in bit time $2^{O(M / \sqrt{\log M})} = N^{o(1)}$ and working space $\mathrm{poly}(M)$ bits.
+(summed over positive integers $d, m \in \mathbb{Z}_{\ge 1}$, with $m$ denoting the complementary positive factor in the squarefree and divisor sums) on a deterministic MTM<sup>[mtm](mtm_btn.md#mtm_btn::def::mtm)</sup> under [btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle) in bit time $2^{O(M / \sqrt{\log M})} = N^{o(1)}$ and working space $\mathrm{poly}(M)$ bits. *(For space reasons, the paper only outlines these four reductions without formal proofs; we record the complete reductions below.)*
 
 **Proof.**
 Handle bounded $M < M_0$ (for a sufficiently large absolute constant $M_0 \ge 16$) directly in $O(1)$ bit time. For $M \ge M_0$, work on $M' := M + 1$-bit wires using [basic_gadgets](mtm_btn.md#mtm_btn::lem::basic_gadgets) and [fft_mul](fft_mul_gadget.md#fft_mul_gadget::prop::fft_mul):
 
 1. **Mertens sum $\sum_{d \le N} \mu(d)$.**
-   Separate the $d = 1$ boundary term $+1$. For $2 \le d \le N$, substitute part 2 of [bezout_witness](mtm_btn.md#mtm_btn::lem::bezout_witness) into an $O(M)$-edge indicator BTN enforcing $2 \le d \le N$, $1 \le h < d$, $1 \le u < d$, $0 \le v < h$, and $u h = v d + 1$ (support size at most $2^{2 M'}$).
+   Separate the $d = 1$ boundary term $+1$. For $2 \le d \le N$, substitute part 2 of [bezout_witness](mtm_btn.md#mtm_btn::lem::bezout_witness) into an $O(M)$-edge indicator BTN enforcing $2 \le d \le N$ and coprime $1 \le h < d$ via bounded Bézout witnesses $1 \le u < d$, $0 \le v < h$, and $u h = v d + 1$ (support size at most $2^{2 M'}$).
 
    Partition over $O(M)$ dyadic intervals in $d$, apply the phase factor $e^{2 \pi i h / d}$ of [quad_decomp](quadrature_engine.md#quadrature_engine::lem::quad_decomp)<sup>[Ni_2026](references.md#references::ref::Ni_2026)</sup> and [matrix_chain](quadrature_engine.md#quadrature_engine::lem::matrix_chain) at accuracy $P_1 = 20 M'$, and round the integer total via [rounding](quadrature_engine.md#quadrature_engine::lem::rounding) (with denominator $1$).
 
 2. **Squarefree count $\sum_{d^2 m \le N} \mu(d)$.**
-   Separate the $d = 1$ boundary contribution $+N$ (from all $1 \le m \le N$). For $d \ge 2$ and $m \ge 1$, enforce $d^2 \le N$ and $d^2 m \le N$ via two copies of [fft_mul](fft_mul_gadget.md#fft_mul_gadget::prop::fft_mul) with upper $M'$ product bits clamped to $0$ (avoiding overflow) coupled to the bounded Bézout witness of [bezout_witness](mtm_btn.md#mtm_btn::lem::bezout_witness) (support size at most $2^{3 M'}$). Applying the phase factor $e^{2 \pi i h / d}$ of [quad_decomp](quadrature_engine.md#quadrature_engine::lem::quad_decomp), [matrix_chain](quadrature_engine.md#quadrature_engine::lem::matrix_chain), and integer rounding recovers the exact count.
+   Separate the $d = 1$ boundary contribution $+N$ (from all $1 \le m \le N$). For $d \ge 2$ and $m \ge 1$, enforce $d^2 \le N$ and $d^2 m \le N$ via two copies of [fft_mul](fft_mul_gadget.md#fft_mul_gadget::prop::fft_mul) with upper $M'$ product bits clamped to $0$ (avoiding overflow) coupled to the bounded Bézout witness for coprime $1 \le h < d$ from [bezout_witness](mtm_btn.md#mtm_btn::lem::bezout_witness) (support size at most $2^{3 M'}$). Applying the phase factor $e^{2 \pi i h / d}$ of [quad_decomp](quadrature_engine.md#quadrature_engine::lem::quad_decomp), [matrix_chain](quadrature_engine.md#quadrature_engine::lem::matrix_chain), and integer rounding recovers the exact count.
 
 3. **Divisor count $\sum_{d m \le N} 1$.**
-   Construct a single unweighted $O(M)$-edge indicator BTN enforcing $1 \le d, m \le N$ and $d m \le N$ via [fft_mul](fft_mul_gadget.md#fft_mul_gadget::prop::fft_mul) (upper $M'$ bits clamped to $0$) and [basic_gadgets](mtm_btn.md#mtm_btn::lem::basic_gadgets). Since $0 \le \sum_{d m \le N} 1 \le N^2 < 2^{2 M'}$, a single contraction over $\mathbb{Z} / 2^{2 M'} \mathbb{Z}$ via [btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle) returns the exact count directly.
+   Separate the $d = 1$ boundary term $+N$ or include $d \ge 1$ directly: construct a single unweighted $O(M)$-edge indicator BTN enforcing $1 \le d, m \le N$ and $d m \le N$ via [fft_mul](fft_mul_gadget.md#fft_mul_gadget::prop::fft_mul) (upper $M'$ bits clamped to $0$) and [basic_gadgets](mtm_btn.md#mtm_btn::lem::basic_gadgets). Since $0 \le \sum_{d m \le N} 1 \le N^2 < 2^{2 M'}$, a single contraction over $\mathbb{Z} / 2^{2 M'} \mathbb{Z}$ via [btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle) returns the exact count directly.
 
 4. **Totient sum $\sum_{d \le N} \varphi(d)$.**
    Separate the $d = 1$ boundary term $+1$. For $2 \le d \le N$, part 1 of [bezout_witness](mtm_btn.md#mtm_btn::lem::bezout_witness) bijects coprime residues $1 \le h < d$ onto bounded Bézout tuples $(h, u, v)$, so $\sum_{2 \le d \le N} \varphi(d) \le N^2 < 2^{2 M'}$ equals the unweighted contraction of the Bézout indicator BTN over $\mathbb{Z} / 2^{2 M'} \mathbb{Z}$ via [btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle).

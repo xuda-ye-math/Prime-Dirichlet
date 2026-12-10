@@ -140,11 +140,11 @@
 
 \pgfmathsetmacro{\xCfour}{3*\wL + 3*\gL + \wL/2}
 \pgfmathsetmacro{\xCone}{\wL/2}
-\draw[arr, rose, thick] (\xCfour, \yLoop) -- (\xCfour, 0.58) -- (\xCone, 0.58) -- (\xCone, \yLoop);
-\node[above=2pt, font=\footnotesize, rose] at (7.90, 0.58)
+\draw[arr, rose, thick] (\xCfour, \yLoop) -- (\xCfour, 0.48) -- (\xCone, 0.48) -- (\xCone, \yLoop);
+\node[above=2pt, font=\footnotesize, rose] at (7.90, 0.48)
   {composite: repeat (at most $2^{O(M \log\log M / \log M)}$ skips, Lemma~10)};
 
-\node[font=\small\bfseries] at (7.90, 0.08)
+\node[font=\small\bfseries] at (7.90, -0.02)
   {(b) Doubling, binary-search, and prime-power skipping loop of Algorithm~3 (Theorem~2)};
 
 \end{tikzpicture}

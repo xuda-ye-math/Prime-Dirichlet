@@ -6,7 +6,7 @@ imports:
 
 # Linear-Edge FFT Integer Multiplication and Powering Gadgets
 
-This module constructs an unconditional FFT prime modulus via Xylouris's Linnik constant $L < 5$, builds the two-stage Cooley–Tukey linear-edge multiplication BTN $G_{\mathrm{mul}}(M)$ of edge count $O(M)$ and maximum degree $O(\sqrt{M \log M})$, and derives both an $O(M)$-edge exact powering gadget (independent of $j$ for $1 \le j \le M$) and a modular powering gadget of $O(M (1 + \log j))$ edges.
+This module constructs an unconditional FFT prime modulus via Xylouris's Linnik constant $L_{\mathrm{Lin}} < 5$, builds the two-stage Cooley–Tukey linear-edge multiplication BTN $G_{\mathrm{mul}}(M)$ of edge count $O(M)$ and maximum degree $O(\sqrt{M \log M})$, and derives both an $O(M)$-edge exact powering gadget (independent of $j$ for $1 \le j \le M$) and a modular powering gadget of $O(M (1 + \log j))$ edges.
 
 ---
 
@@ -31,7 +31,7 @@ Then:
 
    $$Q < 2 (K_0 2^{2 b} + 1) = O\biggl(\frac{M^3}{\log M}\biggr).$$
 
-   Since $\gcd(1, Q) = 1$, invoking Xylouris's imported unconditional Linnik theorem ($L < 5$: for all coprime $1 \le k < Q$ with $Q \ge 2$, the least prime $p \equiv k \pmod Q$ obeys $p \le C_0 Q^5$ for an absolute constant $C_0 \ge 1$)<sup>[Xylouris_2018](references.md#references::ref::Xylouris_2018)</sup> yields
+   Since $\gcd(1, Q) = 1$, invoking Xylouris's imported unconditional Linnik theorem ($L_{\mathrm{Lin}} < 5$: for all coprime $1 \le k < Q$ with $Q \ge 2$, the least prime $p \equiv k \pmod Q$ obeys $p \le C_0 Q^5$ for an absolute constant $C_0 \ge 1$)<sup>[Xylouris_2018](references.md#references::ref::Xylouris_2018)</sup> yields
 
    $$p \le C_0 Q^5 = O\biggl(\frac{M^{15}}{(\log M)^5}\biggr) = O(M^{15}), \qquad w := \lceil \log_2 p \rceil = O(\log M).$$
 
@@ -46,12 +46,12 @@ Then:
 <a id="fft_mul_gadget::prop::fft_mul"></a>`prop::fft_mul` << [mtm_btn::def::btn](mtm_btn.md#mtm_btn::def::btn)
 
 **Proposition (Linear-Edge FFT Integer Multiplication BTN).**
-For $M \ge 16$, building on [Akshima_2026](references.md#references::ref::Akshima_2026), there is a uniformly polynomial-time evaluable bipartite BTN<sup>[btn](mtm_btn.md#mtm_btn::def::btn)</sup> $G_{\mathrm{mul}}(M)$ over $R$ with $\{0, 1\}$-valued local tensors and boundary wires representing $(x, y, z) \in [0, 2^M - 1]^2 \times [0, 2^{2 M} - 1]$ such that:
+For any integer $M \ge 16$, building on [Akshima_2026](references.md#references::ref::Akshima_2026), there is a uniformly polynomial-time evaluable bipartite BTN<sup>[btn](mtm_btn.md#mtm_btn::def::btn)</sup> $G_{\mathrm{mul}}(M)$ over $R$ with $\{0, 1\}$-valued local tensors and boundary wires representing integers $0 \le x, y < 2^M$ and $0 \le z < 2^{2 M}$ such that:
 
 1. *(Unit-multiplicity correctness.)* Contracting $G_{\mathrm{mul}}(M)$ over all internal edges yields $\mathbf{1}_{x \cdot y = z}$ with exact unit multiplicity on every valid triple $(x, y, z)$.
 2. *(Linear edge count and sublinear degree.)* One has $|E(G_{\mathrm{mul}}(M))| = O(M)$ and $\Delta(G_{\mathrm{mul}}(M)) = O(\sqrt{M \log M})$.
 
-For $M < 16$, a single degree-$4 M$ indicator vertex enforces $x \cdot y = z$ directly with $O(1)$ edges.
+For $1 \le M < 16$, a single degree-$4 M$ indicator vertex enforces $x \cdot y = z$ directly with $O(1)$ edges.
 
 **Proof.**
 
@@ -78,12 +78,12 @@ For $M < 16$, a single degree-$4 M$ indicator vertex enforces $x \cdot y = z$ di
 
      and at $j = 2 K_0 - 1$ additionally enforce $c_{2 K_0 - 1} = 0$ directly inside that carry vertex so every wire has two endpoints. Finally, subdivide same-part edges via part 1 of [basic_gadgets](mtm_btn.md#mtm_btn::lem::basic_gadgets) to guarantee bipartiteness.
 
-   Each exact linear convolution coefficient satisfies
+   Each exact linear convolution coefficient of the degree-$\le (K_0 - 1)$ base-$2^b$ digit polynomials (extending $x_u = y_v = 0$ outside $0 \le u, v < K_0$) satisfies
 
    <a id="fft_mul_gadget::ineq::conv_bound"></a>`ineq::conv_bound`
    $$0 \le \sum_{u + v = j} x_u y_v \le K_0 (2^b - 1)^2 < K_0 2^{2 b} < p$$
 
-   by [fft_prime](#fft_mul_gadget::lem::fft_prime), and vanishes for $j \ge 2 K_0 - 1$ since $x_u = y_v = 0$ for $u, v \ge K_0$. Thus the cyclic convolution modulo $p$ agrees with the exact integer convolution without wrap-around: $c_j = \sum_{u + v = j} x_u y_v \in [0, p - 1]$ for all $0 \le j < D$, with $c_j = 0$ for $j \ge 2 K_0 - 1$.
+   by [fft_prime](#fft_mul_gadget::lem::fft_prime), and vanishes for $j \ge 2 K_0 - 1$ since $x_u = y_v = 0$ for $u, v \ge K_0$ and $D \ge 2 K_0$. Thus the cyclic convolution modulo $p$ agrees with the exact integer convolution without wrap-around: $c_j = \sum_{u + v = j} x_u y_v \in [0, p - 1]$ for all $0 \le j < D$, with $c_j = 0$ for $j \ge 2 K_0 - 1$.
 
    We check by induction on $j$ that the carry bound $\gamma_j < K_0 2^b$ holds at every step. The base case $\gamma_0 = 0 < K_0 2^b$ holds trivially. If $\gamma_j < K_0 2^b$, then [conv_bound](#fft_mul_gadget::ineq::conv_bound) implies
 
@@ -111,13 +111,13 @@ For $M < 16$, a single degree-$4 M$ indicator vertex enforces $x \cdot y = z$ di
 <a id="fft_mul_gadget::lem::power_gadget"></a>`lem::power_gadget` << [mtm_btn::def::btn](mtm_btn.md#mtm_btn::def::btn)
 
 **Lemma (Exact and Modular Powering Gadgets).**
-Let $M \ge 2$.
+Let $M \ge 2$ be an integer.
 
 1. *(Exact powering in $O(M)$ edges.)* For any $1 \le j \le M$, enforcing $y^j = z$ on $M$-bit unsigned integers $y, z \in [0, 2^M - 1]$ is realized by a uniformly polynomial-time evaluable bipartite BTN<sup>[btn](mtm_btn.md#mtm_btn::def::btn)</sup> over $R$ with $\{0, 1\}$-valued local tensors, unit multiplicity, $O(M)$ edges (independent of $j$), and maximum degree $O(\sqrt{M \log M})$.
 2. *(Modular powering.)* For any $j \ge 1$, modulus $N \in [2, 2^M - 1]$, and residue $k \in [0, N - 1]$, enforcing $n^j \equiv k \pmod N$ on $n \in [0, 2^M - 1]$ is realized in uniform construction time $\mathrm{poly}(M + \log(j + 1))$ by a bipartite BTN<sup>[btn](mtm_btn.md#mtm_btn::def::btn)</sup> over $R$ with $\{0, 1\}$-valued local tensors, unit multiplicity, $O(M (1 + \log j))$ edges, and maximum degree $O(\sqrt{M \log M})$.
 
 **Proof.**
-Write $j$ in binary from most significant to least significant bit as
+Write $j$ in binary from most significant to least significant bit with digits $j_i \in \{0, 1\}$ as
 $$j = \sum_{i = 0}^{t - 1} j_i 2^{t - 1 - i}, \qquad j_0 = 1, \qquad t := \lfloor \log_2 j \rfloor + 1 = O(1 + \log j),$$
 and define the binary exponent prefixes $e_0 := 1$ and $e_i := 2 e_{i - 1} + j_i$ for $1 \le i \le t - 1$, so $e_{t - 1} = j$.
 
@@ -131,19 +131,21 @@ and define the binary exponent prefixes $e_0 := 1$ and $e_i := 2 e_{i - 1} + j_i
    <a id="fft_mul_gadget::ineq::width_sum"></a>`ineq::width_sum`
    $$\sum_{i = 0}^{t - 1} W_i = B \sum_{i = 0}^{t - 1} e_i \le 2 B j = 2 \bigl(\lfloor M / j \rfloor + 1\bigr) j \le 2 (M + j) \le 4 M.$$
 
-   Any $y \in [0, 2^M - 1]$ with $y^j < 2^M$ obeys $y < 2^{M / j} < 2^B$, so clamping the upper $M - B$ bits of $y$ to $0$ via part 2 of [basic_gadgets](mtm_btn.md#mtm_btn::lem::basic_gadgets) restricts $y$ to a $B$-bit word without excluding any solution. Fan out these $B$ bits through a binary tree of degree-$3$ vertices from part 1 of [basic_gadgets](mtm_btn.md#mtm_btn::lem::basic_gadgets) to supply one copy of $y$ to each step $i$ with $j_i = 1$; this fanout tree uses $O(B t) = O((M / j) \log(j + 1)) = O(M)$ edges.
+   Any $y \in [0, 2^M - 1]$ with $y^j < 2^M$ obeys $y < 2^{M / j} < 2^B$, so clamping the upper $M - B$ bits of $y$ to $0$ via part 2 of [basic_gadgets](mtm_btn.md#mtm_btn::lem::basic_gadgets) restricts $y$ to a $B$-bit word without excluding any solution.
+
+   Fan out these $B$ bits through a binary tree of degree-$3$ vertices from part 1 of [basic_gadgets](mtm_btn.md#mtm_btn::lem::basic_gadgets) to supply one copy of $y$ to the initial wire $v_0 = y$ and one copy to each step $i \ge 1$ with $j_i = 1$; this fanout tree uses $O(B t) = O((M / j) \log(j + 1)) = O(M)$ edges.
 
    Maintain intermediate power wires $v_i = y^{e_i}$ of bit-width $W_i$, starting with $v_0 = y$. Because $y < 2^B$, induction gives $y^{e_i} < 2^{B e_i} = 2^{W_i}$ with no overflow at any step. At each step $1 \le i \le t - 1$:
 
    - Duplicate $v_{i - 1}$ into two copies via $W_{i - 1}$ degree-$3$ fanout vertices from part 1 of [basic_gadgets](mtm_btn.md#mtm_btn::lem::basic_gadgets), and square $v_{i - 1}$ into a $2 W_{i - 1}$-bit wire $s_i = v_{i - 1}^2$ via [fft_mul](#fft_mul_gadget::prop::fft_mul).
    - If $j_i = 0$, identify $v_i = s_i$. If $j_i = 1$, zero-pad the supplied $B$-bit copy of $y$ to $2 W_{i - 1}$ bits (noting $2 W_{i - 1} \ge 2 B > B$) and multiply $s_i \cdot y$ into a $W_i$-bit wire $v_i$ via [fft_mul](#fft_mul_gadget::prop::fft_mul), clamping the upper $4 W_{i - 1} - W_i$ product bits to $0$.
 
-   Finally, since $W_{t - 1} = B j > M$, wire the lowest $M$ bits of $v_{t - 1} = y^j$ to $z$ and clamp the upper $B j - M$ bits of $v_{t - 1}$ to $0$, rejecting precisely those bases with $y^j \ge 2^M$. Since every width satisfies $W_i \le B j \le M + j \le 2 M$, applying [fft_mul](#fft_mul_gadget::prop::fft_mul) across all steps and summing via [width_sum](#fft_mul_gadget::ineq::width_sum) gives total edge count $O(\sum_{i = 0}^{t - 1} W_i + M) = O(M)$ (independent of $j$), maximum degree $O(\sqrt{M \log M})$, and unit multiplicity for all internal wires.
+   Finally, since $W_{t - 1} = B j > M$, wire the lowest $M$ bits of $v_{t - 1} = y^j$ to $z$ and clamp the upper $B j - M$ bits of $v_{t - 1}$ to $0$, rejecting precisely those bases with $y^j \ge 2^M$. Since every width satisfies $W_i \le B j \le M + j \le 2 M$, applying [fft_mul](#fft_mul_gadget::prop::fft_mul) at widths at most $W_i \le 2 M$ across all steps and summing via [width_sum](#fft_mul_gadget::ineq::width_sum) gives total edge count $O(\sum_{i = 0}^{t - 1} W_i + M) = O(M)$ (independent of $j$), maximum degree $O(\sqrt{M \log M})$, and unit multiplicity for all internal wires.
 
 2. **Modular powering.**
-   First perform an initial Euclidean reduction $n = q N + u$ with $0 \le u < N$ and $0 \le q < 2^M$ by clamping $N$, forming the $2 M$-bit product $q N$ via [fft_mul](#fft_mul_gadget::prop::fft_mul), zero-padding $n$ and $u$ to $2 M$ bits, and attaching $2 M$-bit overflow-free addition and $u < N$ from [basic_gadgets](mtm_btn.md#mtm_btn::lem::basic_gadgets). This uniquely fixes $q = \lfloor n / N \rfloor < 2^M$ and $u = n \bmod N \in [0, N - 1]$.
+   First perform an initial Euclidean reduction $n = q_0 N + u$ with $0 \le u < N$ and $0 \le q_0 < 2^M$ by clamping $N$, forming the $2 M$-bit product $q_0 N$ via [fft_mul](#fft_mul_gadget::prop::fft_mul), zero-padding $n$ and $u$ to $2 M$ bits, and attaching $2 M$-bit overflow-free addition and $u < N$ from [basic_gadgets](mtm_btn.md#mtm_btn::lem::basic_gadgets). This uniquely fixes $q_0 = \lfloor n / N \rfloor < 2^M$ and $u = n \bmod N \in [0, N - 1]$.
 
-   Fan out the $M$ bits of $u$ through a binary tree of degree-$3$ vertices from part 1 of [basic_gadgets](mtm_btn.md#mtm_btn::lem::basic_gadgets) to supply one copy of $u$ to each step $i$ with $j_i = 1$. Execute binary exponentiation modulo $N$ using at most $2 t$ modular multiplication steps on residues $a, b \in [0, N - 1]$, duplicating the accumulator via $M$ degree-$3$ fanout vertices at each squaring step.
+   Fan out the $M$ bits of $u$ through a binary tree of degree-$3$ vertices from part 1 of [basic_gadgets](mtm_btn.md#mtm_btn::lem::basic_gadgets) to supply one copy of $u$ to the initial accumulator and one copy to each step $i \ge 1$ with $j_i = 1$. Execute binary exponentiation modulo $N$ using at most $2 t$ modular multiplication steps on residues $a, b \in [0, N - 1]$, duplicating the accumulator via $M$ degree-$3$ fanout vertices at each squaring step.
 
    Each modular multiplication enforces $a b = q N + u'$ together with the explicit remainder comparator $u' < N$ from part 3 of [basic_gadgets](mtm_btn.md#mtm_btn::lem::basic_gadgets), using two copies of [fft_mul](#fft_mul_gadget::prop::fft_mul) and $2 M$-bit overflow-free addition with $u'$ zero-padded to $2 M$ bits. Since $0 \le a, b < N < 2^M$ implies $0 \le a b \le (N - 1)^2 < N^2 < 2^{2 M}$, the comparator $0 \le u' < N$ forces $q N \le a b < N^2$ and hence $q = \lfloor a b / N \rfloor \in [0, N - 1]$ with $u' = a b \bmod N$ uniquely determined by Euclidean division, costing $O(M)$ edges per step.
 

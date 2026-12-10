@@ -2,7 +2,7 @@
 
 ## Project Status
 
-- **Manuscript (`Paper/`):** **Complete.** The 29-page LaTeX manuscript (`Paper/main.tex`, `Paper/refs.bib`, `Paper/main.pdf`, and Figures 1–4) is finalized.
+- **Manuscript (`Paper/`):** **Complete.** The 31-page LaTeX manuscript (`Paper/main.tex`, `Paper/refs.bib`, `Paper/main.pdf`, and Figures 1–4) is finalized.
 - **Pseudo Proofs (`Pseudo-Proofs/`):** **Complete.** The 6-module self-contained [Pseudo Proofs](https://github.com/xuda-ye-math/Pseudo-Proofs) blueprint and bibliography (`Pseudo-Proofs/references.md`) are aligned with the final manuscript and pass strict automated validation.
 - **C++20 Benchmark (`Codes/`):** **Complete.** All 4,096 empirical runs across dyadic moduli from $2^8$ to $2^{1024}$ and the 3-panel scaling plots are recorded and reproduced.
 - **Lean 4 Formalization:** **In Progress.** The repository is actively advancing the Lean 4 formalization of the main theorems on top of a machine-level multitape Turing machine (`FinTM2`) foundation (`Lean/` is currently excluded from Git tracking while under active development).
@@ -15,7 +15,7 @@ Given coprime integers $1 \le k < N$ with binary bit-length $M$, this project st
 
 ### Main Results
 
-- **Theorem 1 (Linear-Space Deterministic GRH Scan):** Under **Oracle 1** (Dirichlet GRH) and linear-space deterministic integer multiplication, sequential Miller–Bach scanning with segmented sieving (Algorithms 1 and 2) computes $p(N, k)$ on a deterministic MTM in worst-case time $N^{1 + o(1)}$ bit operations and linear working space $O(M)$ bits.
+- **Theorem 1 (Linear-Space Deterministic GRH Scan):** Under **Oracle 1** (Dirichlet GRH) and linear-space deterministic integer multiplication, sequential Miller–Bach scanning with segmented sieving (Algorithms 1 and 2) computes $p(N, k)$ on a deterministic MTM in worst-case time at most $N^{1 + o(1)}$ bit operations and linear working space $O(M)$ bits.
 
 - **Theorem 2 (Subexponential Least-Prime Search via BTN Contraction):** Under **Oracle 2** (linear-precision bipartite Boolean tensor contraction) alone—without Dirichlet GRH—Algorithm 3 computes $p(N, k)$ on a deterministic MTM in worst-case subexponential time $N^{o(1)}$ bit operations and working space $\mathrm{poly}(M)$ bits. The construction combines an unconditional FFT prime via Xylouris's Linnik constant, a linear-edge two-stage Cooley–Tukey FFT integer multiplication network, dyadic-boxed rotated Laplace–Cauchy quadrature, a Chinese Remainder Theorem (CRT) block-grouped integer matrix chain over linear modulus precision, the monotone 8-term prime-power filter, and unconditional CRT root counting to bound surviving prime-power skips.
 
@@ -28,7 +28,7 @@ The directory `Codes/` contains an instrumented 64-bit word-packed C++20 schoolb
 ```text
 Prime-Dirichlet/
 ├── README.md                          # Project overview and status (this file)
-├── Paper/                             # Complete LaTeX manuscript (29 pages)
+├── Paper/                             # Complete LaTeX manuscript (31 pages)
 │   ├── main.tex                       # Master LaTeX source
 │   ├── main.pdf                       # Compiled PDF
 │   ├── refs.bib                       # 49 verified references
@@ -59,7 +59,7 @@ Prime-Dirichlet/
 
 ## 项目状态
 
-- **论文主体（`Paper/`）：** **已完成。** 29 页完整 LaTeX 论文（`Paper/main.tex`、`Paper/refs.bib`、`Paper/main.pdf` 及 Figures 1–4）已完成定稿与多轮交叉审阅。
+- **论文主体（`Paper/`）：** **已完成。** 31 页完整 LaTeX 论文（`Paper/main.tex`、`Paper/refs.bib`、`Paper/main.pdf` 及 Figures 1–4）已完成定稿与多轮交叉审阅。
 - **结构化证明（`Pseudo-Proofs/`）：** **已完成。** 6 个证明模块与文献索引（`Pseudo-Proofs/references.md`）已与最终正文完全同步，并通过严格自动化校验（0 错误、0 警告）。
 - **C++20 数值实验（`Codes/`）：** **已完成。** 覆盖 $2^8$ 到 $2^{1024}$ 共 4,096 组实测数据与三联标度图已完整复现。
 - **Lean 4 形式化验证：** **持续推进中。** 论文主体已经完成，目前项目正在继续推进基于底层多带图灵机（`FinTM2`）框架的 Lean 4 形式化验证工作（开发中的 `Lean/` 目录当前暂通过 `.gitignore` 隔离）。
@@ -72,7 +72,7 @@ Prime-Dirichlet/
 
 ### 核心结论
 
-- **定理 1（Dirichlet GRH 下的线性空间顺序扫描）：** 在 **Oracle 1**（Dirichlet GRH）与线性空间确定性整数乘法下，结合分段筛的 Miller–Bach 顺序扫描算法（Algorithms 1–2）在确定性 MTM 上以最坏情况时间 $N^{1 + o(1)}$ 比特操作与线性工作空间 $O(M)$ 比特计算 $p(N, k)$。
+- **定理 1（Dirichlet GRH 下的线性空间顺序扫描）：** 在 **Oracle 1**（Dirichlet GRH）与线性空间确定性整数乘法下，结合分段筛的 Miller–Bach 顺序扫描算法（Algorithms 1–2）在确定性 MTM 上以不超过 $N^{1 + o(1)}$ 比特操作的最坏情况时间与线性工作空间 $O(M)$ 比特计算 $p(N, k)$。
 
 - **定理 2（基于布尔张量收缩的 $N^{o(1)}$ 最小素数算法）：** 仅在 **Oracle 2**（线性精度二部布尔张量收缩）下、**不依赖 Dirichlet GRH**，Algorithm 3 在确定性 MTM 上以最坏情况亚指数时间 $N^{o(1)}$ 比特操作与 $\mathrm{poly}(M)$ 比特工作空间求出 $p(N, k)$。证明综合了基于 Xylouris Linnik 常数的无条件 FFT 素数构造、线性边两阶段 Cooley–Tukey FFT 乘法网络、二进分箱旋转 Laplace–Cauchy 数值积分、线性精度下的 CRT 分块整数矩阵链、单调 8 项素数幂滤波器，以及无条件 CRT 根计数素数幂跳过引理。
 

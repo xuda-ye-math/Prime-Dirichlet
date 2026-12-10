@@ -15,7 +15,7 @@ This module proves the deterministic $2^{O(M / \sqrt{\log M})} = N^{o(1)}$ least
 <a id="least_prime_ap::def::F30_filter"></a>`def::F30_filter` << [mtm_btn::def::mtm](mtm_btn.md#mtm_btn::def::mtm)
 
 **Definition (Weighted Progression Sums and the $F_{30}$ Filter).**
-For coprime integers $1 \le k < N$ with $N \ge 2$, an integer search threshold $T \ge 1$, and an integer $j \ge 1$, define the weighted prime-power progression sum and the $8$-term filter
+For coprime integers $1 \le k < N$ with $N \ge 2$, an integer search threshold $T \ge 1$, and an integer $j \ge 1$, define the weighted prime-power progression sum and the $8$-term filter (summed over the positive divisors $j \mid 30$)
 $$\Pi_j(T; N, k) := \sum_{\substack{2 \le n \le \lfloor T^{1 / j} \rfloor \\ n^j \equiv k \pmod N}} \frac{\Lambda(n)}{\log n}, \qquad F_{30}(T; N, k) := \sum_{j \mid 30} \frac{\mu(j)}{j} \Pi_j(T; N, k).$$
 
 ---
@@ -23,9 +23,9 @@ $$\Pi_j(T; N, k) := \sum_{\substack{2 \le n \le \lfloor T^{1 / j} \rfloor \\ n^j
 <a id="least_prime_ap::lem::F30_monotone"></a>`lem::F30_monotone` << [def::F30_filter](#least_prime_ap::def::F30_filter)
 
 **Lemma (Monotonicity and Prime-Power Weights of $F_{30}$).**
-For all coprime integers $1 \le k < N$ with $N \ge 2$ and all $T \ge 1$, the filter $F_{30}$<sup>[F30_filter](#least_prime_ap::def::F30_filter)</sup> satisfies
-$$F_{30}(T; N, k) = \sum_{\substack{p^\nu \le T \\ p^\nu \equiv k \pmod N}} c_\nu, \qquad c_\nu := \frac{1}{\nu} \mathbf{1}_{\gcd(\nu, 30) = 1} \ge 0.$$
-In particular, $c_1 = 1$, $c_2 = c_3 = c_4 = c_5 = c_6 = 0$, $F_{30}(T; N, k)$ is non-decreasing in $T$, and every strict jump of $T \mapsto F_{30}(T; N, k)$ occurs at a prime $p \equiv k \pmod N$ (with jump $+1$) or at a prime power $p^\nu \equiv k \pmod N$ with $\nu \ge 7$ and $\gcd(\nu, 30) = 1$.
+For all coprime integers $1 \le k < N$ with $N \ge 2$ and every integer $T \ge 1$, the filter $F_{30}$<sup>[F30_filter](#least_prime_ap::def::F30_filter)</sup> satisfies
+$$F_{30}(T; N, k) = \sum_{\substack{p^\nu \le T \\ p^\nu \equiv k \pmod N}} c_\nu, \qquad c_\nu := \frac{1}{\nu} \mathbf{1}_{\gcd(\nu, 30) = 1} \ge 0,$$
+where the sum ranges over all primes $p$ and exponents $\nu \in \mathbb{Z}_{\ge 1}$. In particular, $c_1 = 1$, $c_\nu = 0$ for $2 \le \nu \le 6$, $F_{30}(T; N, k)$ is non-decreasing in $T$, and every strict jump of $T \mapsto F_{30}(T; N, k)$ occurs at a prime $p \equiv k \pmod N$ (with jump $+1$) or at a prime power $p^\nu \equiv k \pmod N$ with $\nu \ge 7$ and $\gcd(\nu, 30) = 1$.
 
 **Proof.**
 By definition of the von Mangoldt function, $\Lambda(n) / \log n$ is nonzero if and only if $n = p^m$ for a prime $p$ and integer $m \ge 1$, in which case $\Lambda(p^m) / \log(p^m) = 1 / m$. Such a prime power contributes to $\Pi_j(T; N, k)$ precisely when $p^{m j} \le T$ and $p^{m j} \equiv k \pmod N$.
@@ -77,22 +77,26 @@ Let $1 \le k < N$ be coprime with $N \ge 2$, let $T \ge 1$ be an integer, let $j
 
    Partition $\mathcal{D}$ over the $O((M')^3)$ dyadic boxes $\ell = (\ell_d, \ell_m, \ell_n)$<sup>[quad_weight](quadrature_engine.md#quadrature_engine::def::quad_weight)</sup> by clamping bits $\ell_d, \ell_m, \ell_n$ to $1$ and all higher bits to $0$ on $d, m, n$, respectively, while retaining $1 \le h < d$.
 
-   Here $n \ge 4$ ensures $\ell_n \ge 2$ and $d, m \ge 2$ ensure $\ell_d, \ell_m \ge 1$. Applying [quad_decomp](quadrature_engine.md#quadrature_engine::lem::quad_decomp) with $r = 1$ and $P_1 = 20 M'$ to each box yields $O((M')^{13})$ outer sub-calls with $|\lambda_\sigma| = O(M')$.
+   Here $n \ge 4$ ensures $\ell_n \ge 2$ and $d, m \ge 2$ ensure $\ell_d, \ell_m \ge 1$. Applying [quad_decomp](quadrature_engine.md#quadrature_engine::lem::quad_decomp) with $r = 1$ and $P_1 = 20 M'$ to each box yields $O((M')^{13})$ outer sub-calls indexed by pairs $(\ell, \sigma)$ with $\sigma \in \mathcal{Q}(\ell)$ and outer scalar $\lambda_{\ell, \sigma}$ (written $\lambda_\sigma$ on a fixed box $\ell$) satisfying $|\lambda_{\ell, \sigma}| = O(M')$.
 
 4. **Linear-precision CRT matrix chain, error budget, and exact rounding.**
-   By part 2 of [quad_decomp](quadrature_engine.md#quadrature_engine::lem::quad_decomp), the partial product is bounded by $\exp(42 P_1) = \exp(840 M') < 2^{1212 M'}$ (using $840 \log_2 e < 1212$). Together with part 3 of [quad_decomp](quadrature_engine.md#quadrature_engine::lem::quad_decomp) at $P_2 = P_0 + 3 = \mathrm{poly}(M')$, each sub-call satisfies [matrix_chain](quadrature_engine.md#quadrature_engine::lem::matrix_chain) at bit-width $M'$ and size parameter $s = M'$ with fixed integer constants $C_1 = 3$, $C_2 = 1212$, $C_3 = 20$, $K = 4 M'$, $P_1 = 20 M'$, and $P = O((M')^2)$.
+   With $P_0$ and $P_{\mathrm{rec}}$ defined by [matrix_chain](quadrature_engine.md#quadrature_engine::lem::matrix_chain) at $K = 4 M'$, part 3 of [quad_decomp](quadrature_engine.md#quadrature_engine::lem::quad_decomp) at $P_2 = P_0 + 3 = \mathrm{poly}(M')$ supplies the required $2^{-P_0 - 3}$ approximability, while part 2 of [quad_decomp](quadrature_engine.md#quadrature_engine::lem::quad_decomp) bounds the partial product by $\exp(42 P_1) = \exp(840 M') < 2^{1212 M'}$ (using $840 \log_2 e < 1212$).
 
-   Evaluate each sub-call via the linear-precision CRT block-grouped reduction of [matrix_chain](quadrature_engine.md#quadrature_engine::lem::matrix_chain) (invoking [btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle) at precision $P_{\mathrm{lin}} = O(M')$) in bit time $2^{O(M' / \sqrt{\log M'})}$ and $\mathrm{poly}(M')$ working space.
+   Thus each sub-call satisfies [matrix_chain](quadrature_engine.md#quadrature_engine::lem::matrix_chain) at bit-width $M'$ and size parameter $s = M'$ with fixed integer constants $C_1 = 3$, $C_2 = 1212$, $C_3 = 20$, $K = 4 M'$, $P_1 = 20 M'$, and $P_{\mathrm{rec}} = O((M')^2)$.
 
-   Evaluate $\lambda_\sigma$ via part 3 of [quad_decomp](quadrature_engine.md#quadrature_engine::lem::quad_decomp) to $P_0$ fractional bits in $\mathrm{poly}(M')$ bit time and space, take the exact real part $\mathrm{Re}(\widehat{\lambda}_\sigma \widehat{S}_\sigma)$ of each dyadic product (since projection onto $\mathbb{R}$ does not increase error and [rounding](quadrature_engine.md#quadrature_engine::lem::rounding) uses only the real part), and sum over aligned binary denominators in a single $O((M')^2)$-bit signed integer accumulator. This avoids rounding drift across sub-calls and keeps each sub-call's scaling error below
+   Evaluate each sub-call via the linear-precision CRT block-grouped reduction of [matrix_chain](quadrature_engine.md#quadrature_engine::lem::matrix_chain) (invoking [btn_oracle](mtm_btn.md#mtm_btn::as::btn_oracle) at precision $P_{\mathrm{lin}} = O(M')$) in bit time $2^{O(M' / \sqrt{\log M'})}$ and $\mathrm{poly}(M')$ working space, returning a dyadic approximation $\widehat{S}_{\ell, \sigma} \in 2^{-K P_0} (\mathbb{Z} + i \mathbb{Z})$.
+
+   Evaluate $\lambda_{\ell, \sigma}$ via part 3 of [quad_decomp](quadrature_engine.md#quadrature_engine::lem::quad_decomp) to additive error $2^{-P_0 - 3}$ and round its real and imaginary parts onto $2^{-P_0 - 2} \mathbb{Z}$ to obtain $\widehat{\lambda}_{\ell, \sigma} \in 2^{-P_0 - 2} (\mathbb{Z} + i \mathbb{Z})$ with $|\widehat{\lambda}_{\ell, \sigma} - \lambda_{\ell, \sigma}| \le 2^{-P_0}$.
+
+   Take the exact real part $\mathrm{Re}(\widehat{\lambda}_{\ell, \sigma} \widehat{S}_{\ell, \sigma})$ of each dyadic product (since projection onto $\mathbb{R}$ does not increase error and [rounding](quadrature_engine.md#quadrature_engine::lem::rounding) uses only the real part) and sum over their common denominator $2^{(K + 1) P_0 + 2}$ in a single $O((M')^2)$-bit signed integer accumulator. This avoids rounding drift across sub-calls and keeps each sub-call's scalar-approximation error below
 
    $$2^{-P_0} \cdot 2^{(C_1 + C_2) M' + 1} < 2^{-20 M'}.$$
 
-   Summing over all $O((M')^{13})$ sub-calls and using $L_{M'} \le 2^{2 M'}$ from part 1 of [rounding](quadrature_engine.md#quadrature_engine::lem::rounding) with $M' > M_0$, both the quadrature truncation error from part 1 of [quad_decomp](quadrature_engine.md#quadrature_engine::lem::quad_decomp) and the combined matrix-chain and scaling error from [matrix_chain](quadrature_engine.md#quadrature_engine::lem::matrix_chain) satisfy
+   The exact integer $S_0^{(j)} + S_1^{(j)}$ is kept exact and added (scaled by $L_{M'}$) to the scaled quadrature accumulator immediately before rounding. Summing over all $O((M')^{13})$ sub-calls and using $L_{M'} \le 2^{2 M'}$ from part 1 of [rounding](quadrature_engine.md#quadrature_engine::lem::rounding) with $M' > M_0$, both the quadrature truncation error from part 1 of [quad_decomp](quadrature_engine.md#quadrature_engine::lem::quad_decomp) and the combined matrix-chain and scaling error from [matrix_chain](quadrature_engine.md#quadrature_engine::lem::matrix_chain) satisfy
 
    $$O\bigl(2^{3 M'} \cdot 2^{-20 M'}\bigr) < \frac{1}{8 L_{M'}}, \qquad O\bigl((M')^{14} \cdot 2^{-20 M'}\bigr) < \frac{1}{8 L_{M'}}.$$
 
-   Hence the total approximation error for [Pi_j_decomp](#least_prime_ap::eq::Pi_j_decomp) is strictly below $1 / (4 L_{M'})$. Every prime power $n = p^m \le U < 2^{M'}$ satisfies $1 \le m < M'$ and thus $m \mid L_{M'}$, so $L_{M'} \Pi_j(T; N, k) \in \mathbb{Z}$. Since $M' \le M_T + 1$ and $x \mapsto x / \sqrt{\log x}$ is increasing for $x \ge 16$, part 2 of [rounding](quadrature_engine.md#quadrature_engine::lem::rounding) recovers $\Pi_j(T; N, k)$ exactly in total bit time
+   Hence the total approximation error for [Pi_j_decomp](#least_prime_ap::eq::Pi_j_decomp) is strictly below $1 / (4 L_{M'})$. Every prime power $n = p^\nu \le U < 2^{M'}$ satisfies $1 \le \nu < M'$ and thus $\nu \mid L_{M'}$, so $L_{M'} \Pi_j(T; N, k) \in \mathbb{Z}$. Since $M' \le M_T + 1$ and $x \mapsto x / \sqrt{\log x}$ is increasing for $x \ge 16$, part 2 of [rounding](quadrature_engine.md#quadrature_engine::lem::rounding) recovers $\Pi_j(T; N, k)$ exactly in total bit time
 
    $$O\bigl((M')^{13}\bigr) \cdot 2^{O(M' / \sqrt{\log M'})} = 2^{O(M_T / \sqrt{\log M_T})},$$
 
@@ -103,13 +107,13 @@ Let $1 \le k < N$ be coprime with $N \ge 2$, let $T \ge 1$ be an integer, let $j
 <a id="least_prime_ap::lem::ap_skip"></a>`lem::ap_skip` << [mtm_btn::def::mtm](mtm_btn.md#mtm_btn::def::mtm)
 
 **Lemma (Unconditional Count of High Prime Powers in a Progression).**
-For any fixed constant $A \ge 1$, let $1 \le k < N$ be coprime with $N \ge 16$, and let $1 \le T \le A N^5$. Then the number of proper prime powers $p^\nu \le T$ satisfying $p^\nu \equiv k \pmod N$ and $\nu \ge 7$ is $2^{O_A(M \log\log M / \log M)}$, where the implied constant depends only on $A$.
+For any fixed constant $A \ge 1$, let $1 \le k < N$ be coprime with $N \ge 16$, and let $T$ be an integer with $1 \le T \le A N^5$. Then the number of proper prime powers $p^\nu \le T$ satisfying $p^\nu \equiv k \pmod N$ and $\nu \ge 7$ is $2^{O_A(M \log\log M / \log M)}$, where the implied constant depends only on $A$.
 
 **Proof.**
 Every prime power $p^\nu \le T \le A N^5$ has exponent $\nu \le \lfloor \log_2 T \rfloor = O_A(M)$. Split the range $7 \le \nu \le \lfloor \log_2 T \rfloor$ at the threshold $\nu_0 := \lceil (\log M)^2 \rceil$.
 
 1. **Moderate exponents $7 \le \nu \le \nu_0$.**
-   Because $\gcd(k, N) = 1$, solutions $x \in (\mathbb{Z} / N \mathbb{Z})^\times$ to $x^\nu \equiv k \pmod N$ decompose by the Chinese Remainder Theorem across maximal prime-power divisors $q^f \parallel N$. For every odd prime $q$, the group $(\mathbb{Z} / q^f \mathbb{Z})^\times$ is cyclic, so $x^\nu \equiv k \pmod{q^f}$ has at most $\gcd(\nu, \varphi(q^f)) \le \nu$ solutions.
+   Because $\gcd(k, N) = 1$, solutions $x \in (\mathbb{Z} / N \mathbb{Z})^\times$ to $x^\nu \equiv k \pmod N$ decompose by the Chinese Remainder Theorem across exact prime-power divisors $q^f \parallel N$ ($q$ prime, $f \ge 1$, meaning $q^f \mid N$ and $q^{f + 1} \nmid N$). For every odd prime $q$, the group $(\mathbb{Z} / q^f \mathbb{Z})^\times$ is cyclic, so $x^\nu \equiv k \pmod{q^f}$ has at most $\gcd(\nu, \varphi(q^f)) \le \nu$ solutions.
 
    For $q = 2$, the group $(\mathbb{Z} / 2^f \mathbb{Z})^\times$ has order $1$ for $f = 1$ (giving $1$ solution) and order $2$ for $f = 2$ (giving at most $2$ solutions). For $f \ge 3$, it is isomorphic to $(\mathbb{Z} / 2 \mathbb{Z}) \times (\mathbb{Z} / 2^{f - 2} \mathbb{Z})$, giving at most $2 \gcd(\nu, 2^{f - 2})$ solutions.
 
@@ -145,7 +149,7 @@ $$\text{time } 2^{O(M / \sqrt{\log M})} = N^{o(1)} \text{ bit operations}, \qqua
 
    Assume now $N \ge 16$. Initialize $T_0 \gets \max(2, k)$ and $F_0 \gets 0$, and repeat the following outer iteration:
 
-   - *Exponential doubling.* Starting at $T \gets T_0$, while $F_{30}(T; N, k) \le F_0$, update $T \gets 2 T$, where each evaluation of $F_{30}$ computes at most $8$ values $\Pi_j(T; N, k)$ ($j \mid 30$) via [eval_Pi_j](#least_prime_ap::lem::eval_Pi_j).
+   - *Exponential doubling.* Starting at $T \gets T_0$, while $F_{30}(T; N, k) \le F_0$, update $T \gets 2 T$, where each evaluation of $F_{30}$ computes the $8$ exact rational values $\Pi_j(T; N, k)$ ($j \mid 30$) via [eval_Pi_j](#least_prime_ap::lem::eval_Pi_j) and combines and compares them in exact rational arithmetic in $\mathrm{poly}(M)$ bit time.
    - *Binary search.* Binary search on $[T_0, T]$ for the least integer $m^*$ satisfying $F_{30}(m^*; N, k) > F_0$.
    - *Primality check and skip.* Test whether $m^*$ is prime via the deterministic AKS test<sup>[AKS_2004](references.md#references::ref::AKS_2004)</sup>. If $m^*$ is prime, return $m^*$; otherwise update $T_0 \gets m^* + 1$ and $F_0 \gets F_{30}(m^*; N, k)$ and continue.
 

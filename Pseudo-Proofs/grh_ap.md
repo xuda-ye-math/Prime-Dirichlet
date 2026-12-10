@@ -13,7 +13,7 @@ This module analyzes the classical sequential Miller–Bach search algorithm for
 <a id="grh_ap::as::grh_oracle"></a>`as::grh_oracle` << [mtm_btn::def::mtm](mtm_btn.md#mtm_btn::def::mtm)
 
 **Assumption (Dirichlet GRH Oracle and Imported Consequences).**
-Every zero $\rho$ with $0 < \mathrm{Re}(\rho) < 1$ of the Riemann zeta function $\zeta(s)$ and of every primitive Dirichlet $L$-function $L(s, \chi)$ over $\mathbb{Q}$ satisfies $\mathrm{Re}(\rho) = 1/2$<sup>[GRH_Lean_2026](references.md#references::ref::GRH_Lean_2026)</sup>. The proofs in this module are relative to Dirichlet GRH together with its two classical explicit analytic consequences from the literature:
+Every nontrivial zero $\rho$ ($0 < \mathrm{Re}(\rho) < 1$) of the Riemann zeta function $\zeta(s)$ ($s \in \mathbb{C}$) and of every primitive Dirichlet $L$-function $L(s, \chi)$ over $\mathbb{Q}$ (for any primitive Dirichlet character $\chi$) satisfies $\mathrm{Re}(\rho) = 1/2$<sup>[GRH_Lean_2026](references.md#references::ref::GRH_Lean_2026)</sup>. The proofs in this module are relative to Dirichlet GRH together with its two classical explicit analytic consequences from the literature:
 
 1. *(Imported conditional Linnik bound.)* Under Dirichlet GRH, for all coprime $1 \le k < N$ with $N \ge 2$, $p(N, k) < 2 (N \log N)^2$<sup>[Bach_Sorenson_1996](references.md#references::ref::Bach_Sorenson_1996)</sup>, and for all $N > 3$, $p(N, k) \le (\varphi(N) \log N)^2$<sup>[Lamzouri_Li_Soundararajan_2015](references.md#references::ref::Lamzouri_Li_Soundararajan_2015)</sup>.
 2. *(Imported Miller–Bach witness bound.)* For every odd composite integer $n > 2$, the bases $a \in (\mathbb{Z} / n \mathbb{Z})^\times$ passing the strong probable prime test modulo $n$ lie in a proper subgroup of $(\mathbb{Z} / n \mathbb{Z})^\times$<sup>[Miller_1976](references.md#references::ref::Miller_1976)</sup>; under Dirichlet GRH, every proper subgroup of $(\mathbb{Z} / n \mathbb{Z})^\times$ omits a positive integer strictly below $2 (\log n)^2$<sup>[Bach_1990](references.md#references::ref::Bach_1990)</sup>.
@@ -30,13 +30,13 @@ and linear working space $O(M)$ bits.
 **Proof.**
 
 1. **Algorithm specification and explicit integer horizon.**
-   Write $n - 1 = 2^\nu u$ with $u$ odd by stripping trailing zero bits of $n - 1$ in $O(L) = O(M)$ bit time and $O(M)$ space. First perform the strong probable prime test at base $q = 2$: compute $2^u \bmod n$ and its successive squarings $2^{2^j u} \bmod n$ for $0 \le j < \nu$; reject immediately if $2^u \not\equiv 1 \pmod n$ and $2^{2^j u} \not\equiv -1 \pmod n$ for every $0 \le j < \nu$.
+   Write $n - 1 = 2^\nu u$ with $\nu \ge 1$ and $u$ odd by stripping trailing zero bits of $n - 1$ in $O(L) = O(M)$ bit time and $O(M)$ space. First perform the strong probable prime test at base $q = 2$: compute $2^u \bmod n$ and its successive squarings $2^{2^j u} \bmod n$ for $0 \le j < \nu$; reject immediately if $2^u \not\equiv 1 \pmod n$ and $2^{2^j u} \not\equiv -1 \pmod n$ for every $0 \le j < \nu$.
 
    Read the binary bit-length $L := \lfloor \log_2 n \rfloor + 1$ in $O(L) = O(M)$ bit time. Because $n < 2^L$ implies $\log n < L \log 2 < L$, the explicit integer choice $\widetilde{H} := 2 L^2$ satisfies
 
    $$\lceil 2 (\log n)^2 \rceil \le \widetilde{H} = 2 L^2 = O(M^2)$$
 
-   and is computed in $O(L + (\log M)^2) = O(M)$ bit time and $O(\log M)$ space. Any cutoff $\widetilde{H} \in [\lceil 2 (\log n)^2 \rceil, 2 L^2]$ computable in $O(L)$ time and space yields the same asymptotic bounds. Setting $H := \min(n - 1, \widetilde{H})$ and $S := \max(2, \lfloor \sqrt{H} \rfloor) = O(M)$ yields
+   and is computed in $O(L + (\log M)^2) = O(M)$ bit time and $O(\log M)$ space. Any integer cutoff $\widetilde{H} \in [\lceil 2 (\log n)^2 \rceil, 2 L^2]$ computable in $O(M)$ time and space yields the same asymptotic bounds. Setting $H := \min(n - 1, \widetilde{H})$ and $S := \max(2, \lfloor \sqrt{H} \rfloor) = O(M)$ yields
 
    <a id="grh_ap::ineq::horizon_bounds"></a>`ineq::horizon_bounds`
    $$\min\bigl(n - 1, \lceil 2 (\log n)^2 \rceil\bigr) \le H \le n - 1, \qquad H = O(M^2).$$
@@ -67,7 +67,7 @@ and linear working space $O(M)$ bits.
 
    bit operations in $O(M)$ working space.
 
-   For each unmarked prime $q \le H$ (skipping the strong probable prime test at $q = 2$ already performed by the early filter), testing $q \mid n$ costs $O(M_{\mathbb{Z}}(L)) = O(M_{\mathbb{Z}}(M))$ bit operations by the scaling bound in [tape_mul](mtm_btn.md#mtm_btn::as::tape_mul). Each strong probable prime test performs one modular exponentiation $q^u \bmod n$ plus at most $\nu \le L = O(M)$ successive squarings modulo $n$ in $O(M \cdot M_{\mathbb{Z}}(M))$ bit operations and $O(M)$ space.
+   For each unmarked prime $q \le H$ (skipping the strong probable prime test at $q = 2$ already performed by the early filter), testing $q \mid n$ costs $O(M_{\mathbb{Z}}(L)) = O(M_{\mathbb{Z}}(M))$ bit operations by the scaling bound in [tape_mul](mtm_btn.md#mtm_btn::as::tape_mul). Each strong probable prime test performs one modular exponentiation $q^u \bmod n$ plus at most $\nu - 1 < L = O(M)$ successive squarings modulo $n$ in $O(M \cdot M_{\mathbb{Z}}(M))$ bit operations and $O(M)$ space.
 
    Since $M_{\mathbb{Z}}(M) = \Omega(M)$, summing over all $\pi(H) = O(M^2 / \log M)$ prime bases and applying [tape_mul](mtm_btn.md#mtm_btn::as::tape_mul) bounds the single-candidate work in $O(M)$ bits of space by
 
@@ -82,7 +82,7 @@ and linear working space $O(M)$ bits.
 **Theorem (Deterministic GRH Least-Prime Algorithm in Linear Space).**
 Under [grh_oracle](#grh_ap::as::grh_oracle) and [tape_mul](mtm_btn.md#mtm_btn::as::tape_mul), given coprime integers $1 \le k < N$ with $N \ge 2$, bit-length $M = \lfloor \log_2 N \rfloor + 1$, and any fixed $0 \le \kappa < 1/2$, a deterministic MTM<sup>[mtm](mtm_btn.md#mtm_btn::def::mtm)</sup> computes $p(N, k)$ with worst-case cost
 $$\text{time } O\left(\frac{N M^5}{\log M} M_{\mathbb{Z}}(M)\right) = O_\kappa\left(\frac{N M^6}{(\log M)^\kappa}\right) \text{ bit operations}, \qquad \text{space } O(M) \text{ bits.}$$
-In particular, its worst-case bit time is $N^{1 + o(1)}$.
+In particular, its worst-case bit time is at most $N^{1 + o(1)}$.
 
 **Proof.**
 
@@ -102,4 +102,4 @@ In particular, its worst-case bit time is $N^{1 + o(1)}$.
 
    $$O(N M^2) \cdot O\left(\frac{M^3}{\log M} M_{\mathbb{Z}}(M)\right) = O\left(\frac{N M^5}{\log M} M_{\mathbb{Z}}(M)\right) = O_\kappa\left(\frac{N M^6}{(\log M)^\kappa}\right),$$
 
-   which is $N^{1 + o(1)}$ for fixed $0 \le \kappa < 1/2$, in linear working space $O(M)$ bits. $\blacksquare$
+   which is at most $N^{1 + o(1)}$ for fixed $0 \le \kappa < 1/2$, in linear working space $O(M)$ bits. $\blacksquare$

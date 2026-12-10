@@ -11,6 +11,8 @@
 \definecolor{amberfill}{rgb}{1.00,0.94,0.82}
 \definecolor{teal}{rgb}{0.06,0.44,0.38}
 \definecolor{tealfill}{rgb}{0.89,0.97,0.95}
+\definecolor{crimson}{rgb}{0.68,0.14,0.18}
+\definecolor{crimsonfill}{rgb}{0.99,0.91,0.92}
 
 \newcommand{\Le}{\leqslant}
 \newcommand{\Ge}{\geqslant}
@@ -21,7 +23,8 @@
   x=1cm, y=1cm,
   font=\normalsize,
   brace/.style={decorate, decoration={brace, amplitude=4.5pt}, semithick},
-  arr/.style={-{Stealth[length=6pt, width=4.5pt]}, thick},
+  arr/.style={-{Stealth[length=6.5pt, width=4.8pt]}, thick},
+  sarr/.style={-{Stealth[length=5pt, width=3.6pt]}, semithick},
   zoom/.style={densely dashed, black!65, semithick}
 ]
 
@@ -30,70 +33,164 @@
   \fill[white, rounded corners=3.5pt] (\xb, #2) rectangle ({\xb + #3}, {#2 + #4});
   \begin{scope}
     \clip[rounded corners=3.5pt] (\xb, #2) rectangle ({\xb + #3}, {#2 + #4});
-    \fill[#5] (\xb, {#2 + #4 - 0.46}) rectangle ({\xb + #3}, {#2 + #4});
+    \fill[#5] (\xb, {#2 + #4 - 0.48}) rectangle ({\xb + #3}, {#2 + #4});
   \end{scope}
   \draw[#5, very thick, rounded corners=3.5pt] (\xb, #2) rectangle ({\xb + #3}, {#2 + #4});
-  \node[white, font=\footnotesize\bfseries\boldmath] at ({\xb + #3/2}, {#2 + #4 - 0.23}) {#6};
+  \node[white, font=\footnotesize\bfseries\boldmath] at ({\xb + #3/2}, {#2 + #4 - 0.24}) {#6};
 }
 
 % ============================================================
-% Linear-space sequential Miller-Bach scan (Algorithm 1, B = 1)
-% Horizontal alignment: left margin x = 0.35, right margin x = 16.55
+% Canvas span: x = 0.20 .. 19.00 (width 18.80 cm), y = 0.20 .. 6.25
 % ============================================================
-\def\yBarA{3.10}
-\def\hBar{0.68}
-\def\xL{2.75}
-\def\xR{16.55}
 
-\node[anchor=east, align=right, font=\footnotesize] at (\xL - 0.16, \yBarA + \hBar/2)
-  {Candidate\\$n = k + t N$:};
-\fill[slatefill] (\xL, \yBarA) rectangle (\xR, \yBarA + \hBar);
-\draw[navy, very thick] (\xL, \yBarA) rectangle (\xR, \yBarA + \hBar);
+% Top Tier: Input & base-2 pre-filter + witness horizon [2, H]
+\def\yTop{4.35}
+\def\hTop{1.82}
 
-\foreach \x in {4.20, 5.75, 7.25, 9.55, 11.05, 12.95, 14.70} {
-  \draw[semithick, navy!70] (\x, \yBarA) -- (\x, \yBarA + \hBar);
+\stagecard{0.20}{\yTop}{5.15}{\hTop}{slatehdr}{1. Base-$2$ pre-filter}
+\node[align=center, font=\scriptsize] at (2.775, \yTop + 0.67)
+  {Odd $n > 3$ ($3 \nmid n$), \; $L = \lfloor \log_2 n \rfloor + 1$\\[2pt]
+   $n - 1 = 2^\nu u$ ($u$ odd);\; base-$2$ strong test\\[2pt]
+   {\color{crimson}fail $\to$ \texttt{false}} \quad/\quad {\color{teal}pass $\to$ sieve}};
+
+% Arrow from Card 1 to horizon bar
+\draw[arr, slatehdr] (5.41, \yTop + 0.65) -- (5.92, \yTop + 0.65);
+
+% Witness horizon [2, H] partitioned into O(\sqrt{H}) = O(M) segments
+\def\xHL{6.00}
+\def\xHR{19.00}
+\def\yBar{4.65}
+\def\hBar{0.72}
+
+\fill[slatefill] (\xHL, \yBar) rectangle (\xHR, \yBar + \hBar);
+\draw[navy, very thick] (\xHL, \yBar) rectangle (\xHR, \yBar + \hBar);
+
+\foreach \x in {8.05, 10.10, 11.45, 14.40, 16.55} {
+  \draw[semithick, navy!70] (\x, \yBar) -- (\x, \yBar + \hBar);
 }
-\fill[amberfill] (7.25, \yBarA) rectangle (9.55, \yBarA + \hBar);
-\draw[amber, very thick] (7.25, \yBarA) rectangle (9.55, \yBarA + \hBar);
-\fill[tealfill] (12.95, \yBarA) rectangle (14.70, \yBarA + \hBar);
-\draw[teal, very thick] (12.95, \yBarA) rectangle (14.70, \yBarA + \hBar);
+\fill[amberfill] (11.45, \yBar) rectangle (14.40, \yBar + \hBar);
+\draw[amber, very thick] (11.45, \yBar) rectangle (14.40, \yBar + \hBar);
 
-\node[font=\footnotesize] at (3.475, \yBarA + \hBar/2) {$k$};
-\node[font=\footnotesize] at (4.975, \yBarA + \hBar/2) {$k + N$};
-\node[font=\small] at (6.50, \yBarA + \hBar/2) {$\cdots$};
-\node[font=\footnotesize\bfseries] at (8.40, \yBarA + \hBar/2) {$n = k + t N$};
-\node[font=\small] at (10.30, \yBarA + \hBar/2) {$\cdots$};
-\node[font=\footnotesize] at (12.00, \yBarA + \hBar/2) {$p(N, k) - N$};
-\node[font=\footnotesize\bfseries] at (13.825, \yBarA + \hBar/2) {$p(N, k)$};
-\node[font=\small] at (15.625, \yBarA + \hBar/2) {$\cdots$};
+\node[font=\footnotesize] at (7.025, \yBar + \hBar/2) {$[2, 1 + S]$};
+\node[font=\footnotesize] at (9.075, \yBar + \hBar/2) {$[2 + S, \dots]$};
+\node[font=\footnotesize] at (10.775, \yBar + \hBar/2) {$\cdots$};
+\node[font=\footnotesize\bfseries] at (12.925, \yBar + \hBar/2) {$[L', R']$};
+\node[font=\footnotesize] at (15.475, \yBar + \hBar/2) {$\cdots$};
+\node[font=\footnotesize] at (17.775, \yBar + \hBar/2) {$[\dots, H]$};
 
-\draw[brace, navy] (\xL + 0.04, \yBarA + \hBar + 0.08) -- (14.66, \yBarA + \hBar + 0.08)
+\draw[brace, navy] (\xHL + 0.05, \yBar + \hBar + 0.09) -- (\xHR - 0.05, \yBar + \hBar + 0.09)
   node[midway, above=4pt, font=\footnotesize, black]
-  {sequential scan: $t^* + 1 = O(N M^2)$ candidates up to $p(N, k)$};
-\draw[thick, navy] (\xR, \yBarA + \hBar) -- (\xR, \yBarA + \hBar + 0.14);
-\node[anchor=south east, font=\footnotesize] at (\xR, \yBarA + \hBar + 0.16)
-  {$n < 2 (N \log N)^2$};
+  {$O(\sqrt{H}) = O(M)$ segments of length $\Le S = \max(2, \lfloor \sqrt{H} \rfloor)$, \quad $H = \min(n - 1, 2 L^2) = O(M^2)$};
 
-% Zoom lines from candidate n = k + tN to 3-stage certification pipeline
-\def\yPipeA{0.35}
-\def\hPipeA{1.92}
-\draw[zoom] (7.25, \yBarA) -- (0.35, \yPipeA + \hPipeA);
-\draw[zoom] (9.55, \yBarA) -- (16.55, \yPipeA + \hPipeA);
+% Zoom dashed lines from active segment [L', R'] flush onto Panel 3 top border
+\def\yBot{0.20}
+\def\hBot{3.48}
+\draw[zoom] (11.45, \yBar) -- (5.58, \yBot + \hBot);
+\draw[zoom] (14.40, \yBar) -- (13.38, \yBot + \hBot);
 
-\stagecard{0.35}{\yPipeA}{5.10}{\hPipeA}{slatehdr}{1. Guards \& base-$2$ filter}
-\node[align=center, font=\footnotesize] at (2.90, \yPipeA + 0.72)
-  {If $n \in \{2, 3\}$, return $n$;\\if $n < 2$, $2 \mid n$, or $3 \mid n$, skip;\\else base-$2$ test (fail $\to$ skip)};
+% ============================================================
+% Bottom Tier: 3-panel O(M)-space segmented sieve & witness loop
+% Panel 2: x = 0.20 .. 5.05 (w = 4.85)
+% Panel 3: x = 5.50 .. 13.45 (w = 7.95)
+% Panel 4: x = 14.15 .. 19.00 (w = 4.85)
+% ============================================================
 
-\stagecard{5.90}{\yPipeA}{4.95}{\hPipeA}{navy}{2. Linear-scan prime generator}
-\node[align=center, font=\footnotesize] at (8.375, \yPipeA + 0.72)
-  {Generate primes $q \Le H = O(M^2)$\\seg.\ length $\lfloor \sqrt{H} \rfloor = O(M)$\\$O(M^3 / \log M)$ ops, $O(M)$ bits};
+% Panel 2 (Left): Base-prime array base[0..S]
+\stagecard{0.20}{\yBot}{4.85}{\hBot}{navy}{2. Base array $\texttt{base}[0 \dots S]$}
 
-\stagecard{11.30}{\yPipeA}{5.25}{\hPipeA}{teal}{3. Miller--Bach certification}
-\node[align=center, font=\footnotesize] at (13.925, \yPipeA + 0.72)
-  {Test $\Le \pi(H) = O(M^2 / \log M)$ bases\\$O(M^4 / (\log M)^\kappa)$ ops per $n$\\working space $O(M)$ bits};
+\def\xB{0.40}
+\def\yB{2.05}
+\def\cw{0.46}
+\def\ch{0.46}
+\foreach \idx/\val/\fillc in {0/1/slatefill, 1/1/slatefill, 2/0/tealfill, 3/0/tealfill, 4/1/slatefill, 5/0/tealfill, 6/1/slatefill, 7/0/tealfill} {
+  \pgfmathsetmacro{\xc}{\xB + \idx * \cw}
+  \fill[\fillc] (\xc, \yB) rectangle ({\xc + \cw}, {\yB + \ch});
+  \draw[navy!80, semithick] (\xc, \yB) rectangle ({\xc + \cw}, {\yB + \ch});
+  \node[font=\footnotesize\ttfamily] at ({\xc + \cw/2}, {\yB + \ch/2}) {\val};
+  \node[font=\scriptsize, black!70] at ({\xc + \cw/2}, {\yB + \ch + 0.20}) {\idx};
+}
+\pgfmathsetmacro{\xcE}{\xB + 8 * \cw}
+\fill[slatefill] (\xcE, \yB) rectangle ({\xcE + 0.76}, {\yB + \ch});
+\draw[navy!80, semithick] (\xcE, \yB) rectangle ({\xcE + 0.76}, {\yB + \ch});
+\node[font=\footnotesize] at ({\xcE + 0.38}, {\yB + \ch/2}) {$\cdots$};
+\node[font=\scriptsize, black!70] at ({\xcE + 0.38}, {\yB + \ch + 0.20}) {$8 \dots S$};
 
-\draw[arr] (5.50, \yPipeA + \hPipeA/2) -- (5.85, \yPipeA + \hPipeA/2);
-\draw[arr] (10.90, \yPipeA + \hPipeA/2) -- (11.25, \yPipeA + \hPipeA/2);
+% Highlight prime p = 5 cell
+\draw[teal, very thick] ({\xB + 5*\cw}, \yB) rectangle ({\xB + 6*\cw}, {\yB + \ch});
+\node[font=\scriptsize\bfseries, teal] at ({\xB + 5.5*\cw}, {\yB - 0.21}) {$p = 5$};
+
+\node[align=center, font=\footnotesize] at (2.625, 0.98)
+  {Sieved once for $p \Le \sqrt{S}$\\[1.5pt]
+   in $O(S^{3/2} / \log S)$ bit ops;\\[1.5pt]
+   stores $\pi(S)$ primes in $O(M)$ bits};
+
+% Arrow from Panel 2 to Panel 3
+\draw[arr, navy] (5.10, \yBot + 1.65) -- (5.46, \yBot + 1.65);
+
+% Panel 3 (Center): Reused segment seg[0..R'-L'] & decrement counter (illustrated at p = 5)
+\stagecard{5.50}{\yBot}{7.95}{\hBot}{amber}{3. Reused $\texttt{seg}[0 \dots R' - L']$ \& decrement counter}
+
+\node[align=center, font=\scriptsize] at (9.475, 2.90)
+  {Clear $\texttt{seg} \gets \texttt{0}$ once;\; unmarked $p \Le S$: $m_0 = \max(p^2, \lceil L'/p \rceil p)$};
+
+% Concrete 10-cell marking pass for p = 5 with initial offset c_0 = m_0 - L' = 2:
+% counter sequence: 2, 1, 0, 4, 3, 2, 1, 0, 4, 3 -> marks at cells 2 and 7!
+\def\xS{6.62}
+\def\yS{1.66}
+\def\scw{0.64}
+\def\sch{0.46}
+\foreach \idx/\val/\fillc/\cnt in {
+  0/0/slatefill/$2$,
+  1/0/slatefill/$1$,
+  2/1/crimsonfill/$0$,
+  3/0/slatefill/$4$,
+  4/0/slatefill/$3$,
+  5/0/slatefill/$2$,
+  6/0/slatefill/$1$,
+  7/1/crimsonfill/$0$,
+  8/0/slatefill/$4$,
+  9/0/slatefill/$3$
+} {
+  \pgfmathsetmacro{\xs}{\xS + \idx * \scw}
+  \fill[\fillc] (\xs, \yS) rectangle ({\xs + \scw}, {\yS + \sch});
+  \draw[amber!90!black, semithick] (\xs, \yS) rectangle ({\xs + \scw}, {\yS + \sch});
+  \node[font=\footnotesize\ttfamily] at ({\xs + \scw/2}, {\yS + \sch/2}) {\val};
+  \node[font=\scriptsize, black!80] at ({\xs + \scw/2}, {\yS - 0.22}) {\cnt};
+}
+\node[anchor=east, font=\scriptsize\bfseries, black!75] at (\xS - 0.08, \yS + \sch/2) {$p=5$:};
+\node[anchor=east, font=\scriptsize\bfseries, black!75] at (\xS - 0.08, \yS - 0.22) {cnt:};
+
+% Left-to-right scan arrow above cells
+\draw[sarr, amber!90!black] (\xS + 0.15, \yS + \sch + 0.16) -- ({\xS + 10*\scw - 0.15}, \yS + \sch + 0.16);
+\node[font=\scriptsize, black!80] at (9.475, \yS + \sch + 0.36)
+  {marks added by $p = 5$ ($c_0 = 2$; set \texttt{1} at $0$, reload $5$, dec.\ $\to 4$)};
+
+% Reload arcs below BOTH marked cells (idx = 2 -> 3 and idx = 7 -> 8)
+\draw[sarr, crimson] ({\xS + 2.5*\scw}, {\yS - 0.40}) to[out=-25, in=-155] ({\xS + 3.5*\scw}, {\yS - 0.40});
+\draw[sarr, crimson] ({\xS + 7.5*\scw}, {\yS - 0.40}) to[out=-25, in=-155] ({\xS + 8.5*\scw}, {\yS - 0.40});
+
+\node[align=center, font=\scriptsize] at (9.475, 0.68)
+  {Per seg.\ \& $p$: $O\bigl((\log H)^2 + S + (S/p + 1)\log p\bigr) = O(S)$ bit ops\\[2pt]
+   Total sieve: $O(H^{3/2} / \log H) = O(M^3 / \log M)$ ops, $O(M)$ bits};
+
+% Arrow from Panel 3 to Panel 4
+\draw[arr, teal] (13.52, \yBot + 1.65) -- (14.08, \yBot + 1.65);
+
+% Panel 4 (Right): Streaming witness checks
+\stagecard{14.15}{\yBot}{4.85}{\hBot}{teal}{4. Streaming witness checks}
+
+\node[align=center, font=\scriptsize] at (16.575, 2.90)
+  {After all $p$, $\texttt{seg}[i] = \texttt{0}$ ($q = L' + i$):};
+
+\draw[teal!70, rounded corners=2.5pt, fill=tealfill!65] (14.37, 1.38) rectangle (18.78, 2.56);
+\node[align=center, font=\scriptsize] at (16.575, 1.97)
+  {1.\ $q \mid n \to$ {\color{crimson}\texttt{false}} \; ($O(\MZ(M))$ ops)\\[3.5pt]
+   2.\ $q > 2$: strong test at base $q$\\
+   $O(M \cdot \MZ(M))$ ops, $O(M)$ bits};
+
+\node[align=center, font=\footnotesize] at (16.575, 0.72)
+  {{\color{crimson}witness found $\to$ return \texttt{false}}\\[2pt]
+   all $\pi(H)$ primes pass $\to$ {\color{teal}\textbf{\texttt{true}}}};
 
 \end{tikzpicture}
 \end{document}

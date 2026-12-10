@@ -47,7 +47,7 @@ A. Schönhage, A. F. W. Grotefeld, and E. Vetter, *Fast Algorithms: A Multitape 
 
 <a id="references::ref::Bach_Sorenson_1996"></a>`ref::Bach_Sorenson_1996`
 
-E. Bach and J. Sorenson, *Explicit bounds for primes in residue classes*, Mathematics of Computation **65** (1996), no. 216, 1717–1735. *(Thm. 3.1: explicit GRH bound $p(N, k) < 2 (N \log N)^2$ for all $N \ge 2$.)*
+E. Bach and J. Sorenson, *Explicit bounds for primes in residue classes*, Mathematics of Computation **65** (1996), no. 216, 1717–1735. *(Thm. 5.3: explicit GRH bound $p(N, k) < 2 (N \log N)^2$ for all $N \ge 2$.)*
 
 ---
 
@@ -77,13 +77,13 @@ L. N. Trefethen and J. A. C. Weideman, *The exponentially convergent trapezoidal
 
 <a id="references::ref::Lamzouri_Li_Soundararajan_2015"></a>`ref::Lamzouri_Li_Soundararajan_2015`
 
-Y. Lamzouri, X. Li, and K. Soundararajan, *Conditional bounds for the least quadratic non-residue and related problems*, Mathematics of Computation **84** (2015), no. 295, 2391–2412; Corrigendum in Mathematics of Computation **86** (2017), no. 307, 2551–2554. *(Thm. 1.1 and Corrigendum: explicit GRH bound $p(N, k) \le (\varphi(N) \log N)^2$ for $N > 3$.)*
+Y. Lamzouri, X. Li, and K. Soundararajan, *Conditional bounds for the least quadratic non-residue and related problems*, Mathematics of Computation **84** (2015), no. 295, 2391–2412; Corrigendum in Mathematics of Computation **86** (2017), no. 307, 2551–2554. *(Cor. 1.2 and Corrigendum: explicit GRH bound $p(N, k) \le (\varphi(N) \log N)^2$ for $N > 3$.)*
 
 ---
 
 <a id="references::ref::Xylouris_2018"></a>`ref::Xylouris_2018`
 
-T. Xylouris, *Linniks Konstante ist kleiner als 5*, Chebyshevskii Sbornik **19** (2018), no. 3, 80–94. *(Main theorem: unconditional explicit Linnik exponent $L < 5$, giving $p(N, k) \le C_0 N^5$ for an absolute constant $C_0 \ge 1$.)*
+T. Xylouris, *Linniks Konstante ist kleiner als 5*, Chebyshevskii Sbornik **19** (2018), no. 3, 80–94. *(Main theorem: unconditional explicit Linnik exponent $L_{\mathrm{Lin}} < 5$, giving $p(N, k) \le C_0 N^5$ for an absolute constant $C_0 \ge 1$.)*
 
 ---
 
@@ -95,7 +95,7 @@ Akshima, R. Bacho, Y.-H. Huang, E. Kiltz, A. Nishaburi, S. Nooripoor, N. Tittelb
 
 <a id="references::ref::OpenAI_ETH_2026"></a>`ref::OpenAI_ETH_2026`
 
-OpenAI, *The Exponential Time Hypothesis is false*, Preprint and Lean 4 formalization, GitHub repository `https://github.com/openai/math/tree/main/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026`, October 2026. *(Quantitative linear-precision Boolean Tensor Contraction Theorem in the written preprint; accompanying Lean 4 development verifies exact #k-SAT counting at a weaker quantitative exponent.)*
+OpenAI, *The Exponential Time Hypothesis is false*, Preprint and Lean 4 formalization, GitHub repository `https://github.com/openai/math/tree/main/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026`, October 2026. *(Appendix D, Thm. D.1, scalar specialization $\ell = 1$: quantitative linear-precision Boolean Tensor Contraction Theorem in the written preprint; accompanying Lean 4 development verifies exact bounded-width CNF counting at a weaker quantitative exponent.)*
 
 ---
 
