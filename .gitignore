@@ -1,5 +1,6 @@
 Lean/.lake/
 Lean/external/
+SIAM/
 .*
 !.gitignore
 *.olean
