@@ -1,5 +1,9 @@
 # Computing Dirichlet's Primes: From Dirichlet's GRH to $N^{o(1)}$
 
+[![arXiv](https://img.shields.io/badge/arXiv-2612.17764-b31b1b.svg)](https://arxiv.org/abs/2612.17764)
+[![Lean 4.34.1](https://img.shields.io/badge/Lean-4.34.1-blue.svg)](https://lean-lang.org)
+[![C++20](https://img.shields.io/badge/C%2B%2B-20-00599C.svg)](https://en.cppreference.com/w/cpp/20)
+
 ## Overview
 
 Given coprime integers $N \ge 2$ of binary bit-length $M$ and $1 \le k < N$, the task is to compute Dirichlet's least prime $p(N, k) \equiv k \pmod N$ on a deterministic multitape Turing machine (MTM). This repository contains the paper, a self-contained modular [Pseudo Proofs](https://github.com/xuda-ye-math/Pseudo-Proofs) exposition (`Pseudo-Proofs/`), an instrumented C++20 benchmark (`Codes/`), and the accompanying Lean 4 formalization (`Lean/`). Dirichlet's Generalized Riemann Hypothesis (**Oracle 1**) and OpenAI's quantitative linear-precision Boolean tensor contraction theorem (**Oracle 2**) are isolated as explicit mathematical hypotheses, and each construction tracks which oracle it invokes:
